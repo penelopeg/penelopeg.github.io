@@ -3,16 +3,16 @@
 
   const points = [
     {
-      title: 'You have a product and people around it',
-      text: 'We work out whether you need a community, what kind, and what it should give back to your product.'
+      title: 'You have people around something you care about',
+      text: 'We work out what kind of community this is, who it is for, and what it should give back to its members.'
     },
     {
-      title: 'You are growing, not yet scaling',
-      text: 'I help founders turn early users into a community that sustains itself.'
+      title: 'Your community is growing, not yet lasting',
+      text: 'I help turn early members into a community that sustains itself.'
     },
     {
       title: 'Built from real gatherings',
-      text: 'Everything comes from 8+ years running communities, not from a template.'
+      text: 'Everything comes from 8+ years of running real communities, not from a template.'
     }
   ];
 </script>
@@ -21,7 +21,7 @@
   track="communities"
   title="Communities"
   italic="that stay."
-  lead="I help founders build places people come back to, not just show up to."
+  lead="I help leaders build places people come back to, not just show up to."
   seoTitle="Community building for founders · Penélope Gonçalves"
   seoDescription="Penélope Gonçalves builds communities for founders and startups. Founder of local.foundation, behind Impact Hackers, Geek Sessions and Meetballs in Portugal."
   worksTitle="Communities I bring"

@@ -19,10 +19,10 @@
         class="button"
         href={offer.anchor}
         on:click|preventDefault={() => dispatch('anchor', offer)}
-      >{offer.cta} →</a>
+      >{offer.cta}</a>
     {:else}
       <a class="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >{offer.cta} ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >{offer.cta}<span class="visually-hidden"> (opens in a new tab)</span></a
       >
     {/if}
   </div>

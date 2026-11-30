@@ -90,7 +90,7 @@
     </p>
     <div class="actions">
       <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
       <button type="button" class="button" on:click={copy}>{copied ? 'Copied' : 'Copy my answers'}</button>
     </div>
@@ -102,7 +102,7 @@
     {/if}
     {#if step < LAST}
       <button type="button" class="button button-primary" disabled={!canNext} on:click={() => (step += 1)}>
-        {step === LAST - 1 ? 'Finish →' : 'Next →'}
+        {step === LAST - 1 ? 'Finish' : 'Next'}
       </button>
     {/if}
   </div>

@@ -109,7 +109,7 @@
         </div>
         <div>
           <p class="eyebrow footer-label">Elsewhere</p>
-          <p class="footer-personlab"><a href="{base}/personlab">Personlab: my personal corner →</a></p>
+          <p class="footer-personlab"><a href="{base}/personlab">Personlab: my personal corner</a></p>
           <ul class="social-links">
             <li>
               <a href="https://linkedin.com/in/penelopeg" class="social-link" aria-label="LinkedIn">
@@ -177,10 +177,9 @@
   }
 
   .wordmark em {
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
     color: var(--ochre-light);
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
   .nav-links {

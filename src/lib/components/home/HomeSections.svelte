@@ -54,7 +54,7 @@
   </div>
 
   <p class="more what-i-do">
-    <a href="{base}/portfolio" class="button button-ghost">All my work →</a>
+    <a href="{base}/portfolio" class="button button-ghost">All my work</a>
   </p>
 {/if}
 
@@ -62,7 +62,7 @@
   <div class="container notebook" class:first={!lab}>
     <div class="notebook-head">
       <h3 class="notebook-title">Fresh from the notebook</h3>
-      <a href="{base}/blog" class="notebook-all">Read Chaos Theory →</a>
+      <a href="{base}/blog" class="notebook-all">Read Chaos Theory</a>
     </div>
     <ul class="notebook-list">
       {#each latestPosts as post (post.slug)}
@@ -95,7 +95,7 @@
     </div>
     <p class="offline-cta">
       Want a gathering designed around your problem?
-      <a href="https://zez.am/lepsies">Let's talk ↗</a>
+      <a href="https://zez.am/lepsies">Let's talk</a>
     </p>
   </div>
 </section>

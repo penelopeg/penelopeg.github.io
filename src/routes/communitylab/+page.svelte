@@ -26,7 +26,7 @@
     </p>
     <div class="hero-actions">
       <a class="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
       <a class="button button-primary" href="#quiz">Take the quiz</a>
     </div>

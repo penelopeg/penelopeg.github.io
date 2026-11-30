@@ -30,7 +30,7 @@
       {#each study.links as link (link.href)}
         <li>
           <a href={link.href} target="_blank" rel="noopener noreferrer"
-            >{link.label} ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+            >{link.label}<span class="visually-hidden"> (opens in a new tab)</span></a
           >
         </li>
       {/each}

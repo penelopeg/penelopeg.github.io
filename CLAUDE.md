@@ -53,7 +53,7 @@ Full reference: `DESIGN_SYSTEM.md`. Tokens live in `src/app.css`.
 | `--cobalt` | `#2a44e0` | electric pop, focus ring |
 | `--coral` | `#ff6a4d` | electric pop: highlights, ticker label |
 | `--ochre` | `#d4962a` | tape, underlines, status pills |
-| `--ochre-light` | `#f7cf7a` | italic accents on the header (large text only) |
+| `--ochre-light` | `#f7cf7a` | accent words on the header (large text only) |
 
 Legacy aliases (`--color-primary`, `--color-secondary`, `--color-text`, …) map
 onto these, so prefer the named tokens in new code. Coral and ochre are
@@ -61,7 +61,7 @@ backgrounds/decoration only; don't use them for text on paper (contrast).
 
 ### Typography
 
-- **Display**: Fraunces (`--font-display`), with italics + `"SOFT" 100, "WONK" 1` for emphasis words (`.serif-italic`)
+- **Display**: Fraunces (`--font-display`), upright. No italics anywhere: `.serif-italic` is kept as a plain emphasis hook (it only gets the accent colour in the header). Never end headings with an italic phrase
 - **Body**: Instrument Sans (`--font-sans`)
 - **Labels / meta / nav**: JetBrains Mono (`--font-mono`, `.eyebrow`)
 - **Margin notes**: Caveat (`--font-handwritten`, `.handwritten`)
@@ -70,14 +70,14 @@ backgrounds/decoration only; don't use them for text on paper (contrast).
 
 The nav and every page hero (`.ct-hero` and the homepage `StrikeHero`) are flat
 terracotta with paper grain. No dots, no smooth gradients in the header.
-Text on it is `--on-hero` (paper); italic emphasis is `--on-hero-accent`
+Text on it is `--on-hero` (paper); accent emphasis is `--on-hero-accent`
 (ochre-light, large text only). Primary buttons on the header are ink, not
 terracotta. Don't dim header text with opacity: paper on terracotta is only
 4.5:1. Blog post pages keep the slate reading hero (`.ct-hero--dark`).
 
 ### Patterns
 
-- **Buttons**: pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
+- **Buttons**: no arrows (→ ↗) in labels or links; pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
 - **Cards / frames**: paper card, 1px `--line` border, soft warm shadow, `.tape` strips for a pinned-up feel
 - **Raw-layer reveal**: work thumbnails peel back on hover/focus to show a sketch or handwritten note (`WorkCard`)
 - **Section headings**: mono eyebrow + optional index chip + Fraunces title (`SectionHeading`)

@@ -37,11 +37,11 @@
 <section class="ct-hero">
   {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
-    <h1>{title} <span class="serif-italic">{italic}</span></h1>
+    <h1>{title} {italic}</h1>
     <p class="lead">{lead}</p>
     <div class="hero-actions">
       <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >{ctaLabel} ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >{ctaLabel}<span class="visually-hidden"> (opens in a new tab)</span></a
       >
     </div>
   </div>
@@ -63,7 +63,7 @@
 {#if works.length}
   <section class="works" aria-labelledby="works-title">
     <div class="container">
-      <h2 id="works-title">{worksTitle} <span class="serif-italic">{worksItalic}</span></h2>
+      <h2 id="works-title">{worksTitle} {worksItalic}</h2>
       <div class="work-grid">
         {#each works as { work, color }, i (work.title)}
           <WorkCard {work} {i} accent={color} />
@@ -78,7 +78,7 @@
 {#if studies.length}
   <section class="cases" aria-labelledby="cases-title">
     <div class="container">
-      <h2 id="cases-title">How it <span class="serif-italic">played out.</span></h2>
+      <h2 id="cases-title">How it played out.</h2>
       <div class="case-list">
         {#each studies as study (study.id)}
           <CaseCard {study} />

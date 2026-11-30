@@ -126,7 +126,7 @@
             disabled={t.soon}
             on:click={() => pickTrack(/** @type {'forMe' | 'yourself'} */ (t.id))}
           >
-            <span class="choice-title">{t.title}{t.soon ? '' : ' →'}</span>
+            <span class="choice-title">{t.title}</span>
             <span>{t.text}</span>
             {#if t.soon}<span class="soon">Coming soon</span>{/if}
           </button>

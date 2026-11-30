@@ -145,7 +145,7 @@
       <h3>{nextTitle}</h3>
       {#if nextText}<p class="text">{nextText}</p>{/if}
       <slot name="next" />
-      {#if nextHref}<a class="button button-primary" href={nextHref}>{nextLabel} →</a>{/if}
+      {#if nextHref}<a class="button button-primary" href={nextHref}>{nextLabel}</a>{/if}
     </li>
   </ol>
 </div>

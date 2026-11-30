@@ -2,7 +2,7 @@
   import { base } from '$lib/paths';
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
-  import GatheringPhoto from '$lib/components/GatheringPhoto.svelte';
+  import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import CaseCard from '$lib/components/CaseCard.svelte';
   import { casesFor } from '$lib/data/cases.js';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
@@ -171,6 +171,7 @@
 </svelte:head>
 
 <div class="events-hero ct-hero">
+  <HeroPhoto src="/images/community-map/exhibit-opening.jpg" position="center 45%" />
   <div class="container">
     <h1>Spaces <span class="serif-italic">to play in.</span></h1>
     <p class="lead">Events and formats where different people solve problems together, in venues that don't usually allow it.</p>
@@ -187,16 +188,11 @@
       </p>
     </div>
     <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-      >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+      >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
     >
   </div>
 </section>
 
-<GatheringPhoto
-  src="/images/community-map/exhibit-opening.jpg"
-  alt="People standing in a circle around a table-sized map of the Algarve strung with red threads, in a white gallery"
-  caption="the Community Map opening"
-/>
 
 <div class="events-content">
   <div class="container">

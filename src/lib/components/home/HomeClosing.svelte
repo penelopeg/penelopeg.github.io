@@ -6,9 +6,9 @@
 <section class="closing" aria-label="Get in touch">
   <div class="container">
     <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-      >Not sure where to start? Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+      >Not sure where to start? Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
     >
-    <a class="who" href="{base}/about">Who's behind this? <span aria-hidden="true">→</span></a>
+    <a class="who" href="{base}/about">Who's behind this?</a>
   </div>
 </section>
 

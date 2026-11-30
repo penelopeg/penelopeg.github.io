@@ -83,7 +83,7 @@
       nextLabel="Explore Community Lab"
     />
     <p class="road-more">
-      Want to see other formats I've run? <a href="{base}/events/">Events and gatherings →</a>
+      Want to see other formats I've run? <a href="{base}/events/">Events and gatherings</a>
     </p>
   </div>
 </section>
@@ -112,7 +112,7 @@
     <div class="contact-links">
       <a href="https://zez.am/lepsies" class="button">Check socials</a>
       <a href={BOOKING_URL} class="button button-primary" target="_blank" rel="noopener noreferrer"
-        >Schedule a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Schedule a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
     </div>
   </div>

@@ -43,7 +43,7 @@
                 {#each post.tags as tag (tag)}<li>{tag}</li>{/each}
               </ul>
             {/if}
-            <span class="more" aria-hidden="true">Read the post →</span>
+            <span class="more" aria-hidden="true">Read the post</span>
           </a>
         {/each}
       </div>
@@ -65,7 +65,7 @@
                   </div>
                 {/if}
               </div>
-              <div class="read-more">Read more →</div>
+              <div class="read-more">Read more</div>
             </a>
           {/each}
         </div>

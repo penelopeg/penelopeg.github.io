@@ -28,14 +28,14 @@
   <div class="container">
     <div class="copy">
       <h1 id="hero-title">
-        Build <span class="serif-italic">impactful</span> communities that <span class="mark">last.</span>
+        Build impactful <span class="mark">communities</span> that last.
       </h1>
       <p class="lead">
         Community strategy, mentoring and events for founders and leaders who want places people come back to.
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-          >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+          >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
         >
       </div>
     </div>
@@ -54,13 +54,12 @@
             {#if s.building}<span class="building">building…</span>{/if}
             <span class="name">{s.title}</span>
             <span class="text">{s.text}</span>
-            <span class="go" aria-hidden="true">→</span>
           </a>
         </li>
       {/each}
     </ul>
     <p class="quiz-link">
-      Not sure which one fits? <a href="{base}/communitylab">Take the Community Lab quiz →</a>
+      Not sure which one fits? <a href="{base}/communitylab">Take the Community Lab quiz</a>
     </p>
   </div>
 </section>

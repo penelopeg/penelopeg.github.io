@@ -82,9 +82,9 @@
     </h3>
     <p class="result-text">{result.text}</p>
     <div class="actions">
-      <a class="button button-primary" href="{base}{result.href}">{result.cta} →</a>
+      <a class="button button-primary" href="{base}{result.href}">{result.cta}</a>
       <a class="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
     </div>
 

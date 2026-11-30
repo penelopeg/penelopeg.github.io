@@ -40,7 +40,7 @@
             rel={isExternal(c.href) ? 'noopener noreferrer' : undefined}
           >
             <span class="note handwritten" aria-hidden="true">{c.note}</span>
-            <span class="name">{c.title}{isExternal(c.href) ? ' ↗' : ''}</span>
+            <span class="name">{c.title}{isExternal(c.href) ? '' : ''}</span>
             {#if isExternal(c.href)}<span class="visually-hidden"> (opens in a new tab)</span>{/if}
             <span class="text">{c.text}</span>
           </a>

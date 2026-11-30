@@ -21,7 +21,7 @@ export const cases = [
   {
     id: 'connection-journey',
     track: 'communities',
-    title: 'From Startup Weekend to Meetballs',
+    title: 'How an informal gathering like Meetballs created real world impact',
     tagline: 'How informal gatherings become an incubator for communities.',
     brief: '',
     reasoning: '',

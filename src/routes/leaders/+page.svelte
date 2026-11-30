@@ -4,7 +4,7 @@
   const points = [
     {
       title: 'Learn from each other',
-      text: 'Community leaders learn the craft from peers, not from a slide deck.'
+      text: 'Community founders learn the craft from peers, not from a slide deck.'
     },
     {
       title: '1-1 mentoring',
@@ -21,10 +21,11 @@
   track="leaders"
   title="Leaders"
   italic="who last."
-  lead="Mentoring and programmes so communities outlast the people who started them."
+  lead="Mentoring and programmes for the founders and leaders behind communities, so what they build outlasts them."
   seoTitle="Community leaders mentoring and retreats · Penélope Gonçalves"
   seoDescription="1-1 mentoring and retreats for community leaders by Penélope Gonçalves, facilitator of the SheSapiens Community Leaders Retreat."
   worksTitle="How leaders"
   worksItalic="show up."
+  photo={{ src: '/images/tedx/tedx-stage-slide-crop.jpg', position: 'center' }}
   {points}
 />

@@ -277,9 +277,8 @@ p {
 
 .serif-italic {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 /* Buttons — pill stickers with a printed offset shadow */
