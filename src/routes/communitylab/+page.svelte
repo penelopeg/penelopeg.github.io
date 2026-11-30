@@ -1,8 +1,12 @@
 <script>
   import { base } from '$lib/paths';
+  import CommunityQuiz from '$lib/components/retreat/CommunityQuiz.svelte';
   import FormatFinder from '$lib/components/retreat/FormatFinder.svelte';
-  import RoadTrip from '$lib/components/retreat/RoadTrip.svelte';
-  import { BOOKING_URL, testimonials, roadStops, problems } from '$lib/data/communitylab.js';
+  import { BOOKING_URL, testimonials, problems } from '$lib/data/communitylab.js';
+
+  /** @type {{ winner: string, door: 'leader' | 'org' | null } | null} */
+  let outcome = null;
+  let showFinder = false;
 </script>
 
 <svelte:head>
@@ -17,14 +21,14 @@
   <div class="container">
     <h1>Community <span class="serif-italic">Lab</span></h1>
     <p class="lead">
-      I facilitate community leaders learning the craft from each other, so communities outlast the people who started them.
+      Not sure what your community needs? Answer a few questions and I'll point you to the right next step.
       Online or in person, wherever your community is.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
+      <a class="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
         >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
       >
-      <a class="button" href="#offers">Find your format</a>
+      <a class="button button-primary" href="#quiz">Take the quiz</a>
     </div>
   </div>
 </div>
@@ -47,32 +51,38 @@
   </div>
 </section>
 
-<section id="offers" class="offers">
+<section id="quiz" class="offers" aria-labelledby="quiz-title">
   <div class="container narrow">
-    <h2>Let's find your format.</h2>
-    <FormatFinder />
-  </div>
-</section>
-
-<section class="why-me" aria-labelledby="why-me-title">
-  <div class="container narrow">
-    <h2 id="why-me-title">Why me? <span class="serif-italic">Come along for the ride.</span></h2>
-    <p class="intro">
-      I've been the tired leader and the instinctive one, and I've run every type of room. Here's the road so far.
-      Local Foundation studies the systems and builds the tools; Community Lab develops the people.
-    </p>
-    <RoadTrip
-      stops={roadStops}
-      nextText="Tell me about your community and we'll plan the stop together."
-      nextHref="#offers"
-      nextLabel="Find your format"
+    <h2 id="quiz-title">Let's find your <span class="serif-italic">fit.</span></h2>
+    <p class="quiz-intro">Seven short questions about your community. No right answers, and nothing is stored.</p>
+    <CommunityQuiz
+      on:done={(e) => {
+        outcome = e.detail;
+        showFinder = !!e.detail.door;
+      }}
+      on:reset={() => {
+        outcome = null;
+        showFinder = false;
+      }}
     />
-    <p class="more">
-      Want to see other formats I've run? <a href="{base}/events/">Events and gatherings →</a>
-    </p>
   </div>
 </section>
 
+<section id="offers" class="formats" aria-labelledby="formats-title">
+  <div class="container narrow">
+    <h2 id="formats-title">
+      {showFinder ? 'Formats that fit you.' : 'Or go straight to the formats.'}
+    </h2>
+    <p class="quiz-intro">
+      {showFinder
+        ? 'Based on your answers, we start from here. Change it if it is not quite right.'
+        : 'Already know you want to work with community leaders? Pick what you need.'}
+    </p>
+    {#key outcome?.door}
+      <FormatFinder initialDoor={outcome?.door ?? null} />
+    {/key}
+  </div>
+</section>
 
 {#if testimonials.length > 0}
   <section class="voices">
@@ -111,13 +121,19 @@
 
   .why,
   .offers,
-  .voices,
-  .why-me {
+  .formats,
+  .voices {
     padding: var(--spacing-16) 0;
   }
 
   .offers {
     background: var(--paper-deep);
+  }
+
+  .quiz-intro {
+    max-width: 42rem;
+    margin: 0 0 var(--spacing-8);
+    color: var(--ink-soft);
   }
 
   h2 {
@@ -157,12 +173,6 @@
     color: var(--ink-soft);
   }
 
-  .intro {
-    max-width: 42rem;
-    margin: 0 0 var(--spacing-8);
-    color: var(--ink-soft);
-  }
-
   .quotes {
     display: grid;
     gap: var(--spacing-8);
@@ -194,8 +204,4 @@
     font-size: 0.9rem;
   }
 
-  .why-me .more {
-    margin: var(--spacing-12) 0 0;
-    color: var(--ink-soft);
-  }
 </style>

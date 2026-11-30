@@ -22,17 +22,20 @@
   style="--accent: {accent}"
 >
   <div class="frame">
-    <img src="{base}{work.image}" alt="" loading="lazy" class="finished" />
+    {#if work.image}
+      <img src="{base}{work.image}" alt="" loading="lazy" class="finished" />
+    {/if}
     <!-- The raw layer: scanned sketch if provided, otherwise a paper note -->
     <div class="raw" aria-hidden="true">
       {#if work.sketch}
         <img src="{base}{work.sketch}" alt="" loading="lazy" />
       {:else}
-        <span class="raw-label">raw notes</span>
+        <span class="raw-label">{work.building ? 'in the lab' : 'raw notes'}</span>
         <span class="raw-note">{work.note}</span>
       {/if}
     </div>
     <span class="tape" aria-hidden="true"></span>
+    {#if work.building}<span class="building">building…</span>{/if}
   </div>
   <div class="body">
     <p class="role">{work.role}</p>
@@ -93,6 +96,27 @@
       linear-gradient(var(--line) 1px, transparent 1px),
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
+  }
+
+  .frame:not(:has(.finished)) .raw {
+    padding-right: var(--spacing-4);
+    z-index: 1;
+  }
+
+  .building {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    z-index: 2;
+    padding: 0.15rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink);
+    background: var(--ochre);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--border-radius-sticker);
+    transform: rotate(3deg);
+    box-shadow: 2px 2px 0 var(--ink);
   }
 
   .raw:has(img) {

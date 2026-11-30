@@ -2,6 +2,11 @@
   import { base } from '$lib/paths';
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
+  import CaseCard from '$lib/components/CaseCard.svelte';
+  import { casesFor } from '$lib/data/cases.js';
+  import { BOOKING_URL } from '$lib/data/communitylab.js';
+
+  const studies = casesFor('spaces');
   
   const tagColors = {
     'conference': { bg: '#2a44e0', text: 'white' },
@@ -159,12 +164,32 @@
   }
 </script>
 
+<svelte:head>
+  <title>Events and spaces for communities · Penélope Gonçalves</title>
+  <meta name="description" content="Events, hackathons and formats by Penélope Gonçalves: Meetballs, Geek Sessions, Impact Hackers and the SheSapiens Leaders Retreat in Portugal." />
+</svelte:head>
+
 <div class="events-hero ct-hero">
   <div class="container">
-    <h1>Events I run</h1>
-    <p class="lead">Creative spaces for connecting and building together.</p>
+    <h1>Spaces <span class="serif-italic">to play in.</span></h1>
+    <p class="lead">Events and formats where different people solve problems together, in venues that don't usually allow it.</p>
   </div>
 </div>
+
+<section class="service-call" aria-labelledby="service-call-title">
+  <div class="container service-call-grid">
+    <div>
+      <h2 id="service-call-title">Need a room that <span class="serif-italic">gets people talking?</span></h2>
+      <p>
+        I design and run events and formats around your problem: hackathons, retreats, meetups and speed mentoring.
+        Tell me who needs to meet, and we'll build the room.
+      </p>
+    </div>
+    <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
+      >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+    >
+  </div>
+</section>
 
 <div class="events-content">
   <div class="container">
@@ -222,7 +247,52 @@
   </div>
 </div>
 
+{#if studies.length}
+  <section class="events-cases" aria-labelledby="events-cases-title">
+    <div class="container">
+      <h2 id="events-cases-title">How it <span class="serif-italic">played out.</span></h2>
+      {#each studies as study (study.id)}
+        <CaseCard {study} />
+      {/each}
+    </div>
+  </section>
+{/if}
+
 <style>
+  .service-call {
+    padding: var(--spacing-12) 0 var(--spacing-4);
+  }
+  .service-call-grid {
+    display: grid;
+    gap: var(--spacing-6);
+    align-items: center;
+  }
+  @media (min-width: 800px) {
+    .service-call-grid {
+      grid-template-columns: 1fr auto;
+      gap: var(--spacing-12);
+    }
+  }
+  .service-call h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    margin: 0 0 var(--spacing-3);
+  }
+  .service-call p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--ink-soft);
+  }
+  .events-cases {
+    padding: var(--spacing-16) 0;
+    background: var(--paper-deep);
+  }
+  .events-cases h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0 0 var(--spacing-8);
+  }
+
   .events-hero {
     /* sunset hero via ct-hero class */
   }

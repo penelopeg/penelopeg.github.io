@@ -16,7 +16,10 @@
     { id: 'yourself', title: "I'll run it myself", text: 'Get the agenda, the timing and the materials.', soon: true }
   ];
 
-  /** @type {string | null} */ let doorId = null;
+  /** Preselect "Who are you?" (e.g. from the Community Lab quiz). */
+  export let initialDoor = /** @type {string | null} */ (null);
+
+  /** @type {string | null} */ let doorId = initialDoor;
   /** @type {string | null} */ let need = null;
   /** @type {'forMe' | 'yourself' | null} */ let track = null;
   let planning = false;

@@ -1,119 +1,209 @@
 <script>
   import { base } from '$lib/paths';
   import { posts, formatDate } from '$lib/data/posts.js';
+
+  // Spotlight: posts flagged `featured` (max 2), otherwise the two newest
+  const flagged = posts.filter((p) => p.featured).slice(0, 2);
+  const spotlight = flagged.length ? flagged : posts.slice(0, 2);
+  const rest = posts.filter((p) => !spotlight.includes(p));
 </script>
 
-<div class="blog-hero ct-hero">
+<svelte:head>
+  <title>Chaos Theory, the blog · Penélope Gonçalves</title>
+  <meta
+    name="description"
+    content="Chaos Theory: Penélope Gonçalves writes about building communities, creative chaos, tech leadership and culture."
+  />
+</svelte:head>
+
+<section class="ct-hero">
   <div class="container">
-    <h1 class="chaos-rotate-1">The Chaos Theory Blog</h1>
-    <div class="handwritten" style="position: absolute; top: 20px; right: 20px; z-index: 100;">
-      beware, contains thoughts.
-    </div>
-    <p class="lead chaos-spacing">Thoughts on life, community, culture and creative chaos</p>
-    <div class="rss-link-container">
-      <a href="{base}/feed" class="rss-link chaos-rotate-2" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 11a9 9 0 0 1 9 9"></path>
-          <path d="M4 4a16 16 0 0 1 16 16"></path>
-          <circle cx="5" cy="19" r="1"></circle>
-        </svg>
-        RSS Feed
-      </a>
-      <a href="{base}/trinketbox" class="rss-link chaos-rotate-1">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 12v9H4v-9"></path>
-          <path d="M2 7h20v5H2z"></path>
-          <path d="M12 22V7"></path>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
-        </svg>
-        Trinketbox
-      </a>
+    <h1>Chaos <span class="serif-italic">Theory</span></h1>
+    <p class="lead">Notes on building communities, culture and creative chaos.</p>
+    <div class="hero-actions">
+      <a href="{base}/feed" class="button button-secondary">RSS feed</a>
     </div>
   </div>
-</div>
+</section>
 
-<div class="blog-content">
+<section class="blog">
   <div class="container">
     {#if posts.length === 0}
-      <div class="empty-state wonky-border chaos-rotate-2">
-        <h2 class="scribble-underline">Coming Soon!</h2>
-        <p>I'm working on some exciting content. Check back soon for articles on community building, tech leadership, and creative adventures.</p>
-        <div class="handwritten" style="position: absolute; bottom: -25px; right: -30px; z-index: 100;">
-          stay tuned!
-        </div>
-      </div>
+      <p class="empty">Coming soon: articles on community building, tech leadership and creative adventures.</p>
     {:else}
-      <div class="posts-grid">
-        {#each posts as post, i}
-          <a
-            href="{base}/blog/{post.slug}"
-            class="post-card wonky-border chaos-rotate-{(i % 4) + 1}"
-          >
-            <div class="post-info">
-              <time class="post-date">{formatDate(post.date)}</time>
-              <h2 class="scribble-underline">{post.title}</h2>
-              <p>{post.description}</p>
-              {#if post.tags.length > 0}
-                <div class="post-tags">
-                  {#each post.tags as tag}
-                    <span class="tag">{tag}</span>
-                  {/each}
-                </div>
-              {/if}
-            </div>
-            <div class="read-more">
-              Read more →
-            </div>
+      <h2 class="label">In the spotlight</h2>
+      <div class="spotlight" class:single={spotlight.length === 1}>
+        {#each spotlight as post, i (post.slug)}
+          <a href="{base}/blog/{post.slug}" class="feature" class:lead-feature={i === 0}>
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+            <h3>{post.title}</h3>
+            <p>{post.description}</p>
+            {#if post.tags.length}
+              <ul class="tags" aria-label="Tags">
+                {#each post.tags as tag (tag)}<li>{tag}</li>{/each}
+              </ul>
+            {/if}
+            <span class="more" aria-hidden="true">Read the post →</span>
           </a>
         {/each}
       </div>
+
+      {#if rest.length}
+        <h2 class="label all">All posts</h2>
+        <div class="posts-grid">
+          {#each rest as post, i (post.slug)}
+            <a href="{base}/blog/{post.slug}" class="post-card wonky-border chaos-rotate-{(i % 4) + 1}">
+              <div class="post-info">
+                <time class="post-date" datetime={post.date}>{formatDate(post.date)}</time>
+                <h3 class="scribble-underline">{post.title}</h3>
+                <p>{post.description}</p>
+                {#if post.tags.length > 0}
+                  <div class="post-tags">
+                    {#each post.tags as tag (tag)}
+                      <span class="tag">{tag}</span>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+              <div class="read-more">Read more →</div>
+            </a>
+          {/each}
+        </div>
+      {/if}
     {/if}
   </div>
-</div>
+</section>
 
 <style>
-  .blog-hero {
-    /* sunset hero via ct-hero class */
+  .blog {
+    padding: var(--spacing-16) 0 var(--spacing-24);
   }
 
-  .blog-hero h1 {
-    margin-bottom: var(--spacing-4);
+  .empty {
+    font-size: 1.2rem;
+    color: var(--ink-soft);
   }
 
-  .lead {
-    font-size: 1.25rem;
+  .label {
+    margin: 0 0 var(--spacing-6);
+    padding-bottom: var(--spacing-3);
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .blog-content {
-    padding: var(--spacing-16) 0;
-
-    position: relative;
+  .label.all {
+    margin-top: var(--spacing-16);
   }
 
-  .empty-state {
-    text-align: center;
-    padding: var(--spacing-12);
-    max-width: 40rem;
-    margin: 0 auto;
-    position: relative;
+  /* ── Spotlight ── */
+  .spotlight {
+    display: grid;
+    gap: var(--spacing-6);
   }
 
-  .empty-state h2 {
-    margin-bottom: var(--spacing-4);
-    color: var(--color-primary);
+  @media (min-width: 900px) {
+    .spotlight:not(.single) {
+      grid-template-columns: 1.6fr 1fr;
+    }
   }
 
-  .empty-state p {
-    color: var(--color-text-light);
-    font-size: 1.125rem;
-    line-height: 1.6;
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-8);
+    color: inherit;
+    text-decoration: none;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-base);
   }
 
+  /* The first spotlight post is the hero card: slate, large type */
+  .lead-feature {
+    background: var(--slate);
+    color: var(--paper);
+    border-color: var(--slate);
+    padding: var(--spacing-10, 2.5rem);
+    justify-content: flex-end;
+    min-height: 20rem;
+  }
+
+  .feature:hover,
+  .feature:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .feature time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .feature:not(.lead-feature) time {
+    color: var(--ink-soft);
+  }
+
+  .feature h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .lead-feature h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .feature p {
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  .feature:not(.lead-feature) p {
+    color: var(--ink-soft);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    margin: var(--spacing-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 0.1rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--border-radius-sticker);
+  }
+
+  .more {
+    margin-top: var(--spacing-3);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--terracotta);
+  }
+
+  .lead-feature .more {
+    color: var(--ochre-light);
+  }
+
+  /* ── Cards (the original blog cards) ── */
   .posts-grid {
     display: grid;
     gap: var(--spacing-8);
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: 1fr;
   }
 
   @media (min-width: 768px) {
@@ -131,14 +221,15 @@
   .post-card {
     display: flex;
     flex-direction: column;
+    position: relative;
     padding: var(--spacing-6);
     text-decoration: none;
     color: inherit;
     transition: transform 0.3s ease;
-    position: relative;
   }
 
-  .post-card:hover {
+  .post-card:hover,
+  .post-card:focus-visible {
     transform: translateY(-4px) rotate(0deg) !important;
   }
 
@@ -148,25 +239,24 @@
 
   .post-date {
     display: block;
-    color: var(--color-text-light);
+    margin-bottom: var(--spacing-3);
+    color: var(--ink-soft);
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin-bottom: var(--spacing-3);
+    text-transform: uppercase;
   }
 
-  .post-card h2 {
+  .post-card h3 {
+    margin: 0 0 var(--spacing-3);
     font-size: 1.5rem;
-    margin-bottom: var(--spacing-3);
-    color: var(--color-text);
   }
 
   .post-card p {
-    color: var(--color-text-light);
+    margin: 0 0 var(--spacing-4);
+    color: var(--ink-soft);
     font-size: 0.875rem;
     line-height: 1.6;
-    margin-bottom: var(--spacing-4);
   }
 
   .post-tags {
@@ -178,14 +268,13 @@
 
   .tag {
     padding: var(--spacing-1) var(--spacing-3);
-    background: var(--color-primary);
-    color: white;
+    background: var(--terracotta);
+    color: var(--paper);
     font-size: 0.7rem;
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.3px;
+    text-transform: uppercase;
     border: 2px solid rgba(0, 0, 0, 0.4);
-    border-radius: 0;
     box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
   }
 
@@ -198,17 +287,14 @@
   }
 
   .read-more {
-    color: var(--color-primary);
-    font-weight: 700;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
     margin-top: auto;
     padding-top: var(--spacing-4);
     border-top: 2px solid rgba(0, 0, 0, 0.1);
+    color: var(--terracotta);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
   }
 
   .post-card:hover .read-more {
@@ -216,36 +302,12 @@
     text-decoration-thickness: 2px;
   }
 
-  .rss-link-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-3);
-    margin-top: var(--spacing-6);
-  }
-
-  .rss-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-2);
-    padding: var(--spacing-2) var(--spacing-4);
-    background: rgba(255, 255, 255, 0.2);
-    color: var(--hero-text-light);
-    text-decoration: none;
-    border-radius: var(--border-radius-sticker);
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  .rss-link:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-  }
-
-  .rss-link svg {
-    flex-shrink: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .feature:hover,
+    .feature:focus-visible,
+    .post-card:hover,
+    .post-card:focus-visible {
+      transform: none !important;
+    }
   }
 </style>
