@@ -15,7 +15,7 @@
       text: 'Proving that you can be organized in the chaos of a multi-passion life. Planning is essential, but magic happens in the spontaneous moments.'
     },
     {
-      title: 'Enjoy the trying',
+      title: 'Embrace the joy of trying',
       text: "Life's not that serious. I'd rather be remembered as someone who enjoyed trying than someone who played it safe."
     },
     {
