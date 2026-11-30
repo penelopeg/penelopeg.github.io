@@ -1,9 +1,7 @@
 <script>
-  import CaseCard from '$lib/components/CaseCard.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import WorkCard from '$lib/components/WorkCard.svelte';
-  import { casesFor } from '$lib/data/cases.js';
   import { worksFor } from '$lib/data/works.js';
 
   /** @type {'communities' | 'leaders' | 'spaces'} */
@@ -21,7 +19,6 @@
   export let photo = null;
   export let ctaLabel = 'Book a call';
 
-  $: studies = casesFor(track);
   $: works = worksFor(track);
 </script>
 
@@ -75,25 +72,9 @@
 
 <slot />
 
-{#if studies.length}
-  <section class="cases" aria-labelledby="cases-title">
-    <div class="container">
-      <h2 id="cases-title">How it played out.</h2>
-      <div class="case-list">
-        {#each studies as study (study.id)}
-          <CaseCard {study} />
-        {/each}
-      </div>
-    </div>
-  </section>
-{/if}
-
 <style>
   .points,
   .works,
-  .cases {
-    padding: var(--spacing-16) 0;
-  }
   .points ul {
     list-style: none;
     padding: 0;
@@ -114,23 +95,15 @@
     margin: 0;
     color: var(--ink-soft);
   }
-  .cases {
-    background: var(--paper-deep);
-  }
   .work-grid {
     display: grid;
     gap: var(--spacing-12) var(--spacing-8);
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   }
 
-  .works h2,
-  .cases h2 {
+  .works h2 {
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     margin: 0 0 var(--spacing-8);
-  }
-  .case-list {
-    display: grid;
-    gap: var(--spacing-8);
   }
 </style>

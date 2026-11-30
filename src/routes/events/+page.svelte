@@ -3,11 +3,8 @@
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
-  import CaseCard from '$lib/components/CaseCard.svelte';
-  import { casesFor } from '$lib/data/cases.js';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
-  const studies = casesFor('spaces');
   
   const tagColors = {
     'conference': { bg: '#2a44e0', text: 'white' },
@@ -250,17 +247,6 @@
   </div>
 </div>
 
-{#if studies.length}
-  <section class="events-cases" aria-labelledby="events-cases-title">
-    <div class="container">
-      <h2 id="events-cases-title">How it <span class="serif-italic">played out.</span></h2>
-      {#each studies as study (study.id)}
-        <CaseCard {study} />
-      {/each}
-    </div>
-  </section>
-{/if}
-
 <style>
   .service-call {
     padding: var(--spacing-12) 0 var(--spacing-4);
@@ -285,15 +271,6 @@
     margin: 0;
     max-width: 40rem;
     color: var(--ink-soft);
-  }
-  .events-cases {
-    padding: var(--spacing-16) 0;
-    background: var(--paper-deep);
-  }
-  .events-cases h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    margin: 0 0 var(--spacing-8);
   }
 
   .events-hero {
