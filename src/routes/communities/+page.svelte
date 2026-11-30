@@ -21,7 +21,7 @@
   track="communities"
   title="Communities"
   italic="that stay."
-  lead="I help leaders build places people come back to, not just show up to."
+  lead="Building places people come back to, not just show up to."
   seoTitle="Community building for founders · Penélope Gonçalves"
   seoDescription="Penélope Gonçalves builds communities for founders and startups. Founder of local.foundation, behind Impact Hackers, Geek Sessions and Meetballs in Portugal."
   worksTitle="Communities I bring"

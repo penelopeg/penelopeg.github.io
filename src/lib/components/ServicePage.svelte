@@ -38,12 +38,7 @@
   {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
     <h1>{title} {italic}</h1>
-    <p class="lead">{lead}</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >{ctaLabel}<span class="visually-hidden"> (opens in a new tab)</span></a
-      >
-    </div>
+    {#if lead}<p class="lead">{lead}</p>{/if}
   </div>
 </section>
 
@@ -57,6 +52,11 @@
         </li>
       {/each}
     </ul>
+    <p class="points-cta">
+      <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
+        >{ctaLabel}<span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </p>
   </div>
 </section>
 
@@ -106,6 +106,9 @@
     font-family: var(--font-display);
     font-size: 1.5rem;
     margin: 0 0 var(--spacing-2);
+  }
+  .points-cta {
+    margin: var(--spacing-12) 0 0;
   }
   .points p {
     margin: 0;
