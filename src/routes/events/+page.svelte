@@ -15,6 +15,14 @@
 
   const events = [
     {
+      title: 'Up! Impulso',
+      description: 'Speed mentoring rounds for social innovation projects, part of Algarve up! Social, an initiative by ANJE.',
+      locations: ['Algarve'],
+      date: 'November 27, 2026',
+      type: 'workshop',
+      url: 'https://www.instagram.com/reel/DgSCsSws7Dd/?avpt=MXVhNGxlbnVhaDhpag=='
+    },
+    {
       title: 'SheSapiens Community Leaders Retreat',
       description: 'Retreat for SheSapiens community leaders to work on the future of their community and on themselves, hosted and facilitated in collaboration between local.foundation and flourish mode.',
       locations: ['Fonte do Palheiro, Algarve'],
