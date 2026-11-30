@@ -1,6 +1,7 @@
 <script>
   import CaseCard from '$lib/components/CaseCard.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
+  import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { casesFor } from '$lib/data/cases.js';
   import { worksFor } from '$lib/data/works.js';
@@ -16,6 +17,8 @@
   export let points = [];
   export let worksTitle = 'Selected';
   export let worksItalic = 'work.';
+  /** @type {{ src: string, position?: string } | null} */
+  export let photo = null;
   export let ctaLabel = 'Book a call';
 
   $: studies = casesFor(track);
@@ -32,6 +35,7 @@
 </svelte:head>
 
 <section class="ct-hero">
+  {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
     <h1>{title} <span class="serif-italic">{italic}</span></h1>
     <p class="lead">{lead}</p>

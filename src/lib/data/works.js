@@ -224,6 +224,7 @@ const buildingWorks = {
     {
       title: "Community Lab",
       role: "Programme · in progress",
+      image: "/images/community-map/hand-on-shoulder.jpg",
       description: "Community leaders learning the craft from each other, so communities outlast their founders.",
       url: "/communitylab",
       note: "leaders teaching leaders",

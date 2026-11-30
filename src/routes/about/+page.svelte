@@ -39,8 +39,13 @@
     <aside class="side">
       <figure class="portrait">
         <span class="tape" aria-hidden="true"></span>
-        <img src="{base}/images/profile/me_alternative.jpg" alt="Penélope, smiling" />
-        <figcaption class="handwritten">that's me!</figcaption>
+        <img
+          src="{base}/images/tedx/tedx-stage-portrait.jpg"
+          alt="Penélope speaking on the red circle of the TEDx Praça Gil Eanes stage"
+          width="533"
+          height="799"
+        />
+        <figcaption class="handwritten">that's me, on the red dot!</figcaption>
       </figure>
       <dl class="spec">
         <p class="spec-title">Spec sheet</p>

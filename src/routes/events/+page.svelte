@@ -2,6 +2,7 @@
   import { base } from '$lib/paths';
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
+  import GatheringPhoto from '$lib/components/GatheringPhoto.svelte';
   import CaseCard from '$lib/components/CaseCard.svelte';
   import { casesFor } from '$lib/data/cases.js';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
@@ -190,6 +191,12 @@
     >
   </div>
 </section>
+
+<GatheringPhoto
+  src="/images/community-map/exhibit-opening.jpg"
+  alt="People standing in a circle around a table-sized map of the Algarve strung with red threads, in a white gallery"
+  caption="the Community Map opening"
+/>
 
 <div class="events-content">
   <div class="container">

@@ -26,5 +26,6 @@
   seoDescription="Penélope Gonçalves builds communities for founders and startups. Founder of local.foundation, behind Impact Hackers, Geek Sessions and Meetballs in Portugal."
   worksTitle="Communities I bring"
   worksItalic="to life."
+  photo={{ src: '/images/gatherings/meetballs-mingling.jpg', position: 'center 40%' }}
   {points}
 />

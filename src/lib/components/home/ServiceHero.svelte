@@ -1,5 +1,6 @@
 <script>
   import { base } from '$lib/paths';
+  import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   const services = [
@@ -23,6 +24,7 @@
 </script>
 
 <section class="ct-hero hero" aria-labelledby="hero-title">
+  <HeroPhoto src="/images/gatherings/startup-weekend-audience.jpg" />
   <div class="container">
     <div class="copy">
       <h1 id="hero-title">
