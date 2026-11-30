@@ -32,6 +32,10 @@
 <section class="why">
   <div class="container narrow">
     <h2>We have enough events. It's time to build leaders who last.</h2>
+    <p class="pull">
+      Plenty of people can put together an institutional event that follows the same tired patterns.
+      Few can actually grasp what creates connection long term.
+    </p>
     <ul class="problems">
       {#each problems as p (p.title)}
         <li>
@@ -119,6 +123,14 @@
   h2 {
     max-width: 30ch;
     margin-bottom: var(--spacing-8);
+  }
+
+  .pull {
+    max-width: 42rem;
+    margin: calc(var(--spacing-4) * -1) 0 var(--spacing-8);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.35;
   }
 
   .problems {
