@@ -74,7 +74,9 @@
 
 <style>
   .points,
-  .works,
+  .works {
+    padding: var(--spacing-16) 0;
+  }
   .points ul {
     list-style: none;
     padding: 0;
