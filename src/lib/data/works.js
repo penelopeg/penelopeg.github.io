@@ -62,6 +62,15 @@ export const buckets = [
         tags: ["community", "events"],
       },
       {
+        title: "351 Startups",
+        role: "Secretary of the General Assembly board",
+        description:
+          "A Portuguese startup community connecting founders, builders and supporters. I'm secretary of its General Assembly board.",
+        url: "https://351startups.com",
+        note: "founders, backing each other",
+        tags: ["community", "startups"],
+      },
+      {
         title: "Event facilitation",
         role: "Organiser & facilitator",
         description:
@@ -199,7 +208,7 @@ export function isExternal(url) {
  * @type {Record<'communities' | 'leaders' | 'spaces', string[]>}
  */
 const trackTitles = {
-  communities: ["Impact Hackers", "Geek Sessions", "Meetballs", "local.foundation", "Community Map"],
+  communities: ["Impact Hackers", "Geek Sessions", "Meetballs", "351 Startups", "local.foundation", "Community Map"],
   leaders: ["Event facilitation", "Speaker & host", "Centric Software"],
   spaces: ["Event facilitation", "Geek Sessions", "Meetballs", "Community Map"]
 };
@@ -210,16 +219,7 @@ const trackTitles = {
  * @type {Record<'communities' | 'leaders' | 'spaces', Work[]>}
  */
 const buildingWorks = {
-  communities: [
-    {
-      title: "Impact Hackers RPG",
-      role: "Framework · in progress",
-      description: "An RPG framework to turn hackathon teams into parties on a quest.",
-      note: "roll for initiative",
-      tags: ["community"],
-      building: true
-    }
-  ],
+  communities: [],
   leaders: [
     {
       title: "Community Lab",

@@ -178,7 +178,7 @@
 <section class="service-call" aria-labelledby="service-call-title">
   <div class="container service-call-grid">
     <div>
-      <h2 id="service-call-title">Need a room that <span class="serif-italic">gets people talking?</span></h2>
+      <h2 id="service-call-title">Need a room that gets people talking?</h2>
       <p>
         I design and run events and formats around your problem: hackathons, retreats, meetups and speed mentoring.
         Tell me who needs to meet, and we'll build the room.
@@ -193,7 +193,7 @@
 
 <div class="events-content">
   <div class="container">
-    <h2 class="events-intro">Browse through several event formats I've run.</h2>
+    <h2 class="events-intro">Curious about what formats I've run?</h2>
     <FilterTags 
       items={types}
       colors={tagColors}

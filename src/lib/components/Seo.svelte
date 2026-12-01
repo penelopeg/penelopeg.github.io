@@ -21,7 +21,8 @@
     { name: 'local.foundation', url: 'https://local.foundation', founder: true, description: 'Research and tooling organisation studying how communities shape resilient regions.' },
     { name: 'Impact Hackers', url: 'https://impacthackerscommunity.com', description: 'Social impact hackathon community.' },
     { name: 'Geek Sessions', url: 'https://geeksessions.io', description: 'Tech community in Faro and the Algarve, Portugal.' },
-    { name: 'Meetballs', url: 'https://meetballs.org', description: 'Informal gatherings that grow communities.' }
+    { name: 'Meetballs', url: 'https://meetballs.org', description: 'Informal gatherings that grow communities.' },
+    { name: '351 Startups', url: 'https://351startups.com', description: 'Portuguese startup community; Penélope is secretary of its General Assembly board.' }
   ];
 
   const orgLd = orgs.map((o) => ({
