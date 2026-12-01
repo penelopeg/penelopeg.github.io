@@ -90,7 +90,7 @@
     font-size: 1.5rem;
     margin: 0 0 var(--spacing-2);
   }
-  .points-cta {
+  .points .points-cta {
     margin: var(--spacing-12) 0 0;
   }
   .points p {

@@ -8,7 +8,7 @@
     },
     {
       title: 'Your community is growing, not yet lasting',
-      text: 'I help turn early members into a community that sustains itself.'
+      text: 'We help turn early members into a community that sustains itself.'
     },
     {
       title: 'Built from real gatherings',

@@ -45,7 +45,7 @@
           width="533"
           height="799"
         />
-        <figcaption class="handwritten">that's me, on the red dot!</figcaption>
+        <figcaption class="handwritten">that's me, on the red circle!</figcaption>
       </figure>
       <dl class="spec">
         <p class="spec-title">Spec sheet</p>
@@ -59,8 +59,8 @@
     </aside>
     <div class="story">
       <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
-      <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet. I'm genuinely curious about what makes communities tick.</p>
-      <p>Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
+      <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet.</p>
+      <p>I'm genuinely curious about what makes communities tick. Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
       <p>In 2024 I co-founded local.foundation, where I'm Head of Signals. It's a research and tooling organisation studying how communities shape resilient regions.</p>
       <p>Over the years I've organised, facilitated and spoken at events like Techstars Startup Weekend, Geek Girls Portugal and Portugal Tech Week, and I was a TEDx Praça Gil Eanes speaker in 2025.</p>
       <p>I've got the brain of a software engineer and the restless heart of an artist. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
@@ -91,7 +91,7 @@
 <!-- 3. Pinned principles -->
 <section class="pinboard" aria-labelledby="pin-title">
   <div class="container">
-    <h2 id="pin-title" class="pin-title">You can count on me <span class="serif-italic">to…</span></h2>
+    <h2 id="pin-title" class="pin-title">You can count on me to…</h2>
     <ul class="notes">
       {#each principles as p, i (p.title)}
         <li class="note note-{i + 1}">
@@ -163,6 +163,7 @@
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: center bottom;
     border: 2px solid var(--ink);
     border-radius: 8px;
     box-shadow: var(--shadow-sticker);

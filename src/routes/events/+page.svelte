@@ -193,6 +193,7 @@
 
 <div class="events-content">
   <div class="container">
+    <h2 class="events-intro">Browse through several event formats I've run.</h2>
     <FilterTags 
       items={types}
       colors={tagColors}
@@ -279,6 +280,12 @@
 
   .lead {
     font-size: 1.25rem;
+  }
+
+  .events-intro {
+    margin: 0 0 var(--spacing-6);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
   }
 
   .events-content {
