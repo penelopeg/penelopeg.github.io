@@ -14,7 +14,7 @@
     <h3>
       {#if concept.url}
         <a href={concept.url} target="_blank" rel="noopener noreferrer"
-          >{concept.title}<span class="visually-hidden"> (opens in a new tab)</span> ↗</a
+          >{concept.title}<span class="visually-hidden"> (opens in a new tab)</span></a
         >
       {:else}
         {concept.title}

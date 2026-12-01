@@ -9,13 +9,18 @@
   // "Limited runs" is parked for now. Flip to true to bring it back.
   const showLimitedRuns = false;
 
+  /** Which blocks to render. The homepage only shows the notebook; /personlab shows the lab. */
+  export let lab = true;
+  export let notebook = true;
+
   const latestPosts = posts.slice(0, 3);
 
 </script>
 
 <!-- Everything on the homepage below the hero: works link → lab → offline -->
 <!-- ── CURRENT EXPERIMENTS ─────────────────────────────────────────────── -->
-<section id="lab" class="lab" aria-labelledby="lab-title">
+<section id="lab" class="lab" class:plain={!lab} aria-labelledby="lab-title">
+{#if lab}
   <div class="container lab-grid">
     <div>
       <SectionHeading
@@ -49,13 +54,15 @@
   </div>
 
   <p class="more what-i-do">
-    <a href="{base}/portfolio" class="button button-ghost">What I do →</a>
+    <a href="{base}/portfolio" class="button button-ghost">All my work</a>
   </p>
+{/if}
 
-  <div class="container notebook">
+{#if notebook}
+  <div class="container notebook" class:first={!lab}>
     <div class="notebook-head">
       <h3 class="notebook-title">Fresh from the notebook</h3>
-      <a href="{base}/blog" class="notebook-all">Read Chaos Theory →</a>
+      <a href="{base}/blog" class="notebook-all">Read Chaos Theory</a>
     </div>
     <ul class="notebook-list">
       {#each latestPosts as post (post.slug)}
@@ -69,6 +76,7 @@
       {/each}
     </ul>
   </div>
+{/if}
 </section>
 
 <!-- ── LIMITED RUN / OFFLINE ───────────────────────────────────────────── -->
@@ -87,7 +95,7 @@
     </div>
     <p class="offline-cta">
       Want a gathering designed around your problem?
-      <a href="https://zez.am/lepsies">Let's talk ↗</a>
+      <a href="https://zez.am/lepsies">Let's talk</a>
     </p>
   </div>
 </section>
@@ -205,6 +213,16 @@
 
   .notebook {
     margin-top: var(--spacing-16);
+  }
+
+  .notebook.first {
+    margin-top: 0;
+  }
+
+  .lab.plain {
+    background: none;
+    border: 0;
+    padding: var(--spacing-16) 0;
   }
 
   .notebook-head {

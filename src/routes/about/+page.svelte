@@ -1,52 +1,27 @@
 <script>
   import { base } from '$lib/paths';
+  import RoadTrip from '$lib/components/retreat/RoadTrip.svelte';
+  import { roadStops } from '$lib/data/communitylab.js';
 
   const BOOKING_URL = 'https://calendly.com/penelope-builds/';
 
-  const builds = [
-    {
-      word: 'Communities',
-      line: 'Places people come back to, not just show up to.',
-      proof: ['Geek Sessions Faro', 'Impact Hackers', 'Techstars Startup Weekend', 'Portugal Tech Week']
-    },
-    {
-      word: 'Leaders',
-      line: 'So communities outlast the people who started them.',
-      proof: ['Community Lab', 'SheSapiens Leaders Retreat', 'Geek Girls Portugal mentoring', 'A dev team at Centric']
-    },
-    {
-      word: 'Spaces',
-      line: 'Rooms, formats and tools where different people solve problems together.',
-      proof: ['Talks in cultural venues, not basements', 'Social impact hackathons', 'Up! Impulso speed mentoring', 'local.foundation research']
-    }
-  ];
-
   const principles = [
     {
-      title: 'Always moving and connecting',
+      title: 'Keep moving and connecting',
       text: 'The world is a good place. Create spaces where different kinds of people can solve problems together and find their humanity in each other.'
     },
     {
-      title: 'Chaos Theory',
+      title: 'Plan for the chaos',
       text: 'Proving that you can be organized in the chaos of a multi-passion life. Planning is essential, but magic happens in the spontaneous moments.'
     },
     {
-      title: 'The joy of trying',
+      title: 'Embrace the joy of trying',
       text: "Life's not that serious. I'd rather be remembered as someone who enjoyed trying than someone who played it safe."
     },
     {
       title: 'Do it scared',
       text: 'Being fearless is misunderstood. You need fear in order to be brave. You just need to do it while scared.'
     }
-  ];
-
-  const focus = [
-    'Creating reports for social impact, youth and women in tech for local.foundation collaborations',
-    'Designing team building exercises that promote critical thinking',
-    'Developing a task wheel & personal pokedex app for neurodivergent folk',
-    'Brainstorming an RPG framework for Impact Hackers',
-    'Prepping a new format for future-led people',
-    'Finishing my first draft for a space opera book'
   ];
 
   const facts = [
@@ -58,65 +33,65 @@
   ];
 </script>
 
-<div class="about-hero ct-hero">
-  <div class="container">
-    <h1 class="chaos-rotate-1">About Me</h1>
-    <p class="lead chaos-spacing">Creative explorer on a mission to make the most with whatever we have.</p>
-    <div class="hero-actions">
-      <a href="{base}/portfolio" class="button button-secondary chaos-rotate-2">What?</a>
-    </div>
-  </div>
-</div>
-
-<!-- 1. The workbench: what I build -->
-<section class="bench" aria-labelledby="bench-title">
-  <div class="container">
-    <h2 id="bench-title" class="bench-title">I build…</h2>
-    <ul class="slips">
-      {#each builds as b, i (b.word)}
-        <li class="slip slip-{i + 1}">
-          <span class="tape" aria-hidden="true"></span>
-          <article tabindex="0">
-            <div class="slip-stack">
-              <div class="slip-front">
-                <h3>{b.word}</h3>
-                <p>{b.line}</p>
-              </div>
-              <ul class="slip-back">
-                {#each b.proof as item (item)}<li>{item}</li>{/each}
-              </ul>
-            </div>
-          </article>
-        </li>
-      {/each}
-    </ul>
-  </div>
-</section>
-
 <!-- 2. Who is she -->
 <section class="story-section" aria-labelledby="who-title">
   <div class="container story-grid">
-    <figure class="portrait">
-      <span class="tape" aria-hidden="true"></span>
-      <img src="{base}/images/profile/me_alternative.jpg" alt="Penélope, smiling" />
-      <figcaption class="handwritten">that's me!</figcaption>
-    </figure>
+    <aside class="side">
+      <figure class="portrait">
+        <span class="tape" aria-hidden="true"></span>
+        <img
+          src="{base}/images/tedx/tedx-stage-portrait.jpg"
+          alt="Penélope speaking on the red circle of the TEDx Praça Gil Eanes stage"
+          width="533"
+          height="799"
+        />
+        <figcaption class="handwritten">that's me, on the red circle!</figcaption>
+      </figure>
+      <dl class="spec">
+        <p class="spec-title">Spec sheet</p>
+        {#each facts as [label, value] (label)}
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        {/each}
+      </dl>
+    </aside>
     <div class="story">
-      <h2 id="who-title" class="visually-hidden">Who is Penélope?</h2>
-      <p class="story-lead">I'm Penélope: a community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet. I'm genuinely curious about what makes communities tick.</p>
-      <p>Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
+      <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
+      <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet.</p>
+      <p>I'm genuinely curious about what makes communities tick. Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
       <p>In 2024 I co-founded local.foundation, where I'm Head of Signals. It's a research and tooling organisation studying how communities shape resilient regions.</p>
-      <p>By day, I lead a development team at Centric Software, building PIM software that actually brings something new to the field. I'm also Secretary of the General Assembly of 351 Portuguese Startup Association.</p>
       <p>Over the years I've organised, facilitated and spoken at events like Techstars Startup Weekend, Geek Girls Portugal and Portugal Tech Week, and I was a TEDx Praça Gil Eanes speaker in 2025.</p>
-      <p>I've got the brain of a software engineer but the restless heart of an artist and I can't stick to just one thing. And why should anyone? So I write, draw, paint, and have accumulated an absolutely unreasonable number of music playlists (90+ and counting... it's a problem). I'm still working on that whole "sleep is important" concept, but hey: life's too interesting to waste time being tired. And being "the impostor" is just proof you're brave enough to try something new.</p>
+      <p>I've got the brain of a software engineer and the restless heart of an artist. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- Road so far -->
+<section class="road" aria-labelledby="road-title">
+  <div class="container narrow">
+    <h2 id="road-title">Why me? <span class="serif-italic">Come along for the ride.</span></h2>
+    <p class="road-intro">
+      I've been the tired leader and the instinctive one, and I've run every type of room. Here's the road so far.
+      local.foundation studies the systems and builds the tools; <a href="{base}/communitylab">Community Lab</a> develops the people.
+    </p>
+    <RoadTrip
+      stops={roadStops}
+      nextText="Tell me about your community and we'll plan the stop together."
+      nextHref="{base}/communitylab"
+      nextLabel="Explore Community Lab"
+    />
+    <p class="road-more">
+      Want to see other formats I've run? <a href="{base}/events/">Events and gatherings</a>
+    </p>
   </div>
 </section>
 
 <!-- 3. Pinned principles -->
 <section class="pinboard" aria-labelledby="pin-title">
   <div class="container">
-    <h2 id="pin-title" class="visually-hidden">Principles</h2>
+    <h2 id="pin-title" class="pin-title">You can count on me to…</h2>
     <ul class="notes">
       {#each principles as p, i (p.title)}
         <li class="note note-{i + 1}">
@@ -129,27 +104,6 @@
   </div>
 </section>
 
-<!-- 4. On the bench right now + spec sheet -->
-<section class="now" aria-labelledby="now-title">
-  <div class="container now-grid">
-    <div>
-      <h2 id="now-title" class="now-title">Work in progress</h2>
-      <ul class="checklist">
-        {#each focus as item (item)}<li>{item}</li>{/each}
-      </ul>
-    </div>
-    <dl class="spec">
-      <p class="spec-title">Spec sheet</p>
-      {#each facts as [label, value] (label)}
-        <div>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      {/each}
-    </dl>
-  </div>
-</section>
-
 <!-- 5. Let's talk -->
 <section class="closer">
   <div class="container">
@@ -158,23 +112,13 @@
     <div class="contact-links">
       <a href="https://zez.am/lepsies" class="button">Check socials</a>
       <a href={BOOKING_URL} class="button button-primary" target="_blank" rel="noopener noreferrer"
-        >Schedule a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Schedule a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
     </div>
   </div>
 </section>
 
 <style>
-  .about-hero h1 {
-    margin-bottom: var(--spacing-4);
-  }
-
-  .lead {
-    font-size: 1.25rem;
-    max-width: 48rem;
-    margin: 0;
-  }
-
   section {
     padding: var(--spacing-16) 0;
   }
@@ -186,116 +130,6 @@
     transform: rotate(-3deg);
   }
 
-  /* ---- Workbench slips ---- */
-  .bench-title,
-  .now-title {
-    margin: var(--spacing-2) 0 var(--spacing-10, 2.5rem);
-  }
-
-  .slips {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--spacing-8);
-  }
-
-  @media (min-width: 900px) {
-    .slips {
-      grid-template-columns: repeat(3, 1fr);
-      align-items: start;
-    }
-    .slip-1 { transform: rotate(-2deg); }
-    .slip-2 { transform: rotate(1.5deg) translateY(1.5rem); }
-    .slip-3 { transform: rotate(-1deg); }
-  }
-
-  .slip {
-    position: relative;
-  }
-
-  .slip article {
-    position: relative;
-    min-height: 14rem;
-    padding: var(--spacing-6);
-    background: var(--paper-card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    box-shadow: var(--shadow-card);
-    transition: var(--transition-base);
-  }
-
-  .slip article:hover,
-  .slip article:focus-visible {
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-4px);
-  }
-
-  .slip-stack {
-    display: grid;
-  }
-
-  .slip-front,
-  .slip-back {
-    grid-area: 1 / 1;
-    transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-  }
-
-  .slip-back {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    align-self: center;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-
-  .slip-back li {
-    padding: var(--spacing-2) 0;
-    border-bottom: 1px dashed var(--line);
-  }
-
-  /* Raw-layer reveal where hover exists; static stack otherwise */
-  @media (hover: hover) {
-    .slip-back {
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
-    }
-    .slip article:hover .slip-front,
-    .slip article:focus-visible .slip-front {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    .slip article:hover .slip-back,
-    .slip article:focus-visible .slip-back {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (hover: none) {
-    .slip-stack {
-      gap: var(--spacing-4);
-    }
-    .slip-front,
-    .slip-back {
-      grid-area: auto;
-    }
-  }
-
-  .slip h3 {
-    margin: var(--spacing-2) 0 var(--spacing-3, 0.75rem);
-    font-size: clamp(2rem, 4vw, 2.6rem);
-    line-height: 1;
-  }
-
-  .slip p {
-    margin: 0;
-    color: var(--ink-soft);
-  }
-
-  /* ---- Story ---- */
   .story-section {
     background: var(--paper-deep);
   }
@@ -307,11 +141,11 @@
 
   @media (min-width: 900px) {
     .story-grid {
-      grid-template-columns: 16rem 1fr;
+      grid-template-columns: 18rem minmax(0, 1fr);
       gap: var(--spacing-12);
       align-items: start;
     }
-    .portrait {
+    .side {
       position: sticky;
       top: 6rem;
     }
@@ -329,6 +163,7 @@
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: center bottom;
     border: 2px solid var(--ink);
     border-radius: 8px;
     box-shadow: var(--shadow-sticker);
@@ -343,7 +178,8 @@
   }
 
   .story {
-    max-width: 40rem;
+    max-width: 48rem;
+    font-size: 1.1rem;
   }
 
   .story p {
@@ -357,6 +193,32 @@
     font-size: 1.6rem;
     line-height: 1.3;
     color: var(--ink);
+  }
+
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .road h2,
+  .pin-title {
+    max-width: 30ch;
+    margin: 0 0 var(--spacing-8);
+  }
+
+  .road-intro {
+    max-width: 42rem;
+    margin: 0 0 var(--spacing-8);
+    color: var(--ink-soft);
+  }
+
+  .road-more {
+    margin: var(--spacing-12) 0 0;
+    color: var(--ink-soft);
+  }
+
+  .road a,
+  .story a {
+    color: var(--terracotta);
   }
 
   /* ---- Pinned notes ---- */
@@ -404,47 +266,15 @@
     font-size: 0.92rem;
   }
 
-  /* ---- Now + spec ---- */
-  .now {
-    background: var(--paper-deep);
-  }
-
-  .now-grid {
+  /* ---- Spec sheet ---- */
+  .side {
     display: grid;
-    gap: var(--spacing-12);
+    gap: var(--spacing-8);
+    align-content: start;
   }
 
-  @media (min-width: 900px) {
-    .now-grid {
-      grid-template-columns: 1.4fr 1fr;
-      align-items: start;
-    }
-  }
-
-  .checklist {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .checklist li {
-    position: relative;
-    padding: var(--spacing-3, 0.75rem) 0 var(--spacing-3, 0.75rem) 2.25rem;
-    border-bottom: 1px dashed var(--line);
-    color: var(--ink);
-  }
-
-  .checklist li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 1rem;
-    width: 1.1rem;
-    height: 1.1rem;
-    border: 2px solid var(--ink);
-    border-radius: 3px;
-    background: var(--paper-card);
-    transform: rotate(-4deg);
+  .who {
+    margin: 0 0 var(--spacing-6);
   }
 
   .spec {
@@ -512,8 +342,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .slip,
-    .slip article,
     .portrait,
     .note,
     .spec {

@@ -216,7 +216,7 @@
                 <span class="card-title">{role.title}</span>
                 <span class="card-desc">{role.description}</span>
                 <span class="card-cta"
-                  >{role.cta} {external ? '↗' : '→'}{#if external}<span class="visually-hidden">
+                  >{role.cta}{#if external}<span class="visually-hidden">
                       (opens in a new tab)</span
                     >{/if}</span
                 >
@@ -227,7 +227,7 @@
       </ul>
 
       <p class="hero-cta">
-        <a href="{base}/about" class="button button-primary">Who I am →</a>
+        <a href="{base}/about" class="button button-primary">Who I am</a>
       </p>
     </div>
   </div>

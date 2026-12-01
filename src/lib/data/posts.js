@@ -2,7 +2,10 @@
  * Single source of truth for blog posts — used by the blog listing, the
  * homepage and the RSS feed. Newest first.
  *
- * @typedef {{ slug: string, title: string, description: string, date: string, tags: string[] }} Post
+ * Set `featured: true` on up to two posts to put them in the blog's spotlight
+ * (by default the two newest are spotlighted).
+ *
+ * @typedef {{ slug: string, title: string, description: string, date: string, tags: string[], featured?: boolean }} Post
  * @type {Post[]}
  */
 export const posts = [

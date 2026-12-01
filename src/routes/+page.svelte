@@ -1,7 +1,9 @@
 <script>
-  import StrikeHero from '$lib/components/home/StrikeHero.svelte';
+  import ServiceHero from '$lib/components/home/ServiceHero.svelte';
   import HomeSections from '$lib/components/home/HomeSections.svelte';
+  import HomeClosing from '$lib/components/home/HomeClosing.svelte';
 </script>
 
-<StrikeHero />
-<HomeSections />
+<ServiceHero />
+<HomeSections lab={false} />
+<HomeClosing />

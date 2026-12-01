@@ -16,7 +16,10 @@
     { id: 'yourself', title: "I'll run it myself", text: 'Get the agenda, the timing and the materials.', soon: true }
   ];
 
-  /** @type {string | null} */ let doorId = null;
+  /** Preselect "Who are you?" (e.g. from the Community Lab quiz). */
+  export let initialDoor = /** @type {string | null} */ (null);
+
+  /** @type {string | null} */ let doorId = initialDoor;
   /** @type {string | null} */ let need = null;
   /** @type {'forMe' | 'yourself' | null} */ let track = null;
   let planning = false;
@@ -123,7 +126,7 @@
             disabled={t.soon}
             on:click={() => pickTrack(/** @type {'forMe' | 'yourself'} */ (t.id))}
           >
-            <span class="choice-title">{t.title}{t.soon ? '' : ' →'}</span>
+            <span class="choice-title">{t.title}</span>
             <span>{t.text}</span>
             {#if t.soon}<span class="soon">Coming soon</span>{/if}
           </button>

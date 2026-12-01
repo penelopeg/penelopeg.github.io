@@ -22,14 +22,10 @@
     { slug: 'untitled', title: 'Untitled', date: '2025-03-09' },
   ];
 
-  function neighbours(pathname) {
-    const slug = pathname.split('/').filter(Boolean).pop();
-    const index = posts.findIndex(p => p.slug === slug);
-    return {
-      previous: index > 0 ? posts[index - 1] : null,
-      next: index >= 0 && index < posts.length - 1 ? posts[index + 1] : null
-    };
-  }
+  $: slug = page.url.pathname.split('/').filter(Boolean).pop();
+  $: currentIndex = posts.findIndex((p) => p.slug === slug);
+  $: prev = currentIndex > 0 ? posts[currentIndex - 1] : null;
+  $: next = currentIndex >= 0 && currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
 </script>
 
 <div class="post-hero ct-hero ct-hero--dark ct-hero--dark-context">
@@ -64,78 +60,43 @@
         <slot />
       </div>
 
-      <!-- Blog Navigation - Retro MP3 Player -->
+      <!-- Blog navigation: horizontal MP3 player -->
       <nav class="mp3-player" aria-label="Blog post navigation">
-        <!-- Player body -->
-        <div class="mp3-body">
-          <!-- Screen -->
-          <div class="mp3-screen">
-            <div class="screen-header">
-              <span class="screen-icon">&#9835;</span>
-              <span class="screen-label">Now Playing</span>
-              <div class="screen-battery">
-                <div class="battery-fill"></div>
-              </div>
-            </div>
-            <div class="screen-title">{title}</div>
-            <div class="screen-progress">
-              <div class="progress-bar">
-                <div class="progress-fill"></div>
-              </div>
-              <div class="progress-times">
-                <span>1:23</span>
-                <span>3:45</span>
-              </div>
-            </div>
+        <div class="mp3-brand" aria-hidden="true">penélope fm</div>
+        <div class="mp3-screen">
+          <div class="screen-header">
+            <span class="screen-label">&#9835; Now Playing</span>
+            <span class="screen-track">{currentIndex + 1}/{posts.length}</span>
           </div>
-
-          <!-- Click wheel -->
-          <div class="mp3-wheel">
-            <!-- Menu label -->
-            <span class="wheel-label wheel-menu">MENU</span>
-
-            <!-- Prev button (left) -->
-            <a
-              href={neighbours(page.url.pathname).previous ? `${base}/blog/${neighbours(page.url.pathname).previous.slug}` : '#'}
-              class="wheel-btn wheel-prev"
-              class:disabled={!neighbours(page.url.pathname).previous}
-              aria-label={neighbours(page.url.pathname).previous ? `Previous: ${neighbours(page.url.pathname).previous.title}` : 'No previous post'}
-            >
-              <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor">
-                <rect x="0" y="1" width="2" height="10"/>
-                <polygon points="14,1 4,6 14,11"/>
-              </svg>
-            </a>
-
-            <!-- Next button (right) -->
-            <a
-              href={neighbours(page.url.pathname).next ? `${base}/blog/${neighbours(page.url.pathname).next.slug}` : '#'}
-              class="wheel-btn wheel-next"
-              class:disabled={!neighbours(page.url.pathname).next}
-              aria-label={neighbours(page.url.pathname).next ? `Next: ${neighbours(page.url.pathname).next.title}` : 'No next post'}
-            >
-              <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor">
-                <polygon points="0,1 10,6 0,11"/>
-                <rect x="12" y="1" width="2" height="10"/>
-              </svg>
-            </a>
-
-            <!-- Play/Pause center button -->
-            <a
-              href="{base}/blog"
-              class="wheel-center"
-              aria-label="Back to all posts"
-            >
-              <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor">
-                <polygon points="0,0 6,7 0,14"/>
-                <rect x="9" y="0" width="3" height="14"/>
-                <rect x="13" y="0" width="3" height="14"/>
-              </svg>
-            </a>
-
-            <!-- Bottom label -->
-            <span class="wheel-label wheel-playpause">&#9654;&#10074;&#10074;</span>
-          </div>
+          <div class="screen-title">{title}</div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+        <div class="mp3-controls">
+          <a
+            href={prev ? `${base}/blog/${prev.slug}` : '#'}
+            class="ctl"
+            class:disabled={!prev}
+            aria-label={prev ? `Previous: ${prev.title}` : 'No previous post'}
+          >
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="1" width="2" height="10"/><polygon points="14,1 4,6 14,11"/>
+            </svg>
+          </a>
+          <a href="{base}/blog" class="ctl ctl-main" aria-label="Back to all posts">
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+              <polygon points="0,0 6,7 0,14"/><rect x="9" y="0" width="3" height="14"/><rect x="13" y="0" width="3" height="14"/>
+            </svg>
+          </a>
+          <a
+            href={next ? `${base}/blog/${next.slug}` : '#'}
+            class="ctl"
+            class:disabled={!next}
+            aria-label={next ? `Next: ${next.title}` : 'No next post'}
+          >
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor" aria-hidden="true">
+              <polygon points="0,1 10,6 0,11"/><rect x="12" y="1" width="2" height="10"/>
+            </svg>
+          </a>
         </div>
       </nav>
     </article>
@@ -325,15 +286,35 @@
   }
 
   .prose :global(blockquote) {
-    border-left: 4px solid var(--color-primary);
-    padding-left: var(--spacing-6);
     margin: var(--spacing-8) 0;
-    font-style: italic;
-    color: var(--color-text-light);
-    background: rgba(8, 145, 178, 0.08);
-    padding: var(--spacing-4) var(--spacing-6);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-style: normal;
+    color: var(--ink);
+    background: none;
+    padding: var(--spacing-6) 0;
+    border: 0;
+    border-block: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* Image credit line that follows an image */
+  .prose :global(img + p) {
+    margin: calc(-1 * var(--spacing-4)) 0 var(--spacing-8);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .prose :global(img + p em) {
+    font-style: normal;
   }
 
   .prose :global(code) {
@@ -367,9 +348,9 @@
     max-width: 100%;
     height: auto;
     margin: var(--spacing-8) 0;
-    border: 5px solid white;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sticker);
   }
 
   /* Image size classes */
@@ -474,126 +455,72 @@
     }
   }
 
-  /* Blog Navigation - Retro MP3 Player */
+  /* Blog navigation: horizontal MP3 player */
   .mp3-player {
-    margin-top: var(--spacing-16);
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    position: relative;
+    gap: var(--spacing-3);
+    max-width: 22rem;
+    margin: var(--spacing-12) auto 0;
+    padding: 1.25rem 0.75rem 0.75rem;
+    background: var(--slate);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sticker);
   }
 
-  .mp3-body {
-    width: 260px;
-    background: linear-gradient(145deg, #e8e8e8 0%, #d4d4d4 50%, #c8c8c8 100%);
-    border-radius: 28px;
-    padding: 20px 20px 28px;
-    box-shadow:
-      0 12px 32px rgba(0, 0, 0, 0.25),
-      0 4px 8px rgba(0, 0, 0, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
-    border: 3px solid white;
-    transform: rotate(-1.5deg);
-    position: relative;
+  .mp3-brand {
+    position: absolute;
+    top: 0.3rem;
+    left: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ochre-light);
   }
 
-  /* Screen */
   .mp3-screen {
-    background: linear-gradient(180deg, #8cb4a0 0%, #a3c9b7 30%, #b5d6c8 100%);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 18px;
-    box-shadow:
-      inset 0 2px 6px rgba(0, 0, 0, 0.2),
-      0 1px 0 rgba(255, 255, 255, 0.5);
-    border: 2px solid #7a9e8d;
-    min-height: 80px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    background: #b9d3c3;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    color: #14301f;
+    font-family: var(--font-mono);
   }
 
   .screen-header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 4px;
-  }
-
-  .screen-icon {
-    font-size: 0.7rem;
-    color: #2d5a45;
-    line-height: 1;
-  }
-
-  .screen-label {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    color: #2d5a45;
+    font-size: 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .screen-battery {
-    width: 18px;
-    height: 9px;
-    border: 1.5px solid #2d5a45;
-    border-radius: 2px;
-    padding: 1px;
-    position: relative;
-  }
-
-  .screen-battery::after {
-    content: '';
-    position: absolute;
-    right: -4px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2px;
-    height: 5px;
-    background: #2d5a45;
-    border-radius: 0 1px 1px 0;
-  }
-
-  .battery-fill {
-    width: 70%;
-    height: 100%;
-    background: #2d5a45;
-    border-radius: 1px;
+    letter-spacing: 0.06em;
   }
 
   .screen-title {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: #1a3d2c;
+    margin: 0.3rem 0 0.4rem;
+    font-size: 0.65rem;
     font-weight: 700;
     line-height: 1.3;
-    overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-    margin: 4px 0;
-  }
-
-  .screen-progress {
-    margin-top: 4px;
+    overflow: hidden;
   }
 
   .progress-bar {
-    width: 100%;
     height: 3px;
-    background: rgba(45, 90, 69, 0.3);
-    border-radius: 2px;
-    overflow: hidden;
+    background: rgba(20, 48, 31, 0.25);
   }
 
   .progress-fill {
     width: 37%;
     height: 100%;
-    background: #2d5a45;
-    border-radius: 2px;
+    background: #14301f;
     animation: progress-pulse 3s ease-in-out infinite;
   }
 
@@ -602,195 +529,76 @@
     50% { width: 45%; }
   }
 
-  .progress-times {
+  .mp3-controls {
     display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 0.5rem;
-    color: #2d5a45;
-    margin-top: 2px;
+    align-items: center;
+    gap: 0.35rem;
   }
 
-  /* Click Wheel */
-  .mp3-wheel {
-    width: 150px;
-    height: 150px;
+  .ctl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     border-radius: 50%;
-    background: linear-gradient(145deg, #f0f0f0 0%, #d8d8d8 100%);
-    box-shadow:
-      inset 0 2px 4px rgba(0, 0, 0, 0.15),
-      0 1px 0 rgba(255, 255, 255, 0.8);
-    position: relative;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Wheel labels */
-  .wheel-label {
-    position: absolute;
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .wheel-menu {
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .wheel-playpause {
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.65rem;
-    letter-spacing: 0;
-  }
-
-  /* Wheel buttons */
-  .wheel-btn {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    color: #555;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
     text-decoration: none;
-    border-radius: 50%;
-    transition: all 0.15s ease;
-    cursor: pointer;
-    z-index: 2;
+    transition: transform 0.15s ease;
   }
 
-  .wheel-btn:hover:not(.disabled) {
-    color: var(--color-primary);
-    background: rgba(8, 145, 178, 0.08);
+  .ctl-main {
+    width: 2.6rem;
+    height: 2.6rem;
+    background: var(--ochre);
   }
 
-  .wheel-btn:active:not(.disabled) {
-    background: rgba(8, 145, 178, 0.15);
+  .ctl:hover:not(.disabled) {
+    transform: translateY(-2px);
   }
 
-  .wheel-btn.disabled {
-    color: #bbb;
-    cursor: not-allowed;
+  .ctl:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .ctl.disabled {
+    opacity: 0.4;
     pointer-events: none;
-    opacity: 0.5;
   }
 
-  .wheel-prev {
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+  @media (max-width: 520px) {
+    .mp3-player {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .mp3-controls {
+      justify-content: center;
+    }
   }
 
-  .wheel-next {
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+      animation: none;
+    }
+    .ctl {
+      transition: none;
+    }
   }
 
-  /* Center button */
-  .wheel-center {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #fafafa 0%, #e8e8e8 100%);
-    box-shadow:
-      0 2px 6px rgba(0, 0, 0, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555;
-    text-decoration: none;
-    transition: all 0.15s ease;
-    z-index: 3;
+  /* Hero: plain paper instead of the dark slate band */
+  .post-hero.ct-hero.ct-hero--dark {
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
   }
-
-  .wheel-center:hover {
-    background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
-    color: var(--color-primary);
-    box-shadow:
-      0 3px 8px rgba(0, 0, 0, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+  .post-hero.ct-hero--dark h1 {
+    color: var(--ink);
   }
-
-  .wheel-center:active {
-    box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.15),
-      inset 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-
-  /* Sticker label */
-  .mp3-sticker {
-    margin-top: -8px;
-    font-family: var(--font-handwritten);
-    font-size: 1rem;
-    color: var(--color-secondary);
-    transform: rotate(3deg);
-    position: relative;
-    z-index: 10;
-  }
-
-  /* Mobile adjustments */
-  @media (max-width: 640px) {
-    .mp3-body {
-      width: 230px;
-      padding: 16px 16px 24px;
-      border-radius: 24px;
-    }
-
-    .mp3-screen {
-      padding: 8px 10px;
-      min-height: 70px;
-      margin-bottom: 14px;
-    }
-
-    .screen-title {
-      font-size: 0.6rem;
-    }
-
-    .mp3-wheel {
-      width: 130px;
-      height: 130px;
-    }
-
-    .wheel-center {
-      width: 50px;
-      height: 50px;
-    }
-
-    .wheel-btn {
-      width: 34px;
-      height: 34px;
-    }
-
-    .wheel-btn svg {
-      width: 12px;
-      height: 10px;
-    }
-
-    .wheel-center svg {
-      width: 14px;
-      height: 12px;
-    }
-
-    .wheel-menu {
-      top: 8px;
-      font-size: 0.5rem;
-    }
-
-    .wheel-playpause {
-      bottom: 8px;
-      font-size: 0.55rem;
-    }
+  .post-hero .post-hero-subtitle {
+    color: var(--ink-soft);
+    font-style: normal;
   }
 </style>

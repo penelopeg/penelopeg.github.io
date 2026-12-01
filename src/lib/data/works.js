@@ -14,7 +14,8 @@
  *   url?: string,
  *   note: string,
  *   sketch?: string,
- *   tags: string[]
+ *   tags: string[],
+ *   building?: boolean
  * }} Work
  *
  * @typedef {{ id: string, index: string, title: string, blurb: string, color: string, works: Work[] }} Bucket
@@ -49,6 +50,25 @@ export const buckets = [
         url: "https://impacthackerscommunity.com",
         note: "next up: an RPG framework for it",
         tags: ["community", "tech", "events"],
+      },
+      {
+        title: "Meetballs",
+        role: "Informal gatherings",
+        description:
+          "Informal gatherings that work as an incubator of communities: no stage, no agenda, just the right people in a room.",
+        image: "/images/events/meetballs.jpg",
+        url: "https://meetballs.org",
+        note: "where the best intros happen",
+        tags: ["community", "events"],
+      },
+      {
+        title: "351 Startups",
+        role: "Secretary of the General Assembly board",
+        description:
+          "A Portuguese startup community connecting founders, builders and supporters. I'm secretary of its General Assembly board.",
+        url: "https://351startups.com",
+        note: "founders, backing each other",
+        tags: ["community", "startups"],
       },
       {
         title: "Event facilitation",
@@ -181,4 +201,48 @@ export function resolveUrl(url, base) {
 
 export function isExternal(url) {
   return !!url && /^https?:\/\//.test(url);
+}
+
+/**
+ * Which works appear on which service page. Titles must match `works` above.
+ * @type {Record<'communities' | 'leaders' | 'spaces', string[]>}
+ */
+const trackTitles = {
+  communities: ["Impact Hackers", "Geek Sessions", "Meetballs", "351 Startups", "local.foundation", "Community Map"],
+  leaders: ["Event facilitation", "Speaker & host", "Centric Software"],
+  spaces: ["Event facilitation", "Geek Sessions", "Meetballs", "Community Map"]
+};
+
+/**
+ * Work in progress, shown only on service pages with a "building…" tag.
+ * `image` is optional: without it the card shows its raw paper layer.
+ * @type {Record<'communities' | 'leaders' | 'spaces', Work[]>}
+ */
+const buildingWorks = {
+  communities: [],
+  leaders: [
+    {
+      title: "Community Lab",
+      role: "Programme · in progress",
+      image: "/images/community-map/hand-on-shoulder.jpg",
+      description: "Community leaders learning the craft from each other, so communities outlast their founders.",
+      url: "/communitylab",
+      note: "leaders teaching leaders",
+      tags: ["community"],
+      building: true
+    }
+  ],
+  spaces: []
+};
+
+/**
+ * Cards for a service page: finished work first, then what's still building.
+ * @param {'communities' | 'leaders' | 'spaces'} track
+ * @returns {{ work: Work, color: string }[]}
+ */
+export function worksFor(track) {
+  const all = buckets.flatMap((b) => b.works.map((work) => ({ work, color: b.color })));
+  const done = trackTitles[track].map((t) => all.find((w) => w.work.title === t)).filter((w) => !!w);
+  const wip = buildingWorks[track].map((work) => ({ work, color: "var(--terracotta)" }));
+  return [...done, ...wip];
 }

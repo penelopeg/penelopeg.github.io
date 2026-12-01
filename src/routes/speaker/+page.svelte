@@ -1,5 +1,6 @@
 <script>
   import { base } from '$lib/paths';
+  import GatheringPhoto from '$lib/components/GatheringPhoto.svelte';
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
   
@@ -21,6 +22,7 @@
       event: 'TedXPraça Gil Eanes',
       date: 'May 2025',
       type: 'tedx',
+      image: '/images/tedx/tedx-stage-letters.jpg',
       url: 'https://www.youtube.com/watch?v=ntKrac2ySy8',
       duration: '15 min',
       language: 'English'
@@ -119,17 +121,25 @@
   </div>
 </div>
 
+<GatheringPhoto
+  src="/images/tedx/tedx-stage-talk.jpg"
+  alt="Penélope on the TEDx Praça Gil Eanes stage in front of a slide reading Selfish, Self-centered, Self-doubt"
+  caption="TEDx Praça Gil Eanes, 2025"
+  width={799}
+  height={533}
+/>
+
 <section class="speaker-bio" aria-labelledby="bio-title">
   <div class="container">
-    <div class="bio-card wonky-border">
-      <div class="bio-head">
-        <h2 id="bio-title">Bio</h2>
+    <details class="bio-card wonky-border">
+      <summary><h2 id="bio-title">Bio</h2></summary>
+      <div class="bio-body">
+        {#each bio as paragraph}
+          <p>{paragraph}</p>
+        {/each}
         <button type="button" class="button" on:click={copyBio}>{copied ? 'Copied' : 'Copy bio'}</button>
       </div>
-      {#each bio as paragraph}
-        <p>{paragraph}</p>
-      {/each}
-    </div>
+    </details>
   </div>
 </section>
 
@@ -144,15 +154,19 @@
     <div class="talks-grid">
       {#each filteredTalks as talk}
         <div class="talk-card wonky-border chaos-rotate-1">
-          <div class="talk-placeholder" style={getTalkTagStyle(talk.type)}>
-            <span>{talk.type}</span>
-          </div>
+          {#if talk.image}
+            <img class="talk-image" src="{base}{talk.image}" alt="Penélope on the TEDx stage" width="799" height="533" loading="lazy" />
+          {:else}
+            <div class="talk-placeholder" style={getTalkTagStyle(talk.type)}>
+              <span>{talk.type}</span>
+            </div>
+          {/if}
           <div class="talk-info">
             <div class="title-row">
               <h3 class="scribble-underline">{talk.title}</h3>
               {#if talk.url}
-                <a href={talk.url} class="external-link" target="_blank" rel="noopener noreferrer">
-                  <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+                <a href={talk.url} class="external-link" target="_blank" rel="noopener noreferrer" aria-label="{talk.title} (opens in a new tab)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true" focusable="false">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                     <polyline points="15 3 21 3 21 9"></polyline>
                     <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -243,6 +257,13 @@
 
   .talk-card:hover .external-link {
     opacity: 1;
+  }
+
+  .talk-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   .talk-placeholder {
@@ -377,16 +398,41 @@
     background: var(--paper-card);
   }
 
-  .bio-head {
+  .bio-card summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-4);
-    margin-bottom: var(--spacing-4);
+    cursor: pointer;
+    list-style: none;
   }
 
-  .bio-head h2 {
+  .bio-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bio-card summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--terracotta);
+  }
+
+  .bio-card[open] summary::after {
+    content: '−';
+  }
+
+  .bio-card summary:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+
+  .bio-card summary h2 {
     margin: 0;
+  }
+
+  .bio-body {
+    margin-top: var(--spacing-4);
   }
 
   .bio-card p {

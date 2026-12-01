@@ -28,7 +28,7 @@
 | `--cobalt` | `#2a44e0` | electric accent, focus |
 | `--coral` | `#ff6a4d` | electric accent (decorative) |
 | `--ochre` | `#d4962a` | tape, underlines (decorative) |
-| `--ochre-light` | `#f7cf7a` | italic accents on the header (large text) |
+| `--ochre-light` | `#f7cf7a` | accent words on the header (large text) |
 | `--line` | ink @ 16% | hairlines |
 
 `--grain` is an inline SVG noise texture layered on paper surfaces.
@@ -37,7 +37,7 @@
 
 - Flat `--terracotta` + `--grain` on the nav and all page heroes; no smooth gradients
 - `--on-hero`: paper text (4.5:1 on terracotta; never reduce its opacity)
-- `--on-hero-accent`: ochre-light, for large italic emphasis only
+- `--on-hero-accent`: ochre-light, for large emphasis only
 - The logo mark is recoloured to paper with a CSS filter in the nav
 
 ## Components
@@ -66,3 +66,9 @@ working, but are toned down (no rotation). Don't use them in new code.
 - `:focus-visible` cobalt ring; hover effects also trigger on focus
 - `prefers-reduced-motion` disables animation globally
 - Absolutely-positioned margin notes are hidden below 768px
+
+
+## Rules
+
+- No italics. Headings are upright; `.serif-italic` is only a colour hook in the header.
+- No arrows (→ ↗) in button or link labels.

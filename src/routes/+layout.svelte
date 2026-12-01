@@ -7,12 +7,13 @@
 
   const links = [
     { href: '/', label: 'Home', icon: true },
-    { href: '/about', label: 'Be' },
-    { href: '/portfolio', label: 'Do' },
-    { href: '/events', label: 'Gather' },
-    { href: '/blog', label: 'Reflect' }
-    // Community Lab isn't part of the nav yet. Re-enable when it's ready:
-    // { href: '/communitylab', label: 'Experiment', bolt: true }
+    { href: '/communities', label: 'Communities' },
+    { href: '/leaders', label: 'Leaders' },
+    { href: '/events', label: 'Spaces' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/about', label: 'About' }
+    // Community Lab (diagnostic quiz) isn't part of the nav yet:
+    // { href: '/communitylab', label: 'Community Lab', bolt: true }
   ];
 
   let isMenuOpen = false;
@@ -108,6 +109,7 @@
         </div>
         <div>
           <p class="eyebrow footer-label">Elsewhere</p>
+          <p class="footer-personlab"><a href="{base}/personlab">Personlab: my personal corner</a></p>
           <ul class="social-links">
             <li>
               <a href="https://linkedin.com/in/penelopeg" class="social-link" aria-label="LinkedIn">
@@ -122,14 +124,6 @@
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://zez.am/lepsies" class="social-link" aria-label="All links">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </svg>
               </a>
             </li>
@@ -183,10 +177,9 @@
   }
 
   .wordmark em {
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
     color: var(--ochre-light);
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
   .nav-links {
@@ -334,6 +327,15 @@
     .footer-grid {
       grid-template-columns: 2fr 1fr;
     }
+  }
+
+  .footer-personlab {
+    margin: 0 0 var(--spacing-4);
+  }
+
+  .footer-personlab a {
+    color: inherit;
+    text-underline-offset: 4px;
   }
 
   .footer-label {

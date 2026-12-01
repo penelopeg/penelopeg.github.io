@@ -14,16 +14,53 @@
   // Route ids are base-independent; every route is static, with trailing slashes
   const canonicalFor = (routeId) => siteURL + (routeId ?? '/').replace(/\/?$/, '/');
 
+  const personId = siteURL + '/#penelope';
+
+  /** Communities and organisations Penélope is part of. `founder` only where she founded it. */
+  const orgs = [
+    { name: 'local.foundation', url: 'https://local.foundation', founder: true, description: 'Research and tooling organisation studying how communities shape resilient regions.' },
+    { name: 'Impact Hackers', url: 'https://impacthackerscommunity.com', description: 'Social impact hackathon community.' },
+    { name: 'Geek Sessions', url: 'https://geeksessions.io', description: 'Tech community in Faro and the Algarve, Portugal.' },
+    { name: 'Meetballs', url: 'https://meetballs.org', description: 'Informal gatherings that grow communities.' },
+    { name: '351 Startups', url: 'https://351startups.com', description: 'Portuguese startup community; Penélope is secretary of its General Assembly board.' }
+  ];
+
+  const orgLd = orgs.map((o) => ({
+    '@type': 'Organization',
+    '@id': o.url + '/#org',
+    name: o.name,
+    url: o.url,
+    description: o.description,
+    ...(o.founder ? { founder: { '@id': personId } } : { member: { '@id': personId } })
+  }));
+
   const personLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Penélope Gonçalves',
-    alternateName: ['penelopeg'],
-    url: siteURL,
-    image: siteURL + '/images/profile/penelope.jpeg',
-    jobTitle: 'Community Builder, Founder & Tech Lead',
-    address: { '@type': 'PostalAddress', addressRegion: 'Algarve', addressCountry: 'PT' },
-    sameAs: ['https://linkedin.com/in/penelopeg', 'https://lepsies.substack.com', 'https://instagram.com/lepsies_art']
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': siteURL + '/#website',
+        url: siteURL,
+        name: 'Penélope Builds',
+        publisher: { '@id': personId }
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: 'Penélope Gonçalves',
+        alternateName: ['penelopeg', 'Penélope Builds'],
+        url: siteURL,
+        image: siteURL + '/images/profile/penelope.jpeg',
+        jobTitle: 'Community Builder, Founder & Tech Lead',
+        description: 'Community builder helping founders and leaders build communities and the spaces where they meet.',
+        knowsAbout: ['Community building', 'Community leadership', 'Event design', 'Social impact hackathons'],
+        address: { '@type': 'PostalAddress', addressRegion: 'Algarve', addressCountry: 'PT' },
+        worksFor: [{ '@id': orgs[0].url + '/#org' }],
+        memberOf: orgs.slice(1).map((o) => ({ '@id': o.url + '/#org' })),
+        sameAs: ['https://linkedin.com/in/penelopeg', 'https://lepsies.substack.com', 'https://instagram.com/lepsies_art']
+      },
+      ...orgLd
+    ]
   });
 </script>
 

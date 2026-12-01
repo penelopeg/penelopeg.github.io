@@ -79,7 +79,7 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="button button-primary" on:click={goBuild}>Next: fill the slots →</button>
+      <button type="button" class="button button-primary" on:click={goBuild}>Next: fill the slots</button>
     </div>
   {:else if step === 1}
     <h2>Pick an exercise for each slot.</h2>
@@ -87,7 +87,7 @@
     <RetreatAgenda {slots} bind:picks {people} />
     <p class="moral">A 5-minute change early on moves everything after it.</p>
     <div class="actions">
-      <button type="button" class="button button-primary" on:click={() => (step = 2)}>Next: pick a tier →</button>
+      <button type="button" class="button button-primary" on:click={() => (step = 2)}>Next: pick a tier</button>
       <button type="button" class="back" on:click={() => (step = 0)}>← Back</button>
     </div>
   {:else if step === 2}
@@ -103,7 +103,7 @@
     </div>
     <div class="actions">
       <button type="button" class="button button-primary" disabled={tier === null} on:click={() => (step = 3)}>
-        {tier === null ? 'Pick one to continue' : 'Continue →'}
+        {tier === null ? 'Pick one to continue' : 'Continue'}
       </button>
       <button type="button" class="back" on:click={() => (step = 1)}>← Back</button>
     </div>
@@ -115,7 +115,7 @@
     </p>
     <div class="actions">
       <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-        >Book a call ↗<span class="visually-hidden"> (opens in a new tab)</span></a
+        >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
       >
       <button type="button" class="button" on:click={copy}>{copied ? 'Copied' : 'Copy my agenda'}</button>
       <button type="button" class="back" on:click={() => (step = 1)}>← Edit the agenda</button>
