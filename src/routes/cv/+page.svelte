@@ -140,7 +140,7 @@
           period: 'Jan - Jun 2020',
           description: 'Mentoring young girls by making contact with the STEM area.',
           // Mentors' testimonial video (in Portuguese). The link shows once this is set.
-          video: ''
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
@@ -218,7 +218,7 @@
           period: 'Jan - Jun 2020',
           description: 'Mentoring young girls by making contact with the STEM area.',
           // Mentors' testimonial video (in Portuguese). The link shows once this is set.
-          video: ''
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
@@ -356,7 +356,7 @@
           period: 'Jan - Jun 2020',
           description: 'Mentoring young girls by making contact with the STEM area.',
           // Mentors' testimonial video (in Portuguese). The link shows once this is set.
-          video: ''
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
