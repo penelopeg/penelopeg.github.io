@@ -21,8 +21,7 @@
       src: '/images/gatherings/arched-hall-gathering.jpg',
       alt: 'People gathered in a white arched heritage hall',
       shape: 'torn',
-      tilt: -1.5,
-      caption: 'rooms that don’t usually allow it'
+      tilt: -1.5
     },
     {
       src: '/images/community-map/threads-closeup-faro.jpg',

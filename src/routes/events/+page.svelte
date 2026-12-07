@@ -185,7 +185,6 @@
         tilt={-2}
         width="100%"
         seed={7}
-        caption="a heritage hall, for once loud"
       />
     </div>
     <div>

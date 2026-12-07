@@ -47,15 +47,6 @@
         />
         <figcaption class="handwritten">that's me, on the red circle!</figcaption>
       </figure>
-      <dl class="spec">
-        <p class="spec-title">Spec sheet</p>
-        {#each facts as [label, value] (label)}
-          <div>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        {/each}
-      </dl>
     </aside>
     <div class="story">
       <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
@@ -65,6 +56,15 @@
       <p>Over the years I've organised, facilitated and spoken at events like Techstars Startup Weekend, Geek Girls Portugal and Portugal Tech Week, and I was a TEDx Praça Gil Eanes speaker in 2025.</p>
       <p>I've got the brain of a software engineer and the restless heart of an artist. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
     </div>
+    <dl class="spec">
+      <p class="spec-title">Spec sheet</p>
+      {#each facts as [label, value] (label)}
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      {/each}
+    </dl>
   </div>
 </section>
 
@@ -145,16 +145,16 @@
       gap: var(--spacing-12);
       align-items: start;
     }
-    .side {
-      position: sticky;
-      top: 6rem;
+    .story-grid .spec {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(5, 1fr);
     }
   }
 
   .portrait {
     position: relative;
     width: 14rem;
-    margin: 0;
+    margin: 0 0 var(--spacing-6);
     transform: rotate(-2.5deg);
   }
 
@@ -277,16 +277,21 @@
     margin: 0 0 var(--spacing-6);
   }
 
+  /* A wide strip under the story, so it doesn't stack under the portrait */
   .spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    column-gap: var(--spacing-6);
     margin: 0;
     padding: var(--spacing-6);
     background: var(--paper-card);
     border: 2px dashed var(--ink);
     border-radius: 6px;
-    transform: rotate(1deg);
+    transform: rotate(-0.5deg);
   }
 
   .spec-title {
+    grid-column: 1 / -1;
     margin: 0 0 var(--spacing-4);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -303,6 +308,11 @@
     border-bottom: 1px solid var(--line);
   }
 
+  @media (min-width: 900px) {
+    .spec div {
+      border-bottom: none;
+    }
+  }
   .spec div:last-child {
     border-bottom: none;
   }
