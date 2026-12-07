@@ -1,7 +1,7 @@
 /**
  * Talks, interviews, event footage and articles about or by Penélope, hosted elsewhere.
- * Powers the TEDx highlight and "Interviews & press" on /blog, plus a few
- * one-off embeds (events, CV). Add new items at the top of each list.
+ * Powers the TEDx highlight and "On video & in print" on /blog, plus the
+ * Impact Hackers footage on /events. Add new items at the top of each list.
  *
  * @typedef {{
  *   id: string,          // YouTube video id
@@ -51,17 +51,6 @@ export const interviews = [
     lang: 'Portuguese'
   }
 ];
-
-/** STEM mentoring testimonial, an easter egg on /cv. Hidden while `id` is empty. */
-/** @type {Video} */
-export const esteam = {
-  id: '',
-  title: 'E-STEAM mentors testimonial: Vanessa Nascimento and Penélope Gonçalves',
-  source: 'E-STEAM Erasmus+ project',
-  date: '2020-09-23',
-  summary: 'Looking back on six months of mentoring students through the E-STEAM project, with Geek Girls Portugal.',
-  lang: 'Portuguese'
-};
 
 /** Published articles, in Portuguese unless noted. */
 /** @type {Article[]} */

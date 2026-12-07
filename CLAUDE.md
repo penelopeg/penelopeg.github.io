@@ -134,7 +134,7 @@ renders statically (struck roles + card grid). Role content:
 
 `src/lib/data/press.js` holds the TEDx talk (highlight at the top of `/blog`),
 video interviews/footage and published articles ("On video & in print" on
-`/blog`), plus the E-STEAM easter egg on `/cv` (hidden while its `id` is empty).
+`/blog`).
 Videos use `VideoEmbed`: a click-to-play thumbnail that loads the
 youtube-nocookie player only after a click.
 
