@@ -2,6 +2,11 @@
   import { slide, fade } from 'svelte/transition';
   import { browser } from '$app/environment';
   import { onMount } from 'svelte';
+  import VideoEmbed from '$lib/components/VideoEmbed.svelte';
+  import { esteam } from '$lib/data/press.js';
+
+  // Easter egg: a hidden video behind the E-STEAM mentoring entry
+  let showEsteam = false;
 
   let html2pdf;
 
@@ -138,7 +143,8 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          easterEgg: 'esteam'
         }
       ],
       awards: [
@@ -214,7 +220,8 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          easterEgg: 'esteam'
         }
       ],
       awards: [
@@ -350,7 +357,8 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          easterEgg: 'esteam'
         }
       ],
       awards: [
@@ -583,6 +591,20 @@
                         </div>
                         {#if role.description}
                           <p class="volunteer-description">{role.description}</p>
+                        {/if}
+                        {#if role.easterEgg === 'esteam' && esteam.id}
+                          <button
+                            type="button"
+                            class="egg handwritten"
+                            aria-expanded={showEsteam}
+                            on:click={() => (showEsteam = !showEsteam)}
+                          >{showEsteam ? 'ok, back to business' : 'psst… 2020 me is on video'}</button>
+                          {#if showEsteam}
+                            <div class="egg-video" transition:slide>
+                              <VideoEmbed id={esteam.id} title={esteam.title} />
+                              <p class="egg-note">{esteam.summary} In {esteam.lang}.</p>
+                            </div>
+                          {/if}
                         {/if}
                       </div>
                     {/each}
@@ -1191,6 +1213,39 @@
   .year {
     color: var(--color-text-light);
     font-size: 0.875rem;
+  }
+
+  /* Easter egg: looks like a margin note, not a CTA */
+  .egg {
+    margin-top: var(--spacing-2);
+    padding: 0;
+    background: none;
+    border: 0;
+    font-size: 1.35rem;
+    color: var(--terracotta);
+    cursor: pointer;
+    pointer-events: auto;
+    transform: rotate(-2deg);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+  }
+
+  .egg-video {
+    max-width: 32rem;
+    margin-top: var(--spacing-4);
+  }
+
+  .egg-note {
+    margin: var(--spacing-2) 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  @media print {
+    .egg,
+    .egg-video {
+      display: none;
+    }
   }
 
   .volunteer-description {

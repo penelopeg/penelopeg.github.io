@@ -130,6 +130,14 @@ renders statically (struck roles + card grid). Role content:
 - **Format**: RSS 2.0 with proper XML escaping
 - **Auto-discovery**: Meta tag in `Seo.svelte` component
 
+### Talks, interviews & press
+
+`src/lib/data/press.js` holds the TEDx talk (highlight at the top of `/blog`),
+video interviews/footage and published articles ("On video & in print" on
+`/blog`), plus the E-STEAM easter egg on `/cv` (hidden while its `id` is empty).
+Videos use `VideoEmbed`: a click-to-play thumbnail that loads the
+youtube-nocookie player only after a click.
+
 `src/lib/data/posts.js` is the single source of truth for the blog listing,
 the homepage and the RSS feed. Don't duplicate the posts array elsewhere.
 

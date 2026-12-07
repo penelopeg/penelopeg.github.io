@@ -4,6 +4,7 @@
   import { getTagStyle } from '$lib/utils/tagStyles';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
+  import VideoEmbed from '$lib/components/VideoEmbed.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -67,6 +68,7 @@
       date: 'November 2024',
       type: 'hackathon',
       image: '/images/events/impact-hackers.jpg',
+      video: 'qPCTfLvlO2E',
       url: 'https://impacthackerscommunity.com'
     },
     {
@@ -213,7 +215,11 @@
     <div class="events-grid">
       {#each filteredEvents as event}
         <div class="event-card card" class:has-link={event.url}>
-          {#if event.image}
+          {#if event.video}
+            <div class="event-video">
+              <VideoEmbed id={event.video} title="{event.title}, event footage" />
+            </div>
+          {:else if event.image}
             <div class="event-image">
               <img src="{base}{event.image}" alt={event.title} loading="lazy" />
             </div>
@@ -366,6 +372,12 @@
 
   .event-card:hover .external-link {
     opacity: 1;
+  }
+
+  .event-video :global(.video) {
+    border-radius: 0;
+    box-shadow: none;
+    border-width: 0 0 2px;
   }
 
   .event-image {
