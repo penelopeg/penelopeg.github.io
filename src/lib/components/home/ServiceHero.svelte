@@ -166,32 +166,37 @@
       transform: none;
     }
   }
-  /* Each card carries its service's photo cut, floated in the top-right corner
-     and stuck over the card's edge. The title sits across the card's top edge
-     too, half outside, like a label on a box; the description starts on a clean
-     line below the photo (no ragged wrap). */
+  /* Big, heavy title sitting across the card's top edge, half outside, like a
+     label on a box. The service's photo cut is taped to the bottom-right
+     corner, sticking out below the card, so the top belongs to the title. */
+  /* Bottom padding leaves room for the last photo, which hangs below its card */
   ul.has-cuts {
-    padding-top: var(--spacing-24);
+    padding: var(--spacing-8) 0 var(--spacing-16);
     row-gap: var(--spacing-24);
   }
   .has-cuts .service {
-    display: flow-root;
+    display: block;
+    padding-bottom: 6.5rem;
   }
   .has-cuts .name,
   .has-cuts .text {
     display: block;
   }
   .has-cuts .name {
-    /* Pull the title up so the card's top border runs through its middle.
-       A thin card-coloured band breaks the border line behind the letters,
-       like a fieldset legend; it sits above the photo, like a label stuck on. */
+    /* Pulled up so the card's top border runs through the letters' middle. A
+       thin card-coloured band breaks the border line behind them, like a
+       fieldset legend. */
     position: relative;
     z-index: 1;
     width: fit-content;
-    margin: calc(var(--spacing-8) * -1 - 0.62em) 0 var(--spacing-3) -0.25em;
-    padding: 0 0.12em 0 0.25em;
-    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
-    line-height: 1.2;
+    max-width: 100%;
+    margin: calc(var(--spacing-8) * -1 - 0.6em) 0 var(--spacing-4) -0.2em;
+    padding: 0 0.15em 0 0.2em;
+    font-size: clamp(2.5rem, 9vw, 3.4rem);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
     background: linear-gradient(
       to bottom,
       transparent calc(50% - 3px),
@@ -199,12 +204,10 @@
       transparent calc(50% + 4px)
     );
   }
-  .has-cuts .text {
-    clear: right;
-  }
   .service-cut {
-    float: right;
-    margin: calc(var(--spacing-8) * -1 - var(--spacing-24)) calc(var(--spacing-3) * -1) var(--spacing-1) var(--spacing-3);
+    position: absolute;
+    right: calc(var(--spacing-3) * -1);
+    bottom: calc(var(--spacing-12) * -1);
   }
   .service-cut :global(figure) {
     margin: 0;
