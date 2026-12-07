@@ -79,7 +79,7 @@ terracotta. Don't dim header text with opacity: paper on terracotta is only
 
 - **Buttons**: no arrows (→ ↗) in labels or links; pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
 - **Cards / frames**: paper card, 1px `--line` border, soft warm shadow, `.tape` strips for a pinned-up feel
-- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Used as a strip on the homepage (`CutStrip`), overlapping the hero on service pages (`ServicePage` `cut` prop) and on `/events`. Pick photos from `src/lib/data/stock.js` and update their `used` field
+- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Each homepage service card (`ServiceHero`) carries the same cut as its service page, so they read as one: Communities, Leaders (`ServicePage` `cut` prop, overlapping the hero) and Spaces (`/events`). Pick photos from `src/lib/data/stock.js` and update their `used` field
 - **Raw-layer reveal**: work thumbnails peel back on hover/focus to show a sketch or handwritten note (`WorkCard`)
 - **Section headings**: mono eyebrow + optional index chip + Fraunces title (`SectionHeading`)
 - **Motion**: subtle lifts and small rotations (≤3deg) only; everything respects `prefers-reduced-motion`

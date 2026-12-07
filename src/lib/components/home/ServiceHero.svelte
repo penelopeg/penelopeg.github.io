@@ -1,24 +1,30 @@
 <script>
   import { base } from '$lib/paths';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
+  import PhotoCut from '$lib/components/PhotoCut.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   const services = [
     {
       href: '/communities',
       title: 'Communities',
-      text: 'Helping founders build places people come back to.'
+      text: 'Helping founders build places people come back to.',
+      // Same photos as each service page's own cut, so the card and the page match.
+      // Widths give every shape the same 9rem height, so the card titles line up.
+      cut: { src: '/images/community-map/hands-on-the-map.jpg', shape: 'arch', tilt: 3, width: '7.2rem' }
     },
     {
       href: '/leaders',
       title: 'Leaders',
       text: 'Mentoring, so communities outlast the people who started them.',
-      building: false
+      building: false,
+      cut: { src: '/images/community-map/presenting-red-threads.jpg', shape: 'circle', tilt: -2, position: 'center 25%', width: '9rem' }
     },
     {
       href: '/events',
       title: 'Spaces',
-      text: 'Events and formats where different people solve problems together.'
+      text: 'Events and formats where different people solve problems together.',
+      cut: { src: '/images/gatherings/arched-hall-gathering.jpg', shape: 'torn', tilt: 2, width: '12rem' }
     }
   ];
 </script>
@@ -47,10 +53,13 @@
     <h2 id="services-title" class="tagline">
       We need to build more <span class="serif-italic">places people come back to.</span>
     </h2>
-    <ul>
-      {#each services as s (s.href)}
+    <ul class:has-cuts={services.some((s) => s.cut)}>
+      {#each services as s, i (s.href)}
         <li>
           <a href="{base}{s.href}" class="service">
+            {#if s.cut}
+              <span class="service-cut"><PhotoCut {...s.cut} seed={i + 2} /></span>
+            {/if}
             {#if s.building}<span class="building">building…</span>{/if}
             <span class="name">{s.title}</span>
             <span class="text">{s.text}</span>
@@ -157,6 +166,20 @@
       transform: none;
     }
   }
+  /* Each card carries its service's photo cut, stuck over the card's top edge */
+  ul.has-cuts {
+    padding-top: var(--spacing-12);
+    row-gap: var(--spacing-16);
+  }
+  .service-cut {
+    display: block;
+    justify-self: end;
+    margin: calc(var(--spacing-8) * -1 - var(--spacing-12)) calc(var(--spacing-3) * -1) calc(var(--spacing-2) * -1) 0;
+  }
+  .service-cut :global(figure) {
+    margin: 0;
+  }
+
   .name {
     font-family: var(--font-display);
     font-size: 1.8rem;
