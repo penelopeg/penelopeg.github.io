@@ -3,6 +3,7 @@
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
+  import PhotoCut from '$lib/components/PhotoCut.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -177,6 +178,16 @@
 
 <section class="service-call" aria-labelledby="service-call-title">
   <div class="container service-call-grid">
+    <div class="service-call-cut">
+      <PhotoCut
+        src="/images/gatherings/arched-hall-gathering.jpg"
+        shape="torn"
+        tilt={-2}
+        width="100%"
+        seed={7}
+        caption="a heritage hall, for once loud"
+      />
+    </div>
     <div>
       <h2 id="service-call-title">Need a room that gets people talking?</h2>
       <p>
@@ -257,10 +268,16 @@
     gap: var(--spacing-6);
     align-items: center;
   }
+  .service-call-cut {
+    width: min(15rem, 70vw);
+  }
   @media (min-width: 800px) {
     .service-call-grid {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 15rem 1fr auto;
       gap: var(--spacing-12);
+    }
+    .service-call-cut {
+      width: 100%;
     }
   }
   .service-call h2 {

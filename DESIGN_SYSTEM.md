@@ -49,6 +49,7 @@
 | `LabTicker` | decorative live marquee (aria-hidden; content is listed accessibly elsewhere) |
 | `OfflineTicket` | ticket stub with "Limited Run" tag and edition |
 | `MediaClip` | cassette-styled audio/video player with optional transcript |
+| `PhotoCut` | photo cut out as a sticker (`arch`, `circle`, `pill`, `zigzag`, `torn`): paper rim, printed offset shadow, optional handwritten caption |
 | `FilterTags` | mono pill filters with colour dot, `aria-pressed` |
 
 ## Global classes

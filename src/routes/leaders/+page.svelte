@@ -27,5 +27,12 @@
   worksTitle="How leaders"
   worksItalic="show up."
   photo={{ src: '/images/tedx/tedx-stage-slide-crop.jpg', position: 'center' }}
+  cut={{
+    src: '/images/community-map/presenting-red-threads.jpg',
+    shape: 'circle',
+    tilt: -2,
+    position: 'center 25%',
+    caption: 'pulling the threads'
+  }}
   {points}
 />

@@ -1,6 +1,7 @@
 <script>
   import { BOOKING_URL } from '$lib/data/communitylab.js';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
+  import PhotoCut from '$lib/components/PhotoCut.svelte';
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { worksFor } from '$lib/data/works.js';
 
@@ -18,6 +19,9 @@
   /** @type {{ src: string, position?: string } | null} */
   export let photo = null;
   export let ctaLabel = 'Book a call';
+  /** Optional photo cut that overlaps the hero's bottom edge, beside the points. */
+  /** @type {{ src: string, alt?: string, shape?: 'arch' | 'circle' | 'pill' | 'zigzag' | 'torn', tilt?: number, position?: string, caption?: string } | null} */
+  export let cut = null;
 
   $: works = worksFor(track);
 </script>
@@ -39,8 +43,13 @@
   </div>
 </section>
 
-<section class="points" aria-label="What this looks like">
+<section class="points" class:has-cut={cut} aria-label="What this looks like">
   <div class="container">
+    {#if cut}
+      <div class="points-cut">
+        <PhotoCut {...cut} width="100%" />
+      </div>
+    {/if}
     <ul>
       {#each points as point (point.title)}
         <li>
@@ -89,6 +98,43 @@
     font-family: var(--font-display);
     font-size: 1.5rem;
     margin: 0 0 var(--spacing-2);
+  }
+  /* The cut sits on top of the hero's bottom edge */
+  .points.has-cut {
+    position: relative;
+    z-index: 2;
+  }
+  .points.has-cut .container {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+  .points-cut {
+    justify-self: end;
+    width: min(11rem, 45vw);
+    margin: calc(var(--spacing-16) * -1 - var(--spacing-8)) var(--spacing-2) calc(var(--spacing-4) * -1) 0;
+  }
+  @media (min-width: 900px) {
+    .points.has-cut .container {
+      grid-template-columns: 1fr 15rem;
+      column-gap: var(--spacing-12);
+    }
+    .points-cut {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+      width: 100%;
+      margin: calc(var(--spacing-24) * -1 - var(--spacing-8)) 0 0;
+    }
+    .points.has-cut ul {
+      grid-column: 1;
+      grid-row: 1;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-6);
+    }
+    .points.has-cut .points-cta {
+      grid-column: 1;
+      margin-top: var(--spacing-4);
+    }
   }
   .points .points-cta {
     margin: var(--spacing-12) 0 0;
