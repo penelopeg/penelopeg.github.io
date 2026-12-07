@@ -47,8 +47,7 @@ export const interviews = [
     source: 'Flow Productions',
     date: '2026-02-02',
     summary:
-      'Footage from Impact Hackers: volunteers building tech solutions with AIPAR, a Faro charity supporting young girls and their families.',
-    lang: 'Portuguese'
+      'Footage from Impact Hackers: volunteers building tech solutions with AIPAR, a Faro charity supporting young girls and their families.'
   }
 ];
 
