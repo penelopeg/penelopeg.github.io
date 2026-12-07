@@ -166,15 +166,30 @@
       transform: none;
     }
   }
-  /* Each card carries its service's photo cut, stuck over the card's top edge */
+  /* Each card carries its service's photo cut, floated in the top-right corner
+     and stuck over the card's edge: the title starts at the top beside it, and
+     the description starts on a clean line below it (no ragged wrap). */
   ul.has-cuts {
     padding-top: var(--spacing-12);
-    row-gap: var(--spacing-16);
+    row-gap: var(--spacing-12);
+  }
+  .has-cuts .service {
+    display: flow-root;
+  }
+  .has-cuts .name,
+  .has-cuts .text {
+    display: block;
+  }
+  .has-cuts .name {
+    margin: var(--spacing-2) 0 var(--spacing-3);
+    font-size: clamp(1.45rem, 5vw, 1.8rem);
+  }
+  .has-cuts .text {
+    clear: right;
   }
   .service-cut {
-    display: block;
-    justify-self: end;
-    margin: calc(var(--spacing-8) * -1 - var(--spacing-12)) calc(var(--spacing-3) * -1) calc(var(--spacing-2) * -1) 0;
+    float: right;
+    margin: calc(var(--spacing-8) * -1 - var(--spacing-12)) calc(var(--spacing-3) * -1) var(--spacing-1) var(--spacing-3);
   }
   .service-cut :global(figure) {
     margin: 0;
