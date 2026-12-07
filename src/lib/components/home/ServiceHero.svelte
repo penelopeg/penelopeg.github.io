@@ -167,11 +167,12 @@
     }
   }
   /* Each card carries its service's photo cut, floated in the top-right corner
-     and stuck over the card's edge: the title starts at the top beside it, and
-     the description starts on a clean line below it (no ragged wrap). */
+     and stuck over the card's edge. The title sits across the card's top edge
+     too, half outside, like a label on a box; the description starts on a clean
+     line below the photo (no ragged wrap). */
   ul.has-cuts {
-    padding-top: var(--spacing-12);
-    row-gap: var(--spacing-12);
+    padding-top: var(--spacing-24);
+    row-gap: var(--spacing-24);
   }
   .has-cuts .service {
     display: flow-root;
@@ -181,15 +182,29 @@
     display: block;
   }
   .has-cuts .name {
-    margin: var(--spacing-2) 0 var(--spacing-3);
-    font-size: clamp(1.45rem, 5vw, 1.8rem);
+    /* Pull the title up so the card's top border runs through its middle.
+       A thin card-coloured band breaks the border line behind the letters,
+       like a fieldset legend; it sits above the photo, like a label stuck on. */
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    margin: calc(var(--spacing-8) * -1 - 0.62em) 0 var(--spacing-3) -0.25em;
+    padding: 0 0.12em 0 0.25em;
+    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+    line-height: 1.2;
+    background: linear-gradient(
+      to bottom,
+      transparent calc(50% - 3px),
+      var(--paper-card) calc(50% - 3px) calc(50% + 4px),
+      transparent calc(50% + 4px)
+    );
   }
   .has-cuts .text {
     clear: right;
   }
   .service-cut {
     float: right;
-    margin: calc(var(--spacing-8) * -1 - var(--spacing-12)) calc(var(--spacing-3) * -1) var(--spacing-1) var(--spacing-3);
+    margin: calc(var(--spacing-8) * -1 - var(--spacing-24)) calc(var(--spacing-3) * -1) var(--spacing-1) var(--spacing-3);
   }
   .service-cut :global(figure) {
     margin: 0;
