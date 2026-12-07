@@ -36,7 +36,8 @@
 <!-- 2. Who is she -->
 <section class="story-section" aria-labelledby="who-title">
   <div class="container story-grid">
-    <aside class="side">
+    <div class="story">
+      <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
       <figure class="portrait">
         <span class="tape" aria-hidden="true"></span>
         <img
@@ -45,11 +46,7 @@
           width="533"
           height="799"
         />
-        <figcaption class="handwritten">that's me, on the red circle!</figcaption>
       </figure>
-    </aside>
-    <div class="story">
-      <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
       <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet.</p>
       <p>I'm genuinely curious about what makes communities tick. Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
       <p>In 2024 I co-founded local.foundation, where I'm Head of Signals. It's a research and tooling organisation studying how communities shape resilient regions.</p>
@@ -141,20 +138,18 @@
 
   @media (min-width: 900px) {
     .story-grid {
-      grid-template-columns: 18rem minmax(0, 1fr);
       gap: var(--spacing-12);
-      align-items: start;
     }
     .story-grid .spec {
-      grid-column: 1 / -1;
       grid-template-columns: repeat(5, 1fr);
     }
   }
 
+  /* Floats inside the story so the text wraps around it */
   .portrait {
     position: relative;
-    width: 14rem;
-    margin: 0 0 var(--spacing-6);
+    width: min(15rem, 80%);
+    margin: var(--spacing-4) auto var(--spacing-8);
     transform: rotate(-2.5deg);
   }
 
@@ -169,16 +164,17 @@
     box-shadow: var(--shadow-sticker);
   }
 
-  .portrait figcaption {
-    position: absolute;
-    right: -1rem;
-    bottom: -2rem;
-    font-size: 1.5rem;
-    transform: rotate(5deg);
+  @media (min-width: 560px) {
+    .portrait {
+      float: right;
+      width: 40%;
+      max-width: 17rem;
+      margin: var(--spacing-2) var(--spacing-2) var(--spacing-6) var(--spacing-8);
+    }
   }
 
   .story {
-    max-width: 48rem;
+    max-width: 60rem;
     font-size: 1.1rem;
   }
 
@@ -267,11 +263,6 @@
   }
 
   /* ---- Spec sheet ---- */
-  .side {
-    display: grid;
-    gap: var(--spacing-8);
-    align-content: start;
-  }
 
   .who {
     margin: 0 0 var(--spacing-6);
