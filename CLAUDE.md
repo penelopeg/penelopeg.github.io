@@ -79,6 +79,7 @@ terracotta. Don't dim header text with opacity: paper on terracotta is only
 
 - **Buttons**: no arrows (→ ↗) in labels or links; pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
 - **Cards / frames**: paper card, 1px `--line` border, soft warm shadow, `.tape` strips for a pinned-up feel
+- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Used as a strip on the homepage (`CutStrip`), overlapping the hero on service pages (`ServicePage` `cut` prop) and on `/events`. Pick photos from `src/lib/data/stock.js` and update their `used` field
 - **Raw-layer reveal**: work thumbnails peel back on hover/focus to show a sketch or handwritten note (`WorkCard`)
 - **Section headings**: mono eyebrow + optional index chip + Fraunces title (`SectionHeading`)
 - **Motion**: subtle lifts and small rotations (≤3deg) only; everything respects `prefers-reduced-motion`
@@ -128,6 +129,14 @@ renders statically (struck roles + card grid). Role content:
 - **Location**: `/src/routes/feed/+server.js`
 - **Format**: RSS 2.0 with proper XML escaping
 - **Auto-discovery**: Meta tag in `Seo.svelte` component
+
+### Talks, interviews & press
+
+`src/lib/data/press.js` holds the TEDx talk (highlight at the top of `/blog`),
+video interviews/footage and published articles ("On video & in print" on
+`/blog`).
+Videos use `VideoEmbed`: a click-to-play thumbnail that loads the
+youtube-nocookie player only after a click.
 
 `src/lib/data/posts.js` is the single source of truth for the blog listing,
 the homepage and the RSS feed. Don't duplicate the posts array elsewhere.

@@ -27,5 +27,11 @@
   worksTitle="Communities I bring"
   worksItalic="to life."
   photo={{ src: '/images/gatherings/meetballs-mingling.jpg', position: 'center 40%' }}
+  cut={{
+    src: '/images/community-map/hands-on-the-map.jpg',
+    shape: 'arch',
+    tilt: 2,
+    caption: 'everyone points somewhere'
+  }}
   {points}
 />

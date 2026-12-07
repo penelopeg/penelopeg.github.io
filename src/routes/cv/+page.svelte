@@ -138,7 +138,9 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          // Mentors' testimonial video (in Portuguese). The link shows once this is set.
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
@@ -214,7 +216,9 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          // Mentors' testimonial video (in Portuguese). The link shows once this is set.
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
@@ -350,7 +354,9 @@
           title: 'Mentor',
           organization: 'European Erasmus+ E-Steam project',
           period: 'Jan - Jun 2020',
-          description: 'Mentoring young girls by making contact with the STEM area.'
+          description: 'Mentoring young girls by making contact with the STEM area.',
+          // Mentors' testimonial video (in Portuguese). The link shows once this is set.
+          video: 'https://www.youtube.com/watch?v=HdLUDl3oHHk'
         }
       ],
       awards: [
@@ -583,6 +589,11 @@
                         </div>
                         {#if role.description}
                           <p class="volunteer-description">{role.description}</p>
+                        {/if}
+                        {#if role.video}
+                          <a class="volunteer-link" href={role.video} target="_blank" rel="noopener noreferrer"
+                            >Watch the mentors' testimonial<span class="visually-hidden"> (video in Portuguese, opens in a new tab)</span></a
+                          >
                         {/if}
                       </div>
                     {/each}
@@ -1191,6 +1202,15 @@
   .year {
     color: var(--color-text-light);
     font-size: 0.875rem;
+  }
+
+  .volunteer-link {
+    display: inline-block;
+    margin-top: var(--spacing-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    text-underline-offset: 3px;
   }
 
   .volunteer-description {

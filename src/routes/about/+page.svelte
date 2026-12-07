@@ -36,7 +36,8 @@
 <!-- 2. Who is she -->
 <section class="story-section" aria-labelledby="who-title">
   <div class="container story-grid">
-    <aside class="side">
+    <div class="story">
+      <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
       <figure class="portrait">
         <span class="tape" aria-hidden="true"></span>
         <img
@@ -45,26 +46,22 @@
           width="533"
           height="799"
         />
-        <figcaption class="handwritten">that's me, on the red circle!</figcaption>
       </figure>
-      <dl class="spec">
-        <p class="spec-title">Spec sheet</p>
-        {#each facts as [label, value] (label)}
-          <div>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        {/each}
-      </dl>
-    </aside>
-    <div class="story">
-      <h1 id="who-title" class="who">Hi, I'm <span class="serif-italic">Penélope.</span></h1>
-      <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet.</p>
-      <p>I'm genuinely curious about what makes communities tick. Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
+      <p class="story-lead">A community builder, co-founder and engineering leader based in Portugal, working where tech, community and regional development meet.</p>
+      <p>Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
       <p>In 2024 I co-founded local.foundation, where I'm Head of Signals. It's a research and tooling organisation studying how communities shape resilient regions.</p>
       <p>Over the years I've organised, facilitated and spoken at events like Techstars Startup Weekend, Geek Girls Portugal and Portugal Tech Week, and I was a TEDx Praça Gil Eanes speaker in 2025.</p>
-      <p>I've got the brain of a software engineer and the restless heart of an artist. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
+      <p>I've got the brain of a software engineer and the restless heart of an artist. I'm genuinely curious about what makes communities tick. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
     </div>
+    <dl class="spec">
+      <p class="spec-title">Spec sheet</p>
+      {#each facts as [label, value] (label)}
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      {/each}
+    </dl>
   </div>
 </section>
 
@@ -134,27 +131,28 @@
     background: var(--paper-deep);
   }
 
+  /* Story and spec sheet share one centred column, so they line up */
   .story-grid {
     display: grid;
     gap: var(--spacing-8);
+    max-width: 60rem;
+    margin-inline: auto;
   }
 
   @media (min-width: 900px) {
     .story-grid {
-      grid-template-columns: 18rem minmax(0, 1fr);
       gap: var(--spacing-12);
-      align-items: start;
     }
-    .side {
-      position: sticky;
-      top: 6rem;
+    .story-grid .spec {
+      grid-template-columns: repeat(5, 1fr);
     }
   }
 
+  /* Floats inside the story so the text wraps around it */
   .portrait {
     position: relative;
-    width: 14rem;
-    margin: 0;
+    width: min(15rem, 80%);
+    margin: var(--spacing-4) auto var(--spacing-8);
     transform: rotate(-2.5deg);
   }
 
@@ -169,16 +167,17 @@
     box-shadow: var(--shadow-sticker);
   }
 
-  .portrait figcaption {
-    position: absolute;
-    right: -1rem;
-    bottom: -2rem;
-    font-size: 1.5rem;
-    transform: rotate(5deg);
+  @media (min-width: 560px) {
+    .portrait {
+      float: right;
+      width: 40%;
+      max-width: 17rem;
+      margin: var(--spacing-2) var(--spacing-2) var(--spacing-6) var(--spacing-8);
+    }
   }
 
   .story {
-    max-width: 48rem;
+    max-width: 60rem;
     font-size: 1.1rem;
   }
 
@@ -267,26 +266,26 @@
   }
 
   /* ---- Spec sheet ---- */
-  .side {
-    display: grid;
-    gap: var(--spacing-8);
-    align-content: start;
-  }
 
   .who {
     margin: 0 0 var(--spacing-6);
   }
 
+  /* A wide strip under the story, so it doesn't stack under the portrait */
   .spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    column-gap: var(--spacing-6);
     margin: 0;
     padding: var(--spacing-6);
     background: var(--paper-card);
     border: 2px dashed var(--ink);
     border-radius: 6px;
-    transform: rotate(1deg);
+    transform: rotate(-0.5deg);
   }
 
   .spec-title {
+    grid-column: 1 / -1;
     margin: 0 0 var(--spacing-4);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -303,6 +302,11 @@
     border-bottom: 1px solid var(--line);
   }
 
+  @media (min-width: 900px) {
+    .spec div {
+      border-bottom: none;
+    }
+  }
   .spec div:last-child {
     border-bottom: none;
   }

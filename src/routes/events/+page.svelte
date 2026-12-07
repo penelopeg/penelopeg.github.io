@@ -3,6 +3,8 @@
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
+  import PhotoCut from '$lib/components/PhotoCut.svelte';
+  import VideoEmbed from '$lib/components/VideoEmbed.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -66,6 +68,7 @@
       date: 'November 2024',
       type: 'hackathon',
       image: '/images/events/impact-hackers.jpg',
+      video: 'qPCTfLvlO2E',
       url: 'https://impacthackerscommunity.com'
     },
     {
@@ -177,6 +180,15 @@
 
 <section class="service-call" aria-labelledby="service-call-title">
   <div class="container service-call-grid">
+    <div class="service-call-cut">
+      <PhotoCut
+        src="/images/gatherings/arched-hall-gathering.jpg"
+        shape="torn"
+        tilt={-2}
+        width="100%"
+        seed={7}
+      />
+    </div>
     <div>
       <h2 id="service-call-title">Need a room that gets people talking?</h2>
       <p>
@@ -203,7 +215,11 @@
     <div class="events-grid">
       {#each filteredEvents as event}
         <div class="event-card card" class:has-link={event.url}>
-          {#if event.image}
+          {#if event.video}
+            <div class="event-video">
+              <VideoEmbed id={event.video} title="{event.title}, event footage" />
+            </div>
+          {:else if event.image}
             <div class="event-image">
               <img src="{base}{event.image}" alt={event.title} loading="lazy" />
             </div>
@@ -257,10 +273,16 @@
     gap: var(--spacing-6);
     align-items: center;
   }
+  .service-call-cut {
+    width: min(15rem, 70vw);
+  }
   @media (min-width: 800px) {
     .service-call-grid {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 15rem 1fr auto;
       gap: var(--spacing-12);
+    }
+    .service-call-cut {
+      width: 100%;
     }
   }
   .service-call h2 {
@@ -350,6 +372,12 @@
 
   .event-card:hover .external-link {
     opacity: 1;
+  }
+
+  .event-video :global(.video) {
+    border-radius: 0;
+    box-shadow: none;
+    border-width: 0 0 2px;
   }
 
   .event-image {

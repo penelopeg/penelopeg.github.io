@@ -1,6 +1,8 @@
 <script>
   import { base } from '$lib/paths';
   import { posts, formatDate } from '$lib/data/posts.js';
+  import { tedx, interviews, articles } from '$lib/data/press.js';
+  import VideoEmbed from '$lib/components/VideoEmbed.svelte';
 
   // Spotlight: posts flagged `featured` (max 2), otherwise the two newest
   const flagged = posts.filter((p) => p.featured).slice(0, 2);
@@ -28,6 +30,20 @@
 
 <section class="blog">
   <div class="container">
+    <!-- TEDx highlight -->
+    <article class="talk" aria-labelledby="talk-title">
+      <div class="talk-video">
+        <span class="tape" aria-hidden="true"></span>
+        <VideoEmbed id={tedx.id} title="{tedx.title}, {tedx.source}" thumb="max" />
+      </div>
+      <div class="talk-copy">
+        <p class="eyebrow">Watch the TEDx talk</p>
+        <h2 id="talk-title">{tedx.title}</h2>
+        <p>{tedx.summary}</p>
+        <p class="talk-meta">{tedx.source} · <time datetime={tedx.date}>{formatDate(tedx.date)}</time></p>
+      </div>
+    </article>
+
     {#if posts.length === 0}
       <p class="empty">Coming soon: articles on community building, tech leadership and creative adventures.</p>
     {:else}
@@ -46,6 +62,31 @@
             <span class="more" aria-hidden="true">Read the post</span>
           </a>
         {/each}
+      </div>
+
+      <h2 class="label all">On video & in print</h2>
+      <div class="press">
+        {#each interviews as video (video.id)}
+          <article class="press-item">
+            <VideoEmbed id={video.id} title={video.title} />
+            <p class="press-meta">{video.source}{#if video.lang}{' · '}in {video.lang}{/if}</p>
+            <h3>{video.title}</h3>
+            <p>{video.summary}</p>
+          </article>
+        {/each}
+        {#if articles.length}
+          <ul class="articles" aria-label="Articles">
+            {#each articles as article (article.url)}
+              <li>
+                <a href={article.url} target="_blank" rel="noopener noreferrer" class="article">
+                  <span class="press-meta">{article.kind === 'opinion' ? 'Opinion' : 'Feature'} · {article.source}</span>
+                  <span class="article-title" lang="pt">{article.title}</span>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            {/each}
+          </ul>
+        {/if}
       </div>
 
       {#if rest.length}
@@ -97,6 +138,108 @@
 
   .label.all {
     margin-top: var(--spacing-16);
+  }
+
+  /* ── TEDx highlight ── */
+  .talk {
+    display: grid;
+    gap: var(--spacing-8);
+    align-items: center;
+    margin-bottom: var(--spacing-16);
+  }
+  @media (min-width: 900px) {
+    .talk {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--spacing-12);
+    }
+  }
+  .talk-video {
+    position: relative;
+    transform: rotate(-1deg);
+  }
+  .talk-video .tape {
+    top: -0.7rem;
+    left: 50%;
+    margin-left: -2.75rem;
+    transform: rotate(-3deg);
+  }
+  .talk-copy h2 {
+    margin: var(--spacing-2) 0 var(--spacing-4);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.08;
+  }
+  .talk-copy p {
+    margin: 0 0 var(--spacing-4);
+    color: var(--ink-soft);
+  }
+  .talk-meta,
+  .press-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  /* ── On video & in print ── */
+  .press {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+  @media (min-width: 768px) {
+    .press {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .press {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .press-item .press-meta {
+    margin: var(--spacing-4) 0 var(--spacing-1);
+  }
+  .press-item h3 {
+    margin: 0 0 var(--spacing-2);
+    font-size: 1.35rem;
+  }
+  .press-item p:last-child {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .articles {
+    display: grid;
+    gap: var(--spacing-4);
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .article {
+    display: grid;
+    gap: var(--spacing-2);
+    padding: var(--spacing-6);
+    color: inherit;
+    text-decoration: none;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-base);
+  }
+  .article:hover,
+  .article:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .article-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  .article:hover .article-title {
+    color: var(--terracotta);
   }
 
   /* ── Spotlight ── */
@@ -306,8 +449,13 @@
     .feature:hover,
     .feature:focus-visible,
     .post-card:hover,
-    .post-card:focus-visible {
+    .post-card:focus-visible,
+    .article:hover,
+    .article:focus-visible {
       transform: none !important;
+    }
+    .talk-video {
+      transform: none;
     }
   }
 </style>
