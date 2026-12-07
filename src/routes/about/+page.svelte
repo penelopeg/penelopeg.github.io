@@ -47,11 +47,11 @@
           height="799"
         />
       </figure>
-      <p class="story-lead">A community builder, co-founder and engineering leader based in Faro, Portugal, working where tech, community and regional development meet.</p>
-      <p>I'm genuinely curious about what makes communities tick. Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
+      <p class="story-lead">A community builder, co-founder and engineering leader based in Portugal, working where tech, community and regional development meet.</p>
+      <p>Since 2021 I've been part of the team behind Geek Sessions Faro, a grassroots community that brings the Algarve's tech scene together through talks, workshops and meetups (beer optional), often hosted in cultural spaces to break the "nerds in the basement" stereotype.</p>
       <p>In 2024 I co-founded local.foundation, where I'm Head of Signals. It's a research and tooling organisation studying how communities shape resilient regions.</p>
       <p>Over the years I've organised, facilitated and spoken at events like Techstars Startup Weekend, Geek Girls Portugal and Portugal Tech Week, and I was a TEDx Praça Gil Eanes speaker in 2025.</p>
-      <p>I've got the brain of a software engineer and the restless heart of an artist. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
+      <p>I've got the brain of a software engineer and the restless heart of an artist. I'm genuinely curious about what makes communities tick. The rest of that story lives in <a href="{base}/personlab">Personlab</a>.</p>
     </div>
     <dl class="spec">
       <p class="spec-title">Spec sheet</p>
