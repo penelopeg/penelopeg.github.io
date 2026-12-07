@@ -141,6 +141,7 @@
       </div>
       <p class="footer-copyright">
         © {new Date().getFullYear()} Penélope Gonçalves. Made with decaf and good chaos.
+        <a href="{base}/credits">Photo credits</a>
       </p>
     </div>
   </footer>
@@ -353,6 +354,12 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: rgba(243, 235, 221, 0.6);
+  }
+
+  .footer-copyright a {
+    margin-left: var(--spacing-2);
+    color: var(--paper);
+    text-underline-offset: 3px;
   }
 
   .social-links {
