@@ -49,7 +49,7 @@
 | `LabTicker` | decorative live marquee (aria-hidden; content is listed accessibly elsewhere) |
 | `OfflineTicket` | ticket stub with "Limited Run" tag and edition |
 | `MediaClip` | cassette-styled audio/video player with optional transcript |
-| `PhotoCut` | photo cut out as a sticker (`arch`, `circle`, `pill`, `zigzag`, `torn`): paper rim, printed offset shadow, optional handwritten caption |
+| `PhotoCut` | photo cut out as a sticker (`arch`, `circle`, `pill`, `zigzag`, `torn`): taped on with a soft warm shadow, optional handwritten caption |
 | `VideoEmbed` | click-to-play YouTube thumbnail with a pill play sticker; loads youtube-nocookie only on click |
 | `FilterTags` | mono pill filters with colour dot, `aria-pressed` |
 

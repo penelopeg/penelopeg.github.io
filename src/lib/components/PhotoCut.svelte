@@ -55,6 +55,7 @@
 </script>
 
 <figure class="cut cut--{shape}" class:mono style="--w: {width}; --tilt: {tilt}deg">
+  <span class="tape" class:tape--flip={seed % 2 === 0} aria-hidden="true"></span>
   <div class="cut-frame">
     <div class="paper" style="clip-path: {clip}; aspect-ratio: {ratios[shape]}">
       <img
@@ -71,8 +72,9 @@
 </figure>
 
 <style>
-  /* A photo cut out of a magazine and stuck on the page: paper rim + printed offset shadow */
+  /* A photo cut out and taped onto the page, same as the work cards: tape strip + soft warm shadow */
   .cut {
+    position: relative;
     width: var(--w);
     max-width: 100%;
     margin: 0;
@@ -81,25 +83,36 @@
   }
 
   .cut:hover {
-    transform: rotate(calc(var(--tilt) * -1)) translate(-2px, -2px);
+    transform: rotate(calc(var(--tilt) * -0.5)) translateY(-3px);
+  }
+
+  /* Tape over the top edge, like the taped work cards */
+  .tape {
+    top: -0.6rem;
+    left: 50%;
+    margin-left: -2.75rem;
+    transform: rotate(-3deg);
+  }
+  .tape--flip {
+    transform: rotate(4deg);
+  }
+  .cut--circle .tape,
+  .cut--pill .tape {
+    top: -0.2rem;
   }
 
   .paper {
     position: relative;
-    padding: 0.4rem;
-    background: var(--paper-card);
-    box-shadow: 3px 3px 0 var(--ink);
   }
 
-  /* clip-path cuts off box-shadow, so clipped shapes get a drop-shadow on the
-     unclipped wrapper instead (not on the figure, or the caption would get one). */
-  .cut--zigzag .cut-frame,
-  .cut--torn .cut-frame {
-    filter: drop-shadow(3px 3px 0 var(--ink));
+  /* Soft warm shadow that follows the cut shape (box-shadow would be clipped
+     away on zigzag/torn). On the wrapper, not the figure, so the caption gets none. */
+  .cut-frame {
+    filter: drop-shadow(0 10px 14px rgba(38, 33, 28, 0.28)) drop-shadow(0 1px 1px rgba(38, 33, 28, 0.18));
+    transition: filter var(--transition-base, 0.2s ease);
   }
-  .cut--zigzag .paper,
-  .cut--torn .paper {
-    box-shadow: none;
+  .cut:hover .cut-frame {
+    filter: drop-shadow(0 16px 20px rgba(38, 33, 28, 0.34)) drop-shadow(0 1px 1px rgba(38, 33, 28, 0.18));
   }
 
   img {
@@ -116,7 +129,7 @@
 
   .cut--arch .paper,
   .cut--arch img {
-    border-radius: 999px 999px 0.4rem 0.4rem;
+    border-radius: 999px 999px 0.3rem 0.3rem;
   }
   .cut--circle .paper,
   .cut--circle img,
