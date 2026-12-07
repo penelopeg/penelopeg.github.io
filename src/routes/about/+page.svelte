@@ -131,9 +131,12 @@
     background: var(--paper-deep);
   }
 
+  /* Story and spec sheet share one centred column, so they line up */
   .story-grid {
     display: grid;
     gap: var(--spacing-8);
+    max-width: 60rem;
+    margin-inline: auto;
   }
 
   @media (min-width: 900px) {
