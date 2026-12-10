@@ -36,7 +36,9 @@
     open = next;
     if (open) {
       await tick();
-      items[trackKeys.indexOf(value)]?.focus();
+      // The current one is hidden when the menu opens to the side
+      const current = items[trackKeys.indexOf(value)];
+      (visible().includes(current) ? current : visible()[0])?.focus();
     }
   }
 
@@ -48,12 +50,16 @@
   }
 
   /** Arrow keys move through the list; Escape closes it. */
+  /** Items that are on screen (the side row hides the current one) */
+  const visible = () => items.filter((el) => el && el.offsetParent !== null);
+
   function onListKey(/** @type {KeyboardEvent} */ e) {
-    const i = items.indexOf(/** @type {HTMLElement} */ (document.activeElement));
-    const n = trackKeys.length;
+    const list = visible();
+    const i = list.indexOf(/** @type {HTMLElement} */ (document.activeElement));
+    const n = list.length;
     let next = -1;
-    if (e.key === 'ArrowDown') next = (i + 1) % n;
-    if (e.key === 'ArrowUp') next = (i - 1 + n) % n;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
     if (e.key === 'Home') next = 0;
     if (e.key === 'End') next = n - 1;
     if (e.key === 'Escape') {
@@ -65,11 +71,11 @@
     if (e.key === 'Tab') open = false;
     if (next < 0) return;
     e.preventDefault();
-    items[next]?.focus();
+    list[next]?.focus();
   }
 
   function onButtonKey(/** @type {KeyboardEvent} */ e) {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (['ArrowDown', 'ArrowUp', 'ArrowRight'].includes(e.key)) {
       e.preventDefault();
       toggle(true);
     }
@@ -85,7 +91,7 @@
 
 <svelte:window on:click={onWindowClick} />
 
-<span class="picker" class:open bind:this={root}>
+<span class="picker picker--{size}" class:open bind:this={root}>
   <BuildsBadge {size} {on}>
     <button
       bind:this={button}
@@ -261,6 +267,82 @@
     box-shadow: 0 0 0 2px var(--paper-card), 0 0 0 3.5px var(--accent);
   }
 
+  /* On wide screens the menu opens to the side: a row of stickers level with
+     the badge, so it never covers the title below. The current vertical is
+     already on the sticker, so the row only offers the other two. */
+  @media (min-width: 900px) {
+    .menu {
+      top: 50%;
+      right: auto;
+      left: calc(100% + 0.9rem);
+      display: flex;
+      gap: var(--spacing-2);
+      min-width: 0;
+      max-width: none;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      white-space: nowrap;
+      transform: translateY(-50%);
+    }
+
+    .menu:not([hidden]) {
+      animation: slide 0.2s var(--ease-out);
+    }
+
+    .picker--lg .menu {
+      font-size: 1.5rem;
+    }
+
+    .menu li:has([aria-current]) {
+      display: none;
+    }
+
+    .item {
+      gap: var(--spacing-2);
+      padding: 0.35rem 0.85rem;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--border-radius-sticker);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: var(--transition-fast);
+    }
+
+    .item:hover,
+    .item:focus-visible {
+      background: var(--accent);
+      color: var(--paper);
+      transform: translate(-1px, -1px) rotate(-1deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .item:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    .item:hover .dot,
+    .item:focus-visible .dot {
+      border-color: var(--paper);
+    }
+
+    /* Points to where the row opens */
+    .caret {
+      transform: rotate(-90deg);
+    }
+    .open .caret {
+      transform: rotate(90deg);
+    }
+  }
+
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translate(-8px, -50%);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .trigger,
     .caret {
@@ -270,7 +352,11 @@
       transform: rotate(-2deg);
     }
     .menu:not([hidden]) {
-      animation: none;
+      animation: none !important;
+    }
+    .item:hover,
+    .item:focus-visible {
+      transform: none;
     }
   }
 </style>
