@@ -5,6 +5,8 @@
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { worksFor } from '$lib/data/works.js';
   import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
+  import BuildsBadge from '$lib/components/brand/BuildsBadge.svelte';
+  import { tracks } from '$lib/data/tracks.js';
 
   /** @type {'communities' | 'leaders' | 'spaces'} */
   export let track;
@@ -39,6 +41,7 @@
 <section class="ct-hero">
   {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
+    <p class="hero-badge"><BuildsBadge thing={track} color={tracks[track].color} on="hero" /></p>
     <h1>{title} {italic}</h1>
     {#if lead}<p class="lead">{lead}</p>{/if}
   </div>
@@ -85,6 +88,9 @@
 <slot />
 
 <style>
+  .hero-badge {
+    margin: 0 0 var(--spacing-6);
+  }
   .points,
   .works {
     padding: var(--spacing-16) 0;

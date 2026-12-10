@@ -79,7 +79,8 @@ terracotta. Don't dim header text with opacity: paper on terracotta is only
 
 - **Buttons**: no arrows (→ ↗) in labels or links; pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
 - **Cards / frames**: paper card, 1px `--line` border, soft warm shadow, `.tape` strips for a pinned-up feel
-- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Each homepage service card (`ServiceHero`) carries the same cut as its service page, so they read as one: Communities, Leaders (`ServicePage` `cut` prop, overlapping the hero) and Spaces (`/events`). Pick photos from `src/lib/data/stock.js` and update their `used` field
+- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Each vertical's panel in the homepage switcher carries the same cut as its service page (`cut` in `src/lib/data/tracks.js`), so they read as one: Communities, Leaders (`ServicePage` `cut` prop, overlapping the hero) and Spaces (`/events`). Pick photos from `src/lib/data/stock.js` and update their `used` field
+- **"penélopebuilds [thing]" badge**: `BuildsBadge` (`src/lib/components/brand/`) is the wordmark plus a pill sticker naming what's being built, lowercase, in the vertical's colour. It tops every service page hero (`on="hero"`) and case study hero (`caseStudy.badge`, else `client`). On the homepage, `BuildsSwitcher` makes the sticker a set of tabs (communities, leaders, spaces), each opening that vertical's pitch, cut and case file. `/badge` (noindex, not in the nav) draws it to a canvas (`drawBadge.js`) and downloads a PNG (badge, square post or story) for social media
 - **Raw-layer reveal**: work thumbnails peel back on hover/focus to show a sketch or handwritten note (`WorkCard`)
 - **Section headings**: mono eyebrow + optional index chip + Fraunces title (`SectionHeading`)
 - **Motion**: subtle lifts and small rotations (≤3deg) only; everything respects `prefers-reduced-motion`
@@ -136,7 +137,7 @@ A case study is a blog post whose `posts.js` entry has a `caseStudy` object
 (`track`, client, year, role, format, image, stats, note). `BlogLayout` then
 renders the case-file hero, the "at a glance" sheet, numbered chapters and a
 call to action. Its `CaseStudyCard` shows on the homepage (one per vertical,
-`HomeProof`), on its service page (`ServiceProof`, also on `/events`) and in the
+inside the `BuildsSwitcher` tabs), on its service page (`ServiceProof`, also on `/events`) and in the
 "Case studies" shelf on `/blog`. One per vertical (`src/lib/data/tracks.js`):
 Impact Hackers (communities), SheSapiens retreat (leaders), Meetballs (spaces).
 

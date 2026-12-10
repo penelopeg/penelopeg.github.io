@@ -1,32 +1,8 @@
 <script>
   import { base } from '$lib/paths';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
-  import PhotoCut from '$lib/components/PhotoCut.svelte';
+  import BuildsSwitcher from '$lib/components/brand/BuildsSwitcher.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
-
-  const services = [
-    {
-      href: '/communities',
-      title: 'Communities',
-      text: 'Helping founders build places people come back to.',
-      // Same photos as each service page's own cut, so the card and the page match.
-      // Widths give every shape the same 9rem height, so the card titles line up.
-      cut: { src: '/images/community-map/hands-on-the-map.jpg', shape: 'arch', tilt: 3, width: '7.2rem' }
-    },
-    {
-      href: '/leaders',
-      title: 'Leaders',
-      text: 'Mentoring, so communities outlast the people who started them.',
-      building: false,
-      cut: { src: '/images/community-map/presenting-red-threads.jpg', shape: 'circle', tilt: -2, position: 'center 25%', width: '9rem' }
-    },
-    {
-      href: '/events',
-      title: 'Spaces',
-      text: 'Events and formats where different people solve problems together.',
-      cut: { src: '/images/gatherings/arched-hall-gathering.jpg', shape: 'torn', tilt: 2, width: '12rem' }
-    }
-  ];
 </script>
 
 <section class="ct-hero hero" aria-labelledby="hero-title">
@@ -53,20 +29,7 @@
     <h2 id="services-title" class="tagline">
       We need to build more <span class="serif-italic">places people come back to.</span>
     </h2>
-    <ul class:has-cuts={services.some((s) => s.cut)}>
-      {#each services as s, i (s.href)}
-        <li>
-          <a href="{base}{s.href}" class="service">
-            {#if s.cut}
-              <span class="service-cut"><PhotoCut {...s.cut} seed={i + 2} /></span>
-            {/if}
-            {#if s.building}<span class="building">building…</span>{/if}
-            <span class="name">{s.title}</span>
-            <span class="text">{s.text}</span>
-          </a>
-        </li>
-      {/each}
-    </ul>
+    <BuildsSwitcher />
     <p class="quiz-link">
       Not sure which one fits? <a href="{base}/communitylab">Take the Community Lab quiz</a>
     </p>
@@ -99,22 +62,6 @@
     text-underline-offset: 4px;
   }
 
-  /* Sits on the card's top edge, outside the content flow */
-  .building {
-    position: absolute;
-    top: -0.75rem;
-    right: 1.25rem;
-    padding: 0.15rem 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    background: var(--ochre);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--border-radius-sticker);
-    box-shadow: 2px 2px 0 var(--ink);
-    transform: rotate(3deg);
-  }
-
   .services {
     padding: var(--spacing-16) 0 var(--spacing-8);
   }
@@ -131,80 +78,4 @@
     color: var(--terracotta);
   }
 
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: var(--spacing-6);
-  }
-  @media (min-width: 900px) {
-    ul {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .service {
-    position: relative;
-    display: grid;
-    gap: var(--spacing-3);
-    height: 100%;
-    padding: var(--spacing-8);
-    background: var(--paper-card);
-    border: 1px solid var(--line);
-    border-radius: var(--border-radius-card);
-    text-decoration: none;
-    transition: var(--transition-base);
-  }
-  .service:hover,
-  .service:focus-visible {
-    transform: translateY(-3px) rotate(-0.5deg);
-    box-shadow: var(--shadow-card);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .service:hover,
-    .service:focus-visible {
-      transform: none;
-    }
-  }
-  /* Each card carries its service's photo cut, floated in the top-right corner
-     and stuck over the card's edge: the title starts at the top beside it, and
-     the description starts on a clean line below it (no ragged wrap). */
-  ul.has-cuts {
-    padding-top: var(--spacing-12);
-    row-gap: var(--spacing-12);
-  }
-  .has-cuts .service {
-    display: flow-root;
-  }
-  .has-cuts .name,
-  .has-cuts .text {
-    display: block;
-  }
-  .has-cuts .name {
-    margin: var(--spacing-2) 0 var(--spacing-3);
-    font-size: clamp(1.45rem, 5vw, 1.8rem);
-  }
-  .has-cuts .text {
-    clear: right;
-  }
-  .service-cut {
-    float: right;
-    margin: calc(var(--spacing-8) * -1 - var(--spacing-12)) calc(var(--spacing-3) * -1) var(--spacing-1) var(--spacing-3);
-  }
-  .service-cut :global(figure) {
-    margin: 0;
-  }
-
-  .name {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 600;
-  }
-  .text {
-    color: var(--ink-soft);
-  }
-  .go {
-    color: var(--terracotta);
-    font-size: 1.4rem;
-  }
 </style>

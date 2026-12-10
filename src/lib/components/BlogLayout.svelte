@@ -6,6 +6,7 @@
   import { BOOKING_URL } from '$lib/data/communitylab.js';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
+  import BuildsBadge from '$lib/components/brand/BuildsBadge.svelte';
 
   export let title = '';
   export let subtitle = '';
@@ -27,6 +28,7 @@
   <div class="ct-hero case-hero" style="--accent: {track.color}">
     <HeroPhoto src={cs.image} position={cs.imagePosition ?? 'center'} />
     <div class="container">
+      <p class="case-badge"><BuildsBadge thing={cs.badge ?? cs.client} color={track.color} on="hero" /></p>
       <p class="eyebrow case-eyebrow">Case study · <a href="{base}{track.href}">{track.label}</a></p>
       <h1>{title}</h1>
       {#if subtitle || description}<p class="lead">{subtitle || description}</p>{/if}
@@ -660,6 +662,9 @@
     max-width: 40rem;
     font-size: 1.2rem;
     margin: 0;
+  }
+  .case-badge {
+    margin: 0 0 var(--spacing-6);
   }
   .case-eyebrow a {
     color: inherit;

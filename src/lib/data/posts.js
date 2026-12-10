@@ -12,6 +12,8 @@ import { dev } from "$app/environment";
  *
  * A post with `caseStudy` is a case study: it gets the case-file header on
  * its page and its card shows on the homepage, its service page and /blog.
+ * `badge` is the short name for its "penélopebuilds [badge]" lockup
+ * (defaults to `client`).
  *
  * @typedef {{
  *   track: import("./tracks.js").Track,
@@ -23,7 +25,8 @@ import { dev } from "$app/environment";
  *   imageAlt?: string,
  *   imagePosition?: string,
  *   stats: { value: string, label: string }[],
- *   note?: string
+ *   note?: string,
+ *   badge?: string
  * }} CaseStudy
  *
  * @typedef {{
@@ -101,6 +104,7 @@ const allPosts = [
     caseStudy: {
       track: "spaces",
       client: "Meetballs by Geek Sessions",
+      badge: "meetballs",
       year: "TBC",
       role: "TBC",
       format: "Informal gatherings",

@@ -5,6 +5,9 @@
   import { caseStudyPerTrack } from '$lib/data/posts.js';
   import { testimonials } from '$lib/data/testimonials.js';
 
+  /** Show the case files grid. Off on the homepage, where the switcher shows them. */
+  export let cases = true;
+
   // Pick one quote per vertical first, so the wall covers all three
   const order = ['communities', 'leaders', 'spaces'];
   const firsts = order.map((t) => testimonials.find((q) => q.track === t)).filter(Boolean);
@@ -12,7 +15,7 @@
 </script>
 
 <!-- Proof: one case file per vertical, then what people say. Each block hides itself until it has content. -->
-{#if caseStudyPerTrack.length}
+{#if cases && caseStudyPerTrack.length}
   <section class="cases" aria-labelledby="cases-title">
     <div class="container">
       <SectionHeading
