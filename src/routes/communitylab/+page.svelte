@@ -2,7 +2,11 @@
   import { base } from '$lib/paths';
   import CommunityQuiz from '$lib/components/retreat/CommunityQuiz.svelte';
   import FormatFinder from '$lib/components/retreat/FormatFinder.svelte';
-  import { BOOKING_URL, testimonials, problems } from '$lib/data/communitylab.js';
+  import { BOOKING_URL, problems } from '$lib/data/communitylab.js';
+  import { testimonialsFor } from '$lib/data/testimonials.js';
+  import Testimonials from '$lib/components/proof/Testimonials.svelte';
+
+  const testimonials = [...testimonialsFor('leaders'), ...testimonialsFor('communities')].slice(0, 2);
 
   /** @type {{ winner: string, door: 'leader' | 'org' | null } | null} */
   let outcome = null;
@@ -88,14 +92,7 @@
   <section class="voices">
     <div class="container narrow">
       <h2>What people say.</h2>
-      <div class="quotes">
-        {#each testimonials as t (t.name)}
-          <figure>
-            <blockquote>{t.quote}</blockquote>
-            <figcaption><strong>{t.name}</strong>, {t.role}</figcaption>
-          </figure>
-        {/each}
-      </div>
+      <Testimonials items={testimonials} />
     </div>
   </section>
 {/if}
@@ -172,36 +169,4 @@
     margin: 0;
     color: var(--ink-soft);
   }
-
-  .quotes {
-    display: grid;
-    gap: var(--spacing-8);
-  }
-
-  @media (min-width: 768px) {
-    .quotes {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  figure {
-    margin: 0;
-    padding: var(--spacing-6);
-    background: var(--paper-card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-  }
-
-  blockquote {
-    margin: 0 0 var(--spacing-4);
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.35;
-  }
-
-  figcaption {
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-  }
-
 </style>

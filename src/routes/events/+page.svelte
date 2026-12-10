@@ -5,6 +5,7 @@
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
   import VideoEmbed from '$lib/components/VideoEmbed.svelte';
+  import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -202,6 +203,7 @@
   </div>
 </section>
 
+<ServiceProof track="spaces" />
 
 <div class="events-content">
   <div class="container">

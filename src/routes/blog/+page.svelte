@@ -1,13 +1,15 @@
 <script>
   import { base } from '$lib/paths';
-  import { posts, formatDate } from '$lib/data/posts.js';
+  import { posts, essays, caseStudies, formatDate } from '$lib/data/posts.js';
+  import CaseStudyCard from '$lib/components/proof/CaseStudyCard.svelte';
   import { tedx, interviews, articles } from '$lib/data/press.js';
   import VideoEmbed from '$lib/components/VideoEmbed.svelte';
 
   // Spotlight: posts flagged `featured` (max 2), otherwise the two newest
-  const flagged = posts.filter((p) => p.featured).slice(0, 2);
-  const spotlight = flagged.length ? flagged : posts.slice(0, 2);
-  const rest = posts.filter((p) => !spotlight.includes(p));
+  // Case studies have their own shelf below, so the spotlight is for essays.
+  const flagged = essays.filter((p) => p.featured).slice(0, 2);
+  const spotlight = flagged.length ? flagged : essays.slice(0, 2);
+  const rest = essays.filter((p) => !spotlight.includes(p));
 </script>
 
 <svelte:head>
@@ -63,6 +65,15 @@
           </a>
         {/each}
       </div>
+
+      {#if caseStudies.length}
+        <h2 class="label all">Case studies</h2>
+        <div class="case-grid">
+          {#each caseStudies as post, i (post.slug)}
+            <CaseStudyCard {post} {i} />
+          {/each}
+        </div>
+      {/if}
 
       <h2 class="label all">On video & in print</h2>
       <div class="press">
@@ -343,6 +354,13 @@
   }
 
   /* ── Cards (the original blog cards) ── */
+  .case-grid {
+    display: grid;
+    gap: var(--spacing-12) var(--spacing-8);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    margin-bottom: var(--spacing-16);
+  }
+
   .posts-grid {
     display: grid;
     gap: var(--spacing-8);

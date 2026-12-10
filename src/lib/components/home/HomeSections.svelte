@@ -4,7 +4,7 @@
   import OfflineTicket from '$lib/components/OfflineTicket.svelte';
   import { experiments } from '$lib/data/lab.js';
   import { offlineConcepts } from '$lib/data/offline.js';
-  import { posts, formatDate } from '$lib/data/posts.js';
+  import { essays, formatDate } from '$lib/data/posts.js';
 
   // "Limited runs" is parked for now. Flip to true to bring it back.
   const showLimitedRuns = false;
@@ -13,7 +13,7 @@
   export let lab = true;
   export let notebook = true;
 
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = essays.slice(0, 3);
 
 </script>
 

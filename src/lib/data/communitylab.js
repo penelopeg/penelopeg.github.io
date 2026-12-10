@@ -1,5 +1,5 @@
 /**
- * Community Lab: offers, testimonials and proof points.
+ * Community Lab: offers and proof points. Testimonials live in testimonials.js.
  * Edit prices and copy here; the page reads everything from this file.
  *
  * Payment: nothing is taken on the site. Every button goes to the booking
@@ -90,13 +90,6 @@ export const doors = [
   },
 ];
 
-/**
- * Two testimonials, to be added. The section stays hidden until this has
- * entries, so nothing is shown that someone didn't actually say.
- *
- * @type {{ quote: string, name: string, role: string }[]}
- */
-export const testimonials = [];
 
 /**
  * "Why me" as a road trip: one stop per chapter, oldest first. Years come from
