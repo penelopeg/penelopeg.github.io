@@ -150,6 +150,9 @@ entries show in `npm run dev` only.
 Drafts: `draft: true` in `posts.js` plus the guard `+page.js` in the post's
 folder keep a post out of the build; delete both to publish.
 
+To write one, use the `case-study` skill (`.claude/skills/case-study/`): it
+interviews Penélope, writes the files, checks them and publishes on request.
+
 ### Talks, interviews & press
 
 `src/lib/data/press.js` holds the TEDx talk (highlight at the top of `/blog`),
