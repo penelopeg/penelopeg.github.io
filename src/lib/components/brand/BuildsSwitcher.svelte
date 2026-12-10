@@ -1,7 +1,6 @@
 <script>
   import { base } from '$lib/paths';
-  import { tick } from 'svelte';
-  import BuildsBadge from './BuildsBadge.svelte';
+  import BuildsPicker from './BuildsPicker.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
   import CaseStudyCard from '$lib/components/proof/CaseStudyCard.svelte';
   import { tracks, trackKeys } from '$lib/data/tracks.js';
@@ -12,46 +11,12 @@
 
   /** @type {import('$lib/data/tracks.js').Track} */
   let active = 'communities';
-  /** @type {Record<string, HTMLButtonElement>} */
-  const tabs = {};
-
-  /** Arrow keys move between tabs (WAI-ARIA tabs pattern) */
-  async function onKey(/** @type {KeyboardEvent} */ e) {
-    const i = trackKeys.indexOf(active);
-    let next = -1;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % trackKeys.length;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + trackKeys.length) % trackKeys.length;
-    if (e.key === 'Home') next = 0;
-    if (e.key === 'End') next = trackKeys.length - 1;
-    if (next < 0) return;
-    e.preventDefault();
-    active = trackKeys[next];
-    await tick();
-    tabs[active]?.focus();
-  }
 </script>
 
-<!-- "penélopebuilds [communities | leaders | spaces]": the badge's sticker is a set of tabs -->
-<div class="switcher" style="--accent: {tracks[active].color}">
-  <BuildsBadge size="lg">
-    <span class="tabs" role="tablist" aria-label="What I build">
-      {#each trackKeys as key, i (key)}
-        <button
-          bind:this={tabs[key]}
-          id="builds-tab-{key}"
-          class="tab"
-          class:sticker={active === key}
-          style="--accent: {tracks[key].color}; --tilt: {[-2, 1.5, -1][i]}deg"
-          role="tab"
-          aria-selected={active === key}
-          aria-controls="builds-panel-{key}"
-          tabindex={active === key ? 0 : -1}
-          on:click={() => (active = key)}
-          on:keydown={onKey}>{tracks[key].label.toLowerCase()}</button
-        >
-      {/each}
-    </span>
-  </BuildsBadge>
+<!-- "penélopebuilds [communities ▾]": pick a vertical from the badge's dropdown -->
+<div class="switcher">
+  <BuildsPicker bind:value={active} size="lg" />
+  <p class="visually-hidden" aria-live="polite">Showing {active}</p>
 
   {#each trackKeys as key (key)}
     {@const t = tracks[key]}
@@ -59,8 +24,6 @@
     <div
       id="builds-panel-{key}"
       class="panel"
-      role="tabpanel"
-      aria-labelledby="builds-tab-{key}"
       hidden={active !== key}
     >
       <div class="pitch">
@@ -81,49 +44,6 @@
   .switcher {
     display: grid;
     gap: var(--spacing-12);
-  }
-
-  .tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3em;
-  }
-
-  /* Inactive tabs: a dashed outline waiting to be stuck down */
-  .tab {
-    font: inherit;
-    font-weight: 600;
-    line-height: 1;
-    padding: 0.22em 0.6em 0.28em;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
-    border-radius: var(--border-radius-sticker);
-    cursor: pointer;
-    transition: var(--transition-fast);
-  }
-
-  .tab:hover {
-    color: var(--ink);
-    border-color: var(--ink);
-    transform: rotate(var(--tilt));
-  }
-
-  .tab:focus-visible {
-    outline: 3px solid var(--cobalt);
-    outline-offset: 4px;
-  }
-
-  /* The selected tab is stuck down: BuildsBadge's sticker look */
-  .tabs .tab.sticker,
-  .tabs .tab.sticker:hover {
-    color: var(--paper);
-    background: var(--accent);
-    border: 2px solid var(--ink);
-    box-shadow: 0.12em 0.12em 0 var(--ink);
-    transform: rotate(var(--tilt));
-    cursor: default;
   }
 
   .pitch {
@@ -171,9 +91,6 @@
   @media (prefers-reduced-motion: reduce) {
     .panel:not([hidden]) {
       animation: none;
-    }
-    .tab:hover {
-      transform: none;
     }
   }
 </style>

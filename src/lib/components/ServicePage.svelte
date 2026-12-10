@@ -5,8 +5,7 @@
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { worksFor } from '$lib/data/works.js';
   import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
-  import BuildsBadge from '$lib/components/brand/BuildsBadge.svelte';
-  import { tracks } from '$lib/data/tracks.js';
+  import BuildsPicker from '$lib/components/brand/BuildsPicker.svelte';
 
   /** @type {'communities' | 'leaders' | 'spaces'} */
   export let track;
@@ -41,7 +40,7 @@
 <section class="ct-hero">
   {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
-    <p class="hero-badge"><BuildsBadge thing={track} color={tracks[track].color} on="hero" /></p>
+    <p class="hero-badge"><BuildsPicker value={track} mode="links" on="hero" label="More of what I build" /></p>
     <h1>{title} {italic}</h1>
     {#if lead}<p class="lead">{lead}</p>{/if}
   </div>

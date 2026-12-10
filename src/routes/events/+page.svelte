@@ -6,8 +6,7 @@
   import PhotoCut from '$lib/components/PhotoCut.svelte';
   import VideoEmbed from '$lib/components/VideoEmbed.svelte';
   import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
-  import BuildsBadge from '$lib/components/brand/BuildsBadge.svelte';
-  import { tracks } from '$lib/data/tracks.js';
+  import BuildsPicker from '$lib/components/brand/BuildsPicker.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -176,7 +175,7 @@
 <div class="events-hero ct-hero">
   <HeroPhoto src="/images/community-map/exhibit-opening.jpg" position="center 45%" />
   <div class="container">
-    <p class="hero-badge"><BuildsBadge thing="spaces" color={tracks.spaces.color} on="hero" /></p>
+    <p class="hero-badge"><BuildsPicker value="spaces" mode="links" on="hero" label="More of what I build" /></p>
     <h1>Spaces <span class="serif-italic">to play in.</span></h1>
     <p class="lead">Events and formats where different people solve problems together, in venues that don't usually allow it.</p>
   </div>
