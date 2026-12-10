@@ -3,11 +3,9 @@
   import { page } from '$app/state';
   import { posts } from '$lib/data/posts.js';
   import { tracks } from '$lib/data/tracks.js';
-  import { testimonialById } from '$lib/data/testimonials.js';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
-  import TestimonialNote from '$lib/components/proof/TestimonialNote.svelte';
 
   export let title = '';
   export let subtitle = '';
@@ -20,10 +18,9 @@
   $: prev = currentIndex > 0 ? posts[currentIndex - 1] : null;
   $: next = currentIndex >= 0 && currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
 
-  // Case studies get the case-file header, a pull-quote and a call to action
+  // Case studies get the case-file header and a call to action
   $: cs = posts[currentIndex]?.caseStudy;
   $: track = cs ? tracks[cs.track] : null;
-  $: quote = cs ? testimonialById(cs.testimonial) : undefined;
 </script>
 
 {#if cs && track}
@@ -96,11 +93,6 @@
       </div>
 
       {#if cs && track}
-        {#if quote}
-          <div class="case-quote">
-            <TestimonialNote testimonial={quote} large />
-          </div>
-        {/if}
         <aside class="case-cta" aria-label="Work together">
           <p class="handwritten case-cta-note" aria-hidden="true">your turn?</p>
           <h2>Want something like this for your {cs.track === 'spaces' ? 'space' : cs.track === 'leaders' ? 'leaders' : 'community'}?</h2>
@@ -796,13 +788,9 @@
     border-radius: var(--border-radius-sticker);
   }
 
-  .case-quote {
-    margin: var(--spacing-16) 0 var(--spacing-12);
-  }
-
   .case-cta {
     position: relative;
-    margin: var(--spacing-12) 0 var(--spacing-16);
+    margin: var(--spacing-16) 0;
     padding: var(--spacing-12) var(--spacing-8);
     text-align: center;
     border: 2px solid var(--ink);

@@ -22,7 +22,7 @@
   </blockquote>
   <figcaption>
     {#if testimonial.photo}
-      <img src="{base}{testimonial.photo}" alt="" loading="lazy" decoding="async" />
+      <img src="{base}{testimonial.photo}" alt="" width="48" height="48" loading="lazy" decoding="async" />
     {:else}
       <span class="initial" aria-hidden="true">{testimonial.name.charAt(0)}</span>
     {/if}
@@ -103,17 +103,19 @@
     border-top: 1px dashed var(--line);
   }
 
+  /* Client photo, or their initial when there's none: a round cut with a ring in the vertical's colour */
   img,
   .initial {
     flex: none;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 3rem;
+    height: 3rem;
     border-radius: 999px;
+    box-shadow: 0 0 0 2px var(--paper-card), 0 0 0 4px var(--accent);
   }
 
   img {
     object-fit: cover;
-    filter: grayscale(1) contrast(1.1);
+    filter: contrast(1.05) saturate(0.9);
   }
 
   .initial {

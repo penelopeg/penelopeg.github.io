@@ -23,8 +23,7 @@ import { dev } from "$app/environment";
  *   imageAlt?: string,
  *   imagePosition?: string,
  *   stats: { value: string, label: string }[],
- *   note?: string,
- *   testimonial?: string
+ *   note?: string
  * }} CaseStudy
  *
  * @typedef {{
@@ -64,7 +63,6 @@ const allPosts = [
         { value: "Junk Drawer", label: "a community born from it" },
       ],
       note: "where it all started",
-      testimonial: "sample-communities",
     },
   },
   {
@@ -90,32 +88,30 @@ const allPosts = [
         { value: "TBC", label: "countries represented" },
       ],
       note: "leaders, not attendees",
-      testimonial: "sample-leaders",
     },
   },
   {
-    slug: "case-portugal-tech-week",
-    title: "Portugal Tech Week: turning a palace into a place people wanted to be",
+    slug: "case-meetballs",
+    title: "Meetballs: no stage, no agenda, just the right people in a room",
     description:
-      "Bringing a heritage venue to life for Portugal Tech Week, a decentralised festival of 500+ events across 15 cities.",
+      "Informal gatherings that work as an incubator of communities, where the community decides what to run.",
     date: "2026-12-08",
     tags: ["case study", "events", "spaces"],
     draft: true,
     caseStudy: {
       track: "spaces",
-      client: "Portugal Tech Week",
-      year: "2026",
+      client: "Meetballs by Geek Sessions",
+      year: "TBC",
       role: "TBC",
-      format: "Decentralised tech festival",
-      image: "/images/gatherings/arched-hall-gathering.jpg",
-      imageAlt: "People gathered in a white arched heritage hall, listening to a speaker on the stairs",
+      format: "Informal gatherings",
+      image: "/images/events/meetballs.jpg",
+      imageAlt: "People talking around tables at a Meetballs gathering",
       stats: [
-        { value: "8k", label: "registrations at the palace venue" },
-        { value: "500+", label: "events across the festival" },
-        { value: "15", label: "Portuguese cities" },
+        { value: "Weekly", label: "the community decides what to run" },
+        { value: "TBC", label: "people through the door" },
+        { value: "TBC", label: "communities incubated" },
       ],
-      note: "institutional, but fun",
-      testimonial: "sample-spaces",
+      note: "where the best intros happen",
     },
   },
   // ── Essays ──

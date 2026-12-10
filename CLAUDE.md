@@ -133,17 +133,19 @@ renders statically (struck roles + card grid). Role content:
 ### Case studies & testimonials
 
 A case study is a blog post whose `posts.js` entry has a `caseStudy` object
-(`track`, client, year, role, format, image, stats, optional `testimonial` id).
-`BlogLayout` then renders the case-file hero, the "at a glance" sheet, the
-numbered chapters, the pull-quote and a call to action. Its `CaseStudyCard`
-shows on the homepage (one per vertical, `HomeProof`), on its service page
-(`ServiceProof`, also on `/events`) and in the "Case studies" shelf on `/blog`.
-Aim for one per vertical: communities, leaders, spaces (`src/lib/data/tracks.js`).
+(`track`, client, year, role, format, image, stats, note). `BlogLayout` then
+renders the case-file hero, the "at a glance" sheet, numbered chapters and a
+call to action. Its `CaseStudyCard` shows on the homepage (one per vertical,
+`HomeProof`), on its service page (`ServiceProof`, also on `/events`) and in the
+"Case studies" shelf on `/blog`. One per vertical (`src/lib/data/tracks.js`):
+Impact Hackers (communities), SheSapiens retreat (leaders), Meetballs (spaces).
 
 Testimonials live in `src/lib/data/testimonials.js`, tagged by `track`, and
-render as pinned notes (`Testimonials` / `TestimonialNote`) on the homepage,
-the service pages, the case studies and Community Lab. Only real, approved
-quotes go live: `sample: true` entries show in `npm run dev` only.
+render as pinned notes (`Testimonials` / `TestimonialNote`) on the homepage's
+olive board and on Community Lab. Not next to case studies for now. Each can
+have a small client `photo`; without one it shows their initial in a circle in
+the vertical's colour. Only real, approved quotes go live: `sample: true`
+entries show in `npm run dev` only.
 
 Drafts: `draft: true` in `posts.js` plus the guard `+page.js` in the post's
 folder keep a post out of the build; delete both to publish.

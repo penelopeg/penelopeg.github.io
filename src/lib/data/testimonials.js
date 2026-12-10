@@ -1,15 +1,17 @@
 import { dev } from "$app/environment";
 
 /**
- * What people say, in their own words. Used on the homepage, the service
- * pages (filtered by `track`), the case studies (by `id`) and Community Lab.
+ * What people say, in their own words. Shown on the homepage board (one
+ * per vertical first) and on Community Lab.
  *
  * Only real, approved quotes go live. Entries marked `sample: true` are
  * placeholders for the design and only show in `npm run dev`: replace them,
  * don't publish them.
  *
- * `photo`: optional path under /static for a small circular cut. Check
- * consent first. `note`: optional handwritten margin note.
+ * `photo`: optional path under /static, e.g. /images/people/name.jpg (a
+ * square crop, ~200px, with their consent). Without one, the note shows
+ * their initial in a circle in the vertical's colour.
+ * `note`: optional handwritten margin note.
  *
  * @typedef {{
  *   id: string,
@@ -66,6 +68,3 @@ export const testimonials = allTestimonials.filter((t) => dev || !t.sample);
 
 /** @param {import("./tracks.js").Track} track */
 export const testimonialsFor = (track) => testimonials.filter((t) => t.track === track);
-
-/** @param {string | undefined} id */
-export const testimonialById = (id) => testimonials.find((t) => t.id === id);
