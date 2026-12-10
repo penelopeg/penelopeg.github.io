@@ -38,6 +38,12 @@ Ask which case study (one of the three drafts, or a new one) if it isn't
 clear. For an existing draft, read its `posts.js` entry and `+page.md` first
 and only ask for what is still `TBC`/`TODO`.
 
+**Coming from claude.ai?** The claude.ai version of this skill does the
+interview there and hands over `posts-entry.js`, `+page.md`, `+page.js` and a
+`handoff.md`. When she brings those, skip the interview: put the files in
+place (step 4), check them against the template and the ground rules, then
+continue from step 3 for the photo if it's `TBC`, and step 5.
+
 ### 2. Interview
 
 Use the question bank in `references/questions.md`. Ask in rounds, not all at
