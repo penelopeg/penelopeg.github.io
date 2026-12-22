@@ -5,7 +5,6 @@
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { worksFor } from '$lib/data/works.js';
   import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
-  import BuildsPicker from '$lib/components/brand/BuildsPicker.svelte';
 
   /** @type {'communities' | 'leaders' | 'spaces'} */
   export let track;
@@ -40,7 +39,6 @@
 <section class="ct-hero">
   {#if photo}<HeroPhoto src={photo.src} position={photo.position} />{/if}
   <div class="container">
-    <p class="hero-badge"><BuildsPicker value={track} mode="links" on="hero" label="More of what I build" /></p>
     <h1>{title} {italic}</h1>
     {#if lead}<p class="lead">{lead}</p>{/if}
   </div>
@@ -87,9 +85,6 @@
 <slot />
 
 <style>
-  .hero-badge {
-    margin: 0 0 var(--spacing-6);
-  }
   .points,
   .works {
     padding: var(--spacing-16) 0;

@@ -15,7 +15,7 @@
 </script>
 
 <figure class="note" class:large style="--tilt: {tilt}deg; --accent: {accent}">
-  <span class="tape" class:tape--flip={i % 2 === 1} aria-hidden="true"></span>
+  <span class="tape tape--solid" class:tape--flip={i % 2 === 1} aria-hidden="true"></span>
   <span class="mark" aria-hidden="true">“</span>
   <blockquote>
     <p>{testimonial.quote}</p>

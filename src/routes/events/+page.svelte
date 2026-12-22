@@ -6,7 +6,6 @@
   import PhotoCut from '$lib/components/PhotoCut.svelte';
   import VideoEmbed from '$lib/components/VideoEmbed.svelte';
   import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
-  import BuildsPicker from '$lib/components/brand/BuildsPicker.svelte';
   import { BOOKING_URL } from '$lib/data/communitylab.js';
 
   
@@ -175,7 +174,6 @@
 <div class="events-hero ct-hero">
   <HeroPhoto src="/images/community-map/exhibit-opening.jpg" position="center 45%" />
   <div class="container">
-    <p class="hero-badge"><BuildsPicker value="spaces" mode="links" on="hero" label="More of what I build" /></p>
     <h1>Spaces <span class="serif-italic">to play in.</span></h1>
     <p class="lead">Events and formats where different people solve problems together, in venues that don't usually allow it.</p>
   </div>
@@ -269,9 +267,6 @@
 </div>
 
 <style>
-  .hero-badge {
-    margin: 0 0 var(--spacing-6);
-  }
 
   .service-call {
     padding: var(--spacing-12) 0 var(--spacing-4);

@@ -88,6 +88,7 @@
   </div>
 </section>
 
+<!-- Testimonials parked until there are real, approved quotes. Uncomment to bring them back.
 {#if testimonials.length > 0}
   <section class="voices">
     <div class="container narrow">
@@ -96,6 +97,7 @@
     </div>
   </section>
 {/if}
+-->
 
 
 <style>

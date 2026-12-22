@@ -5,7 +5,7 @@
   export let src;
   /** Leave empty when the cut is decorative. */
   export let alt = '';
-  /** @type {'arch' | 'circle' | 'pill' | 'zigzag' | 'torn'} */
+  /** @type {'arch' | 'circle' | 'pill' | 'zigzag' | 'torn' | 'torn-tall'} */
   export let shape = 'arch';
   /** Small rotation in degrees (keep within ±3). */
   export let tilt = 0;
@@ -20,7 +20,7 @@
   /** Seed for the torn edge, so two torn cuts on one page look different. */
   export let seed = 1;
 
-  const ratios = { arch: '4 / 5', circle: '1 / 1', pill: '3 / 5', zigzag: '5 / 4', torn: '4 / 3' };
+  const ratios = { arch: '4 / 5', circle: '1 / 1', pill: '3 / 5', zigzag: '5 / 4', torn: '4 / 3', 'torn-tall': '3 / 4' };
 
   // Deterministic jitter so SSR and the browser draw the same edge.
   function rand(n) {
@@ -49,13 +49,24 @@
     return pts;
   }
 
+  // The same torn paper, portrait: the tear runs down the right and along the bottom.
+  function tornTall() {
+    const pts = [[0.5, 0.5], [99, 0], [99.5, 18]];
+    let k = 0;
+    for (let y = 22; y < 97; y += 4) pts.push([95.5 + rand(k++) * 4.5, y]);
+    for (let x = 97; x > 1; x -= 6) pts.push([x, 96.5 + rand(k++) * 3.5]);
+    pts.push([0, 80]);
+    return pts;
+  }
+
   const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}% ${y.toFixed(1)}%`).join(', ')})`;
 
-  $: clip = shape === 'zigzag' ? poly(zigzag()) : shape === 'torn' ? poly(torn()) : 'none';
+  $: clip =
+    shape === 'zigzag' ? poly(zigzag()) : shape === 'torn' ? poly(torn()) : shape === 'torn-tall' ? poly(tornTall()) : 'none';
 </script>
 
 <figure class="cut cut--{shape}" class:mono style="--w: {width}; --tilt: {tilt}deg">
-  <span class="tape" class:tape--flip={seed % 2 === 0} aria-hidden="true"></span>
+  <span class="tape tape--solid" class:tape--flip={seed % 2 === 0} aria-hidden="true"></span>
   <div class="cut-frame">
     <div class="paper" style="clip-path: {clip}; aspect-ratio: {ratios[shape]}">
       <img

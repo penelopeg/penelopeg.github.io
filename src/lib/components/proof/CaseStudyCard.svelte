@@ -19,7 +19,7 @@
 </script>
 
 <article class="file file--{variant}" style="--accent: {track.color}; --tilt: {tilt}deg">
-  <span class="tab">Case file · {track.label}</span>
+  <span class="tab">{track.label}</span>
   <div class="sheet">
     <div class="photo">
       <span class="tape" class:tape--flip={i % 2 === 1} aria-hidden="true"></span>

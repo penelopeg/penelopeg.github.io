@@ -15,6 +15,11 @@ import { dev } from "$app/environment";
  * `badge` is the short name for its "penélopebuilds [badge]" lockup
  * (defaults to `client`).
  *
+ * Other posts get the same terracotta header without the case sheet, and an
+ * optional `image` goes behind it like a case study's photo. Every badge
+ * lives in the nav bar: a case study's `badge`/`client`, a post's `badge`,
+ * else "chaos theory".
+ *
  * @typedef {{
  *   track: import("./tracks.js").Track,
  *   client: string,
@@ -37,6 +42,9 @@ import { dev } from "$app/environment";
  *   date: string,
  *   tags: string[],
  *   featured?: boolean,
+ *   badge?: string,
+ *   image?: string,
+ *   imagePosition?: string,
  *   draft?: boolean,
  *   caseStudy?: CaseStudy
  * }} Post
@@ -121,6 +129,7 @@ const allPosts = [
   // ── Essays ──
   {
     slug: "inspired-by-1-community",
+    image: "/images/community-map/threads-closeup-faro.jpg",
     title: "InspiredBy #1: Community",
     description:
       "A curated roundup of community builders, social impact projects, documentary picks, and inspiring founders from the Algarve ecosystem.",
@@ -129,6 +138,7 @@ const allPosts = [
   },
   {
     slug: "face-of-suffering",
+    image: "/images/community-map/hand-on-shoulder.jpg",
     title: "In the face of suffering you'll probably do jack shit",
     description:
       "On cowardice, solidarity, small acts of rebellion, and why building community before the emergency is the point.",
@@ -137,6 +147,7 @@ const allPosts = [
   },
   {
     slug: "resolutions-fail-copycat",
+    image: "/images/tedx/tedx-slide-toxic.jpg",
     title: "Your resolutions fail because you're being a copycat",
     description:
       "Why blindly copying others' routines leads to failed resolutions, and how to adapt advice to your own circumstances.",
@@ -145,6 +156,7 @@ const allPosts = [
   },
   {
     slug: "in-defense-of-goblin-mode",
+    image: "/images/community-map/chatting-at-the-exhibit.jpg",
     title: "In defense of Goblin Mode",
     description:
       "Embracing productive chaos and rejecting social perfectionism through intentionally unscripted living.",
@@ -153,6 +165,7 @@ const allPosts = [
   },
   {
     slug: "recognition-paradox",
+    image: "/images/tedx/tedx-spotlight.jpg",
     title: "The Recognition Paradox",
     description:
       "Thoughts on identity, networking, and the struggle between wanting recognition and being terrified of being seen.",
@@ -161,6 +174,7 @@ const allPosts = [
   },
   {
     slug: "drive-30",
+    image: "/images/tedx/tedx-stage-walk.jpg",
     title: "Learning how to drive at 30",
     description:
       "On learning to drive at 30, facing fears, and how avoiding things don't make them go away.",
@@ -169,6 +183,7 @@ const allPosts = [
   },
   {
     slug: "things-doomscrolling",
+    image: "/images/tedx/tedx-full-stage.jpg",
     title: "Things to do instead of doomscrolling",
     description:
       "A chaotic list of productive procrastination and thoughts on escaping the digital doomscroll.",
@@ -177,6 +192,7 @@ const allPosts = [
   },
   {
     slug: "reason-365-consistency",
+    image: "/images/tedx/tedx-backstage-hug.jpg",
     title: "Reason #365 why you shouldn't care about consistency",
     description:
       "Thoughts on how platform changes, rigid routines, and the pursuit of consistency can kill creativity and authenticity.",
@@ -185,6 +201,7 @@ const allPosts = [
   },
   {
     slug: "thoughts-on-decaf",
+    image: "/images/gatherings/meetballs-mingling.jpg",
     title: "Thoughts on decaf",
     description:
       "Personal reflections on caffeine, energy management, and whether society's obsession with coffee delivers on its promises.",
@@ -193,6 +210,7 @@ const allPosts = [
   },
   {
     slug: "untitled",
+    image: "/images/community-map/tv-interview.jpg",
     title: "Untitled",
     description:
       "Reflections on the fear of titles, labels, and the struggle to share creative work without needing to be exceptional.",

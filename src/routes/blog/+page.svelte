@@ -66,15 +66,6 @@
         {/each}
       </div>
 
-      {#if caseStudies.length}
-        <h2 class="label all">Case studies</h2>
-        <div class="case-grid">
-          {#each caseStudies as post, i (post.slug)}
-            <CaseStudyCard {post} {i} />
-          {/each}
-        </div>
-      {/if}
-
       <h2 class="label all">On video & in print</h2>
       <div class="press">
         {#each interviews as video (video.id)}
@@ -99,6 +90,15 @@
           </ul>
         {/if}
       </div>
+
+      {#if caseStudies.length}
+        <h2 class="label all">Case studies</h2>
+        <div class="case-grid">
+          {#each caseStudies as post, i (post.slug)}
+            <CaseStudyCard {post} {i} />
+          {/each}
+        </div>
+      {/if}
 
       {#if rest.length}
         <h2 class="label all">All posts</h2>

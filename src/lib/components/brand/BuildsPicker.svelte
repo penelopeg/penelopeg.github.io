@@ -5,7 +5,7 @@
   import { tracks, trackKeys } from '$lib/data/tracks.js';
 
   /**
-   * "penélopebuilds [communities ▾]": the badge's sticker is a dropdown.
+   * "penélopebuilds [communities]": the badge's sticker is a dropdown.
    * mode 'select': picking a vertical changes `value` (bind:value) and fires `change`.
    * mode 'links': each vertical is a link to its page (service page heroes).
    */
@@ -20,6 +20,10 @@
   export let on = 'paper';
   /** Accessible name for the button, e.g. "What I build". */
   export let label = 'What I build';
+  /** Makes the wordmark a link to this href (the nav bar's home link). */
+  export let home = '';
+  /** In the nav bar: smaller menu, dropping down from the left on small screens. */
+  export let nav = false;
 
   const dispatch = createEventDispatcher();
   const id = `builds-picker-${Math.random().toString(36).slice(2, 8)}`;
@@ -91,8 +95,8 @@
 
 <svelte:window on:click={onWindowClick} />
 
-<span class="picker picker--{size}" class:open bind:this={root}>
-  <BuildsBadge {size} {on}>
+<span class="picker picker--{size}" class:open class:picker--nav={nav} bind:this={root}>
+  <BuildsBadge {size} {on} href={home}>
     <button
       bind:this={button}
       type="button"
@@ -105,7 +109,6 @@
       on:keydown={onButtonKey}
     >
       <span class="current">{value}</span>
-      <svg class="caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" /></svg>
     </button>
   </BuildsBadge>
 
@@ -155,7 +158,6 @@
     display: inline-flex;
     white-space: nowrap;
     align-items: center;
-    gap: 0.35em;
     font: inherit;
     font-weight: 600;
     line-height: 1;
@@ -175,22 +177,6 @@
     outline-offset: 4px;
   }
 
-  .caret {
-    flex: none;
-    width: 0.45em;
-    height: 0.45em;
-    margin-top: 0.1em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.2s var(--ease-out);
-  }
-
-  .open .caret {
-    transform: rotate(180deg);
-  }
 
   /* The menu: a paper card pinned under the sticker */
   .menu {
@@ -214,6 +200,12 @@
 
   .menu:not([hidden]) {
     animation: drop 0.18s var(--ease-out);
+  }
+
+  .picker--nav .menu {
+    right: auto;
+    left: 0;
+    font-size: 1rem;
   }
 
   @keyframes drop {
@@ -295,6 +287,10 @@
       font-size: 1.5rem;
     }
 
+    .picker--nav .menu {
+      left: calc(100% + 0.9rem);
+    }
+
     .menu li:has([aria-current]) {
       display: none;
     }
@@ -327,13 +323,6 @@
       border-color: var(--paper);
     }
 
-    /* Points to where the row opens */
-    .caret {
-      transform: rotate(-90deg);
-    }
-    .open .caret {
-      transform: rotate(90deg);
-    }
   }
 
   @keyframes slide {
@@ -344,8 +333,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .trigger,
-    .caret {
+    .trigger {
       transition: none;
     }
     .trigger:hover {

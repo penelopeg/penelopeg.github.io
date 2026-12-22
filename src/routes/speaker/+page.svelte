@@ -1,17 +1,19 @@
 <script>
   import { base } from '$lib/paths';
   import GatheringPhoto from '$lib/components/GatheringPhoto.svelte';
+  import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import FilterTags from '$lib/components/FilterTags.svelte';
   import { getTagStyle } from '$lib/utils/tagStyles';
   
   const tagColors = {
-    'tedx': { bg: '#e62b1e', text: 'white' },
-    'conference': { bg: '#ff66b3', text: 'white' },
-    'meetup': { bg: '#06b6d4', text: 'white' },
-    'workshop': { bg: '#f59e0b', text: 'white' },
-    'community': { bg: '#10b981', text: 'white' },
-    'fireside chat': { bg: '#3b82f6', text: 'white' },
-    'keynote': { bg: '#7c3aed', text: 'white' }
+    // Palette colours, as on /events; white text passes 4.5:1 on each
+    'tedx': { bg: '#b4492b', text: 'white' },
+    'conference': { bg: '#2a44e0', text: 'white' },
+    'meetup': { bg: '#3f6b57', text: 'white' },
+    'workshop': { bg: '#4d5a2b', text: 'white' },
+    'community': { bg: '#3f6b57', text: 'white' },
+    'fireside chat': { bg: '#9b3a4a', text: 'white' },
+    'keynote': { bg: '#8a5a0c', text: 'white' }
   };
 
   const talks = [
@@ -106,17 +108,13 @@
 </script>
 
 <div class="speaker-hero ct-hero">
+  <HeroPhoto src="/images/tedx/tedx-spotlight.jpg" position="center 40%" />
   <div class="container">
-    <h1 class="chaos-rotate-1">Speaker</h1>
-    <div class="handwritten" style="position: absolute; top: 20px; right: 20px; z-index: 100;">
-      yapping!
-    </div>
-    <p class="lead chaos-spacing">Sharing insights and experiences by yapping a considerate amount</p>
-    <div class="hero-actions" style="position: relative;">
-      <a href="{base}/portfolio" class="button button-secondary chaos-rotate-2">What else?</a>
-      <div class="handwritten" style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); z-index: 100;">
-        more stuff!
-      </div>
+    <h1>Speaker</h1>
+    <p class="lead">Sharing insights and experiences by yapping a considerate amount.</p>
+    <div class="hero-actions">
+      <a href="{base}/portfolio" class="button button-primary">What else?</a>
+      <span class="handwritten hero-note" aria-hidden="true">more stuff!</span>
     </div>
   </div>
 </div>
@@ -131,7 +129,7 @@
 
 <section class="speaker-bio" aria-labelledby="bio-title">
   <div class="container">
-    <details class="bio-card wonky-border">
+    <details class="bio-card card">
       <summary><h2 id="bio-title">Bio</h2></summary>
       <div class="bio-body">
         {#each bio as paragraph}
@@ -152,8 +150,8 @@
     />
 
     <div class="talks-grid">
-      {#each filteredTalks as talk}
-        <div class="talk-card wonky-border chaos-rotate-1">
+      {#each filteredTalks as talk, i (talk.title)}
+        <div class="talk-card card" class:has-link={talk.url}>
           {#if talk.image}
             <img class="talk-image" src="{base}{talk.image}" alt="Penélope on the TEDx stage" width="799" height="533" loading="lazy" />
           {:else}
@@ -163,7 +161,7 @@
           {/if}
           <div class="talk-info">
             <div class="title-row">
-              <h3 class="scribble-underline">{talk.title}</h3>
+              <h3>{talk.title}</h3>
               {#if talk.url}
                 <a href={talk.url} class="external-link" target="_blank" rel="noopener noreferrer" aria-label="{talk.title} (opens in a new tab)">
                   <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true" focusable="false">
@@ -198,9 +196,7 @@
               {/if}
             </div>
           </div>
-          <div class="handwritten" style="position: absolute; top: -15px; right: -25px; z-index: 100;">
-            first one!
-          </div>
+          {#if i === 0 && !selectedType}<span class="handwritten first-note" aria-hidden="true">first one!</span>{/if}
         </div>
       {/each}
     </div>
@@ -208,24 +204,30 @@
 </div>
 
 <style>
-  .speaker-hero {
-    /* sunset hero via ct-hero class */
+  .speaker-hero .container {
+    max-width: var(--container-max, 72rem);
+  }
+
+  .speaker-hero h1 {
+    margin: 0 0 var(--spacing-4);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
   }
 
   .lead {
     font-size: 1.25rem;
-    max-width: 48rem;
-    margin: 0 auto;
+    max-width: 40rem;
+    margin: 0;
   }
 
   .speaker-content {
-    padding: var(--spacing-8) 0;
-
+    padding: var(--spacing-12) 0 var(--spacing-16);
   }
 
   .talks-grid {
     display: grid;
-    gap: var(--spacing-4);
+    gap: var(--spacing-8) var(--spacing-6);
+    margin-top: var(--spacing-8);
     grid-template-columns: repeat(1, 1fr);
   }
 
@@ -241,18 +243,50 @@
     }
   }
 
+  /* Same card as /events: photo or coloured block on top, full bleed */
   .talk-card {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    text-decoration: none;
+    padding: 0;
+    overflow: visible;
     color: inherit;
-    transition: transform 0.3s ease;
-    position: relative;
   }
 
-  .talk-card:hover {
-    transform: translateY(-4px) rotate(1deg);
+  .talk-image,
+  .talk-placeholder {
+    border-radius: var(--border-radius-card) var(--border-radius-card) 0 0;
+  }
+
+  .talk-card.has-link:focus-within {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  /* Stretched link: the corner icon covers the whole card */
+  .external-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .external-link:focus-visible {
+    outline: none;
+  }
+
+  .first-note {
+    position: absolute;
+    top: -1.2rem;
+    right: -0.5rem;
+    z-index: 3;
+    font-size: 1.5rem;
+    transform: rotate(4deg);
+  }
+
+  .talk-info h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.2;
   }
 
   .talk-card:hover .external-link {
@@ -277,7 +311,7 @@
   }
 
   .talk-info {
-    padding: var(--spacing-3);
+    padding: var(--spacing-5, 1.25rem) var(--spacing-6) var(--spacing-6);
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -307,36 +341,27 @@
 
   .talk-type {
     padding: var(--spacing-1) var(--spacing-3);
-    border-radius: 0;
-    font-size: 0.75rem;
+    border-radius: var(--border-radius-sticker);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    border: 2px solid rgba(0, 0, 0, 0.4);
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.06em;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
     position: relative;
   }
 
-  .talk-type:nth-child(odd) {
-    transform: rotate(-0.5deg);
-  }
-
-  .talk-type:nth-child(even) {
-    transform: rotate(0.5deg);
-  }
-
-  .talk-type:nth-child(3n) {
-    transform: rotate(0deg) translateY(-1px);
-  }
 
   .talk-date {
-    color: var(--color-text-light);
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
   }
 
   .external-link {
-    color: var(--color-text-light);
-    opacity: 0.5;
+    color: var(--ink-soft);
+    opacity: 0.7;
     transition: opacity 0.3s ease;
   }
 
@@ -349,43 +374,27 @@
   }
 
   .detail-tag {
+    font-family: var(--font-mono);
     font-size: 0.7rem;
-    padding: var(--spacing-1) var(--spacing-2);
-    background: var(--color-background);
-    border: 2px solid var(--color-text-light);
-    border-radius: 0;
-    color: var(--color-text-light);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.2px;
-    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.15);
-  }
-
-  .detail-tag:nth-child(odd) {
-    transform: rotate(-0.3deg);
-  }
-
-  .detail-tag:nth-child(even) {
-    transform: rotate(0.3deg);
+    padding: 0.15rem 0.55rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius-sticker);
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
   }
 
   .hero-actions {
     display: flex;
+    align-items: center;
     gap: var(--spacing-4);
-    justify-content: center;
-    margin-top: var(--spacing-6);
-    position: relative;
+    margin-top: var(--spacing-8);
   }
 
-  /* Sticker-style Button Overrides */
-  .hero-actions .button {
-    font-size: 1rem;
-    transform: rotate(-1.5deg);
-    --hover-rotate: -1.5deg;
-  }
-
-  .hero-actions .button:hover {
-    transform: translateY(-4px) rotate(calc(var(--hover-rotate) * 1.5));
+  .hero-note {
+    font-size: 1.6rem;
+    color: var(--on-hero);
+    transform: rotate(-4deg);
   }
 
   .speaker-bio {
@@ -394,8 +403,6 @@
 
   .bio-card {
     max-width: 52rem;
-    padding: var(--spacing-6);
-    background: var(--paper-card);
   }
 
   .bio-card summary {

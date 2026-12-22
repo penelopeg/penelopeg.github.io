@@ -18,6 +18,10 @@
   export let on = 'paper';
   /** Small rotation of the sticker in degrees (keep within ±3). */
   export let tilt = -2;
+  /** Makes the wordmark a link (the nav bar's home link). */
+  export let href = '';
+  /** Accessible name for that link. */
+  export let hrefLabel = 'Penélope Builds, home';
 </script>
 
 <span
@@ -26,7 +30,11 @@
   role={thing ? 'img' : undefined}
   aria-label={thing ? `penélopebuilds ${thing}` : undefined}
 >
-  <span class="word" aria-hidden={thing ? 'true' : undefined}>penélope<span class="light">builds</span></span>
+  {#if href}
+    <a class="word word--link" {href} aria-label={hrefLabel}>penélope<span class="light">builds</span></a>
+  {:else}
+    <span class="word" aria-hidden={thing ? 'true' : undefined}>penélope<span class="light">builds</span></span>
+  {/if}
   {#if thing}<span class="sticker" aria-hidden="true">{thing}</span>{/if}
   <!-- Anything slotted after the sticker; give it class="sticker" for the same look -->
   <slot />
@@ -56,6 +64,15 @@
     font-weight: 700;
     color: var(--ink);
     white-space: nowrap;
+  }
+
+  .word--link {
+    text-decoration: none;
+  }
+  .word--link:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
   .light {

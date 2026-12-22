@@ -6,6 +6,6 @@
 </script>
 
 <ServiceHero />
-<HomeProof cases={false} />
+<HomeProof />
 <HomeSections lab={false} />
 <HomeClosing />

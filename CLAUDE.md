@@ -49,7 +49,7 @@ Full reference: `DESIGN_SYSTEM.md`. Tokens live in `src/app.css`.
 | `--ink-soft` | `#5d5348` | secondary text |
 | `--terracotta` | `#b4492b` | primary: links, CTAs, accents |
 | `--olive` | `#4d5a2b` | "Limited Run" section, workshop tags |
-| `--slate` | `#2f3236` | dark sections (presence, blog post hero) |
+| `--slate` | `#2f3236` | dark sections (presence) |
 | `--cobalt` | `#2a44e0` | electric pop, focus ring |
 | `--coral` | `#ff6a4d` | electric pop: highlights, ticker label |
 | `--ochre` | `#d4962a` | tape, underlines, status pills |
@@ -73,14 +73,14 @@ terracotta with paper grain. No dots, no smooth gradients in the header.
 Text on it is `--on-hero` (paper); accent emphasis is `--on-hero-accent`
 (ochre-light, large text only). Primary buttons on the header are ink, not
 terracotta. Don't dim header text with opacity: paper on terracotta is only
-4.5:1. Blog post pages keep the slate reading hero (`.ct-hero--dark`).
+4.5:1. Blog posts use the same terracotta header as case studies (title, lead, date and tags; its badge is in the nav, "chaos theory" unless the post sets `badge`), without the case sheet. Each post has an `image` from `stock.js` faded behind its header. The nav wordmark is the badge too: bare on home, then communities / leaders / spaces on their pages and "chaos theory" on the blog, "talks" on /speaker, "community lab" on /communitylab (`sections` in `+layout.svelte`); the logo image is parked.
 
 ### Patterns
 
 - **Buttons**: no arrows (→ ↗) in labels or links; pill shape, 2px ink border, printed offset shadow (`3px 3px 0 var(--ink)`); hover nudges up-left
 - **Cards / frames**: paper card, 1px `--line` border, soft warm shadow, `.tape` strips for a pinned-up feel
-- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn) held on with a `.tape` strip and a soft warm shadow, like the work cards. Each vertical's panel in the homepage switcher carries the same cut as its service page (`cut` in `src/lib/data/tracks.js`), so they read as one: Communities, Leaders (`ServicePage` `cut` prop, overlapping the hero) and Spaces (`/events`). Pick photos from `src/lib/data/stock.js` and update their `used` field
-- **"penélopebuilds [thing]" badge**: `BuildsBadge` (`src/lib/components/brand/`) is the wordmark plus a pill sticker naming what's being built, lowercase, in the vertical's colour. It tops every case study hero (`caseStudy.badge`, else `client`). `BuildsPicker` turns the sticker into a dropdown ("penélopebuilds [communities ▾]"): on the homepage (`BuildsSwitcher`, mode `select`) it swaps the vertical's pitch, cut and case file below it; on the service page heroes (mode `links`, `on="hero"`) it links to the other verticals. From 900px it opens to the side as a row of stickers (the current one hidden); below that it drops down. `/badge` (noindex, not in the nav) draws it to a canvas (`drawBadge.js`) and downloads a PNG (badge, square post or story) for social media
+- **Photo cuts**: `PhotoCut` clips a photo into a sticker shape (arch, circle, pill, zigzag, torn, torn-tall) held on with a `.tape` strip and a soft warm shadow, like the work cards. Each homepage service card (`ServiceHero`) carries the same cut as its service page, so they read as one: Communities, Leaders (`ServicePage` `cut` prop, overlapping the hero) and Spaces (`/events`). Pick photos from `src/lib/data/stock.js` and update their `used` field
+- **"penélopebuilds [thing]" badge**: `BuildsBadge` (`src/lib/components/brand/`) is the wordmark plus a pill sticker naming what's being built, lowercase, in the vertical's colour. On case study pages it's in the nav bar, not the hero (`caseStudy.badge`, else `client`, in the vertical's colour). `BuildsPicker` turns the sticker into a dropdown ("penélopebuilds [communities]", no caret): it's the nav bar wordmark on the service pages (mode `links`, `nav`): the word links home, the sticker opens the other verticals. Badges only ever appear in the nav, never in a page hero. Not on the homepage, which keeps the three service cards. From 900px it opens to the side as a row of stickers (the current one hidden); below that it drops down. `/badge` (noindex, not in the nav) draws it to a canvas (`drawBadge.js`) and downloads a PNG (badge, square post or story) for social media
 - **Raw-layer reveal**: work thumbnails peel back on hover/focus to show a sketch or handwritten note (`WorkCard`)
 - **Section headings**: mono eyebrow + optional index chip + Fraunces title (`SectionHeading`)
 - **Motion**: subtle lifts and small rotations (≤3deg) only; everything respects `prefers-reduced-motion`
@@ -137,13 +137,13 @@ A case study is a blog post whose `posts.js` entry has a `caseStudy` object
 (`track`, client, year, role, format, image, stats, note). `BlogLayout` then
 renders the case-file hero, the "at a glance" sheet, numbered chapters and a
 call to action. Its `CaseStudyCard` shows on the homepage (one per vertical,
-inside the `BuildsSwitcher` tabs), on its service page (`ServiceProof`, also on `/events`) and in the
+`HomeProof`), on its service page (`ServiceProof`, also on `/events`) and in the
 "Case studies" shelf on `/blog`. One per vertical (`src/lib/data/tracks.js`):
 Impact Hackers (communities), SheSapiens retreat (leaders), Meetballs (spaces).
 
 Testimonials live in `src/lib/data/testimonials.js`, tagged by `track`, and
 render as pinned notes (`Testimonials` / `TestimonialNote`) on the homepage's
-olive board and on Community Lab. Not next to case studies for now. Each can
+olive board and on Community Lab. Not next to case studies for now. Both sections are commented out (`HomeProof.svelte`, `communitylab/+page.svelte`) until there are real quotes; uncomment to bring them back. Each can
 have a small client `photo`; without one it shows their initial in a circle in
 the vertical's colour. Only real, approved quotes go live: `sample: true`
 entries show in `npm run dev` only.

@@ -29,7 +29,7 @@
   photo={{ src: '/images/gatherings/meetballs-mingling.jpg', position: 'center 40%' }}
   cut={{
     src: '/images/community-map/hands-on-the-map.jpg',
-    shape: 'arch',
+    shape: 'torn-tall',
     tilt: 2,
     caption: 'everyone points somewhere'
   }}
