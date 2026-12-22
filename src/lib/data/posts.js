@@ -16,7 +16,9 @@ import { dev } from "$app/environment";
  * (defaults to `client`).
  *
  * Other posts get the same terracotta header without the case sheet, and an
- * optional `image` goes behind it like a case study's photo. Every badge
+ * optional `image` goes behind it like a case study's photo: one of the
+ * post's own photos when it has a good one (a full URL is fine), else a
+ * photo from stock.js. Screenshots of text read as noise there, so skip those. Every badge
  * lives in the nav bar: a case study's `badge`/`client`, a post's `badge`,
  * else "chaos theory".
  *
@@ -147,7 +149,7 @@ const allPosts = [
   },
   {
     slug: "resolutions-fail-copycat",
-    image: "/images/tedx/tedx-slide-toxic.jpg",
+    image: "https://substackcdn.com/image/fetch/$s_!qxVj!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1c66d6e9-a14d-46c4-87c4-47654b8b7617_1078x1105.jpeg",
     title: "Your resolutions fail because you're being a copycat",
     description:
       "Why blindly copying others' routines leads to failed resolutions, and how to adapt advice to your own circumstances.",
@@ -156,7 +158,7 @@ const allPosts = [
   },
   {
     slug: "in-defense-of-goblin-mode",
-    image: "/images/community-map/chatting-at-the-exhibit.jpg",
+    image: "https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6d34dbdc-6acf-417c-9f2c-6c7e9942a902_624x658.jpeg",
     title: "In defense of Goblin Mode",
     description:
       "Embracing productive chaos and rejecting social perfectionism through intentionally unscripted living.",
@@ -165,7 +167,7 @@ const allPosts = [
   },
   {
     slug: "recognition-paradox",
-    image: "/images/tedx/tedx-spotlight.jpg",
+    image: "https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb60337ae-e24a-4551-a01a-279904146a5f_6000x4000.jpeg",
     title: "The Recognition Paradox",
     description:
       "Thoughts on identity, networking, and the struggle between wanting recognition and being terrified of being seen.",
@@ -174,7 +176,7 @@ const allPosts = [
   },
   {
     slug: "drive-30",
-    image: "/images/tedx/tedx-stage-walk.jpg",
+    image: "https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5a9c3e33-1b72-440c-87c5-ba7fda3c2923_3072x2639.jpeg",
     title: "Learning how to drive at 30",
     description:
       "On learning to drive at 30, facing fears, and how avoiding things don't make them go away.",
@@ -201,7 +203,7 @@ const allPosts = [
   },
   {
     slug: "thoughts-on-decaf",
-    image: "/images/gatherings/meetballs-mingling.jpg",
+    image: "https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb784ca47-d174-48be-b24b-b04b846b04ee_3072x3242.jpeg",
     title: "Thoughts on decaf",
     description:
       "Personal reflections on caffeine, energy management, and whether society's obsession with coffee delivers on its promises.",
@@ -219,8 +221,15 @@ const allPosts = [
   },
 ];
 
+/**
+ * Case studies are parked until the real write-ups are in: off hides them
+ * everywhere (homepage, service pages, /blog, the feed), in dev too.
+ * Set to true to bring them back.
+ */
+const showCaseStudies = false;
+
 /** Published posts (drafts too while running `npm run dev`). */
-export const posts = allPosts.filter((p) => dev || !p.draft);
+export const posts = allPosts.filter((p) => (dev || !p.draft) && (showCaseStudies || !p.caseStudy));
 
 /** Posts that are case studies, newest first. */
 export const caseStudies = posts.filter((p) => p.caseStudy);

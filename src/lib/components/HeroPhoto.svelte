@@ -1,16 +1,18 @@
 <script>
   import { base } from '$lib/paths';
 
-  /** Path under /static. Decorative: describe the photo elsewhere if it carries meaning. */
+  /** Path under /static, or a full URL (e.g. a blog post's own Substack image). Decorative: describe the photo elsewhere if it carries meaning. */
   export let src;
   export let position = 'center 60%';
+
+  $: url = /^https?:\/\//.test(src) ? src : `${base}${src}`;
 </script>
 
 <!-- Greyscale photo multiplied into the terracotta hero. Put it first inside `.ct-hero`. -->
 <div
   class="hero-photo"
   aria-hidden="true"
-  style="background-image: url({base}{src}); background-position: {position}"
+  style="background-image: url('{url}'); background-position: {position}"
 ></div>
 
 <style>

@@ -73,7 +73,7 @@ terracotta with paper grain. No dots, no smooth gradients in the header.
 Text on it is `--on-hero` (paper); accent emphasis is `--on-hero-accent`
 (ochre-light, large text only). Primary buttons on the header are ink, not
 terracotta. Don't dim header text with opacity: paper on terracotta is only
-4.5:1. Blog posts use the same terracotta header as case studies (title, lead, date and tags; its badge is in the nav, "chaos theory" unless the post sets `badge`), without the case sheet. Each post has an `image` from `stock.js` faded behind its header. The nav wordmark is the badge too: bare on home, then communities / leaders / spaces on their pages and "chaos theory" on the blog, "talks" on /speaker, "community lab" on /communitylab (`sections` in `+layout.svelte`); the logo image is parked.
+4.5:1. Blog posts use the same terracotta header as case studies (title, lead, date and tags; its badge is in the nav, "chaos theory" unless the post sets `badge`), without the case sheet. Each post has an `image` faded behind its header: one of the post's own photos when it has a good one (full Substack URLs work), else one from `stock.js`; skip screenshots of text. The nav wordmark is the badge too: bare on home, then communities / leaders / spaces on their pages and "chaos theory" on the blog, "talks" on /speaker, "community lab" on /communitylab (`sections` in `+layout.svelte`); the logo image is parked.
 
 ### Patterns
 
@@ -147,6 +147,8 @@ olive board and on Community Lab. Not next to case studies for now. Both section
 have a small client `photo`; without one it shows their initial in a circle in
 the vertical's colour. Only real, approved quotes go live: `sample: true`
 entries show in `npm run dev` only.
+
+All case studies are currently parked behind `showCaseStudies` in `posts.js` (hidden everywhere, dev included); set it to true to bring them back.
 
 Drafts: `draft: true` in `posts.js` plus the guard `+page.js` in the post's
 folder keep a post out of the build; delete both to publish.
