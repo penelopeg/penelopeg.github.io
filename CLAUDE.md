@@ -153,8 +153,8 @@ All case studies are currently parked behind `showCaseStudies` in `posts.js` (hi
 Drafts: `draft: true` in `posts.js` plus the guard `+page.js` in the post's
 folder keep a post out of the build; delete both to publish.
 
-To write one, use the `case-study` skill (`.claude/skills/case-study/`): it
-interviews Penélope, writes the files, checks them and publishes on request.
+The `case-study` skill that writes these lives in the vault repo
+(`../penelopevault/.claude/skills/case-study/`), not here.
 
 ### Talks, interviews & press
 
