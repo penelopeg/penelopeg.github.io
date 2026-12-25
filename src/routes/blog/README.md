@@ -1,5 +1,8 @@
 # Blog
 
+> Up to date: add the post to `src/lib/data/posts.js` (the only list). For
+> case studies and drafts, see "Case studies & testimonials" in CLAUDE.md.
+
 This directory contains blog posts written in Markdown.
 
 ## Adding a New Blog Post

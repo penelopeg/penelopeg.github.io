@@ -481,6 +481,15 @@ p {
   z-index: 2;
 }
 
+/* Solid tape, for strips that overhang a photo or a dark background: a
+   multiplied strip goes dark there and reads as tucked behind the thing */
+.tape--solid {
+  z-index: 3;
+  mix-blend-mode: normal;
+  background: color-mix(in srgb, var(--ochre-light) 88%, var(--ochre));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
 /* ── PAGE HERO — flat clay ───────────────────────────── */
 .ct-hero {
   background-color: var(--terracotta);

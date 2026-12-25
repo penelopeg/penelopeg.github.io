@@ -4,6 +4,7 @@
   import PhotoCut from '$lib/components/PhotoCut.svelte';
   import WorkCard from '$lib/components/WorkCard.svelte';
   import { worksFor } from '$lib/data/works.js';
+  import ServiceProof from '$lib/components/proof/ServiceProof.svelte';
 
   /** @type {'communities' | 'leaders' | 'spaces'} */
   export let track;
@@ -65,6 +66,8 @@
     </p>
   </div>
 </section>
+
+<ServiceProof {track} />
 
 {#if works.length}
   <section class="works" aria-labelledby="works-title">

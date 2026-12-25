@@ -4,6 +4,10 @@
   import { afterNavigate } from '$app/navigation';
   import '../app.css';
   import Seo from '$lib/components/Seo.svelte';
+  import BuildsBadge from '$lib/components/brand/BuildsBadge.svelte';
+  import BuildsPicker from '$lib/components/brand/BuildsPicker.svelte';
+  import { tracks, trackKeys } from '$lib/data/tracks.js';
+  import { posts } from '$lib/data/posts.js';
 
   const links = [
     { href: '/', label: 'Home', icon: true },
@@ -18,6 +22,35 @@
 
   let isMenuOpen = false;
 
+  // The nav wordmark is the "penélopebuilds [thing]" badge, naming the section
+  // you're in. Home and the other pages show the bare wordmark.
+  /** @type {{ prefix: string, thing: string, color: string }[]} */
+  const sections = [
+    { prefix: '/communities', thing: 'communities', color: tracks.communities.color },
+    { prefix: '/leaders', thing: 'leaders', color: tracks.leaders.color },
+    { prefix: '/events', thing: 'spaces', color: tracks.spaces.color },
+    { prefix: '/blog', thing: 'chaos theory', color: 'var(--ink)' },
+    { prefix: '/speaker', thing: 'talks', color: 'var(--ink)' },
+    { prefix: '/communitylab', thing: 'community lab', color: 'var(--terracotta)' }
+  ];
+  // A case study names its own project instead, in its vertical's colour
+  // (its hero then leaves the badge out, so it isn't shown twice)
+  // `$:` doesn't re-run when `page` (from $app/state) changes, so keep the
+  // path in a variable that afterNavigate updates on every navigation
+  let pathname = page.url.pathname;
+  $: slug = pathname.split('/').filter(Boolean).pop();
+  // A blog post can name its own badge too (`badge` in posts.js); else "chaos theory"
+  $: post = pathname.includes('/blog/') ? posts.find((p) => p.slug === slug) : null;
+  $: cs = post?.caseStudy;
+  $: section = cs
+    ? { prefix: '', thing: cs.badge ?? cs.client, color: tracks[cs.track].color }
+    : post?.badge
+      ? { prefix: '', thing: post.badge, color: 'var(--ink)' }
+      : sections.find((s) => isCurrent(s.prefix, pathname));
+  // On a service page the sticker is the dropdown to the other verticals
+  /** @type {import('$lib/data/tracks.js').Track | undefined} */
+  $: pickTrack = !cs ? /** @type {any} */ (trackKeys.find((k) => k === section?.thing)) : undefined;
+
   /**
    * @param {string} href
    * @param {string} pathname
@@ -30,6 +63,7 @@
 
   // Close the mobile menu after navigating
   afterNavigate(() => {
+    pathname = page.url.pathname;
     isMenuOpen = false;
   });
 </script>
@@ -41,10 +75,17 @@
 <div class="app">
   <nav class="nav" aria-label="Main">
     <div class="container nav-container">
-      <a href="{base}/" class="wordmark" aria-label="Penélope Builds, home">
-        <img src="{base}/images/logo.png" alt="" width="32" height="32" />
-        <span>penélope<em>builds</em></span>
-      </a>
+      <!-- Logo parked for now: <img src="{base}/images/logo.png" alt="" width="32" height="32" /> -->
+      {#if pickTrack}
+        <!-- The wordmark links home; the sticker opens the other verticals -->
+        <div class="wordmark">
+          <BuildsPicker value={pickTrack} mode="links" on="hero" size="sm" home="{base}/" nav label="More of what I build" />
+        </div>
+      {:else}
+        <a href="{base}/" class="wordmark" aria-label="Penélope Builds, home">
+          <BuildsBadge thing={section?.thing ?? ''} color={section?.color} on="hero" size="sm" tilt={-3} />
+        </a>
+      {/if}
 
       <ul class="nav-links">
         {#each links as link (link.href)}
@@ -169,17 +210,13 @@
     color: var(--on-hero);
   }
 
-  .wordmark img {
-    height: 32px;
-    width: auto;
-    /* the orange mark vanishes on terracotta; print it in paper */
-    filter: brightness(0) invert(94%) sepia(9%) saturate(390%) hue-rotate(338deg);
+  /* Nav-sized badge; the sticker stays on one line with the wordmark */
+  .wordmark :global(.builds) {
+    --fs: 1.3rem;
+    flex-wrap: nowrap;
   }
-
-  .wordmark em {
-    font-style: normal;
-    font-weight: 400;
-    color: var(--ochre-light);
+  .wordmark :global(.sticker) {
+    font-size: 0.8em;
   }
 
   .nav-links {

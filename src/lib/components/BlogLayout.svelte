@@ -1,6 +1,11 @@
 <script>
   import { base } from '$lib/paths';
   import { page } from '$app/state';
+  import { posts } from '$lib/data/posts.js';
+  import { tracks } from '$lib/data/tracks.js';
+  import { BOOKING_URL } from '$lib/data/communitylab.js';
+  import HeroPhoto from '$lib/components/HeroPhoto.svelte';
+  import PhotoCut from '$lib/components/PhotoCut.svelte';
 
   export let title = '';
   export let subtitle = '';
@@ -8,61 +13,97 @@
   export let description = '';
   export let tags = [];
 
-  // Posts array (keep in sync with blog listing)
-  const posts = [
-    { slug: 'inspired-by-1-community', title: 'InspiredBy #1: Community', date: '2026-06-09' },
-    { slug: 'face-of-suffering', title: 'In the face of suffering you\'ll probably do jack shit', date: '2026-03-02' },
-    { slug: 'resolutions-fail-copycat', title: 'Your resolutions fail because you\'re being a copycat', date: '2026-01-09' },
-    { slug: 'in-defense-of-goblin-mode', title: 'In defense of Goblin Mode', date: '2025-12-21' },
-    { slug: 'recognition-paradox', title: 'The Recognition Paradox', date: '2025-09-24' },
-    { slug: 'drive-30', title: 'Learning how to drive at 30', date: '2025-05-25' },
-    { slug: 'things-doomscrolling', title: 'Things to do instead of doomscrolling', date: '2025-05-03' },
-    { slug: 'reason-365-consistency', title: 'Reason #365 why you shouldn\'t care about consistency', date: '2025-04-13' },
-    { slug: 'thoughts-on-decaf', title: 'Thoughts on decaf', date: '2025-03-29' },
-    { slug: 'untitled', title: 'Untitled', date: '2025-03-09' },
-  ];
-
   $: slug = page.url.pathname.split('/').filter(Boolean).pop();
   $: currentIndex = posts.findIndex((p) => p.slug === slug);
   $: prev = currentIndex > 0 ? posts[currentIndex - 1] : null;
   $: next = currentIndex >= 0 && currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+
+  // Case studies get the case-file header and a call to action
+  $: cs = posts[currentIndex]?.caseStudy;
+  $: track = cs ? tracks[cs.track] : null;
+  // Other posts get the same header, minus the case sheet and photo cut
+  $: post = posts[currentIndex];
+  $: postTags = tags.length ? tags : (post?.tags ?? []);
+  $: prettyDate = date
+    ? new Date(date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
 </script>
 
-<div class="post-hero ct-hero ct-hero--dark ct-hero--dark-context">
-  <div class="container">
-    <h1>{title}</h1>
-    {#if subtitle}<p class="post-hero-subtitle">{subtitle}</p>{/if}
+{#if cs && track}
+  <div class="ct-hero case-hero" style="--accent: {track.color}">
+    <HeroPhoto src={cs.image} position={cs.imagePosition ?? 'center'} />
+    <div class="container">
+      <!-- The badge ("penélopebuilds [Impact Hackers]") is in the nav bar -->
+      <h1>{title}</h1>
+      {#if subtitle || description}<p class="lead">{subtitle || description}</p>{/if}
+    </div>
   </div>
-</div>
+
+  <section class="case-sheet-wrap" aria-label="Case at a glance">
+    <div class="container">
+      <div class="case-sheet" style="--accent: {track.color}">
+        <span class="tape" aria-hidden="true"></span>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>{cs.client}</dd></div>
+          <div><dt>When</dt><dd>{cs.year}</dd></div>
+          <div><dt>My role</dt><dd>{cs.role}</dd></div>
+          <div><dt>Format</dt><dd>{cs.format}</dd></div>
+        </dl>
+        {#if cs.stats.length}
+          <dl class="case-stats">
+            {#each cs.stats as s (s.label)}
+              <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
+            {/each}
+          </dl>
+        {/if}
+      </div>
+      <div class="case-cut">
+        <PhotoCut src={cs.image} alt={cs.imageAlt ?? ''} shape="torn-tall" tilt={2} width="100%" position={cs.imagePosition ?? 'center'} caption={cs.note ?? ''} />
+      </div>
+    </div>
+  </section>
+{:else}
+  <div class="ct-hero case-hero post-hero">
+    {#if post?.image}<HeroPhoto src={post.image} position={post.imagePosition ?? 'center'} />{/if}
+    <div class="container">
+      <h1>{title}</h1>
+      {#if subtitle || description}<p class="lead">{subtitle || description}</p>{/if}
+      {#if prettyDate || postTags.length}
+        <p class="post-meta">
+          {#if prettyDate}<time datetime={date}>{prettyDate}</time>{/if}
+          {#each postTags as tag (tag)}<span class="post-tag">{tag}</span>{/each}
+        </p>
+      {/if}
+    </div>
+  </div>
+{/if}
 
 <div class="blog-post">
   <div class="container">
     <a href="{base}/blog" class="back-link">← Back to blog</a>
 
-    <article class="post-content">
-      <header class="post-header">
-        {#if date}
-          <time class="post-date">{date}</time>
-        {/if}
-        {#if description}
-          <p class="post-description">{description}</p>
-        {/if}
-        {#if tags.length > 0}
-          <div class="post-tags">
-            {#each tags as tag}
-              <span class="tag">{tag}</span>
-            {/each}
-          </div>
-        {/if}
-      </header>
+    <article class="post-content" class:case={cs}>
 
       <div class="prose">
         <slot />
       </div>
 
+      {#if cs && track}
+        <aside class="case-cta" aria-label="Work together">
+          <p class="handwritten case-cta-note" aria-hidden="true">your turn?</p>
+          <h2>Want something like this for your {cs.track === 'spaces' ? 'space' : cs.track === 'leaders' ? 'leaders' : 'community'}?</h2>
+          <div class="case-cta-actions">
+            <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
+              >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
+            >
+            <a class="button button-ghost" href="{base}{track.href}">More on {track.label}</a>
+          </div>
+        </aside>
+      {/if}
+
       <!-- Blog navigation: horizontal MP3 player -->
       <nav class="mp3-player" aria-label="Blog post navigation">
-        <div class="mp3-brand" aria-hidden="true">penélope fm</div>
+        <div class="mp3-brand" aria-hidden="true">building fm</div>
         <div class="mp3-screen">
           <div class="screen-header">
             <span class="screen-label">&#9835; Now Playing</span>
@@ -104,25 +145,6 @@
 </div>
 
 <style>
-  .post-hero {
-    padding: var(--spacing-12) 0;
-    text-align: center;
-  }
-  .post-hero h1 {
-    font-size: clamp(1.75rem, 5vw, 2.75rem);
-    line-height: 1.15;
-    color: white;
-    margin: 0 auto;
-    max-width: 48rem;
-  }
-  .post-hero-subtitle {
-    font-size: 1.15rem;
-    color: rgba(255,255,255,0.75);
-    font-style: italic;
-    margin-top: var(--spacing-3);
-    margin-bottom: 0;
-  }
-
   .blog-post {
     padding: var(--spacing-8) 0 var(--spacing-16);
     min-height: 60vh;
@@ -152,71 +174,6 @@
   .post-content {
     max-width: 48rem;
     margin: 0 auto;
-  }
-
-  .post-header {
-    margin-bottom: var(--spacing-8);
-    padding-bottom: var(--spacing-6);
-    border-bottom: 2px solid var(--color-primary);
-  }
-
-  .post-header h1 {
-    display: none;
-  }
-
-  .post-subtitle {
-    font-size: 1.25rem;
-    color: var(--color-primary);
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: var(--spacing-4);
-    font-style: italic;
-  }
-
-  .post-date {
-    display: block;
-    color: var(--color-text-light);
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: var(--spacing-4);
-  }
-
-  .post-description {
-    font-size: 1.125rem;
-    color: var(--color-text-light);
-    line-height: 1.6;
-    margin-bottom: var(--spacing-6);
-  }
-
-  .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-2);
-  }
-
-  .tag {
-    padding: var(--spacing-1) var(--spacing-3);
-    background: var(--color-primary);
-    color: white;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    border: 2px solid rgba(0,0,0,0.4);
-    border-radius: 0;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.20);
-  }
-
-  .tag:nth-child(odd) {
-    transform: rotate(-1.5deg);
-  }
-
-  .tag:nth-child(even) {
-    transform: rotate(1.5deg);
-  }
-
-  .tag:nth-child(3n) {
-    transform: rotate(0.5deg);
   }
 
   /* Prose Styles */
@@ -379,10 +336,6 @@
   }
 
   @media (max-width: 640px) {
-    .post-header h1 {
-      font-size: 2rem;
-    }
-
     .prose :global(h2) {
       font-size: 1.5rem;
     }
@@ -588,17 +541,209 @@
     }
   }
 
-  /* Hero: plain paper instead of the dark slate band */
-  .post-hero.ct-hero.ct-hero--dark {
+  /* ── Case study ─────────────────────────────────────── */
+  .case-hero {
+    padding: var(--spacing-16) 0 calc(var(--spacing-24) + var(--spacing-8));
+  }
+  .case-hero h1 {
+    max-width: 22ch;
+    margin: var(--spacing-4) 0;
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    line-height: 1.05;
+  }
+  .case-hero .lead {
+    max-width: 40rem;
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  /* Plain posts: no case sheet overlapping the bottom, so less padding */
+  .post-hero {
+    padding-bottom: var(--spacing-16);
+  }
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2) var(--spacing-3);
+    margin: var(--spacing-8) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--on-hero);
+  }
+  .post-meta time {
+    margin-right: var(--spacing-2);
+    text-transform: uppercase;
+  }
+  /* Tags as small paper stickers, ink on paper for contrast */
+  .post-tag {
+    padding: 0.15rem 0.6rem;
     background: var(--paper);
     color: var(--ink);
-    border-bottom: 1px solid var(--line);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--border-radius-sticker);
+    box-shadow: 2px 2px 0 var(--ink);
+    text-transform: lowercase;
   }
-  .post-hero.ct-hero--dark h1 {
-    color: var(--ink);
+  .post-tag:nth-of-type(odd) {
+    transform: rotate(-1.5deg);
   }
-  .post-hero .post-hero-subtitle {
+  .post-tag:nth-of-type(even) {
+    transform: rotate(1.5deg);
+  }
+
+  /* The "case at a glance" sheet overlaps the bottom of the hero */
+  .case-sheet-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--spacing-24) * -1);
+  }
+  .case-sheet-wrap .container {
+    display: grid;
+    gap: var(--spacing-8);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .case-sheet-wrap .container {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      column-gap: var(--spacing-12);
+    }
+  }
+
+  .case-sheet {
+    position: relative;
+    display: grid;
+    gap: var(--spacing-6);
+    padding: var(--spacing-8);
+    background: var(--paper-card);
+    background-image: var(--grain);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .case-sheet .tape {
+    top: -0.7rem;
+    left: var(--spacing-8);
+    transform: rotate(-3deg);
+  }
+
+  .facts,
+  .case-stats {
+    display: grid;
+    gap: var(--spacing-4) var(--spacing-6);
+    margin: 0;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-stats {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    padding-top: var(--spacing-6);
+    border-top: 1px dashed var(--line);
+  }
+  @media (min-width: 700px) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .facts div,
+  .case-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--spacing-1);
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--ink-soft);
-    font-style: normal;
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .case-stats dd {
+    margin: 0;
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
+    padding: 0 0.15rem;
+    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ochre-light) 85%, transparent) 58%);
+  }
+  .case-stats dt {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* On small screens the hero already shows the photo */
+  .case-cut {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .case-cut {
+      display: block;
+      width: 100%;
+      margin-top: calc(var(--spacing-12) * -1);
+    }
+  }
+
+  /* Chapters in the write-up get a printed index chip: 01, 02, 03 */
+  .post-content.case {
+    counter-reset: chapter;
+    padding-top: var(--spacing-8);
+  }
+  .case .prose :global(h2) {
+    counter-increment: chapter;
+    font-family: var(--font-display);
+  }
+  .case .prose :global(h2::before) {
+    content: counter(chapter, decimal-leading-zero);
+    display: block;
+    width: fit-content;
+    margin-bottom: var(--spacing-2);
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border: 1.5px solid currentColor;
+    border-radius: var(--border-radius-sticker);
+  }
+
+  .case-cta {
+    position: relative;
+    margin: var(--spacing-16) 0;
+    padding: var(--spacing-12) var(--spacing-8);
+    text-align: center;
+    border: 2px solid var(--ink);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-sticker);
+    background: var(--paper-deep);
+  }
+  .case-cta h2 {
+    max-width: 24ch;
+    margin: 0 auto var(--spacing-8);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  .case-cta-note {
+    position: absolute;
+    top: -1.1rem;
+    left: var(--spacing-8);
+    margin: 0;
+    padding: 0 0.5rem;
+    background: var(--paper);
+    font-size: 1.6rem;
+  }
+  .case-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-4);
   }
 </style>

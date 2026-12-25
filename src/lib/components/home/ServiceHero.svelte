@@ -2,7 +2,15 @@
   import { base } from '$lib/paths';
   import HeroPhoto from '$lib/components/HeroPhoto.svelte';
   import PhotoCut from '$lib/components/PhotoCut.svelte';
-  import { BOOKING_URL } from '$lib/data/communitylab.js';
+  import RotatingPhrase from './RotatingPhrase.svelte';
+  import { tracks } from '$lib/data/tracks.js';
+
+  // The tagline's ending rotates through the three verticals; each card title below takes the same colour
+  const taglines = [
+    { text: 'places people come back to.', color: tracks.communities.color },
+    { text: 'leaders who make room for others.', color: tracks.leaders.color },
+    { text: 'rooms where strangers solve problems together.', color: tracks.spaces.color }
+  ];
 
   const services = [
     {
@@ -11,7 +19,7 @@
       text: 'Helping founders build places people come back to.',
       // Same photos as each service page's own cut, so the card and the page match.
       // Widths give every shape the same 9rem height, so the card titles line up.
-      cut: { src: '/images/community-map/hands-on-the-map.jpg', shape: 'arch', tilt: 3, width: '7.2rem' }
+      cut: { src: '/images/community-map/hands-on-the-map.jpg', shape: 'torn-tall', tilt: 2, width: '6.75rem' }
     },
     {
       href: '/leaders',
@@ -34,16 +42,11 @@
   <div class="container">
     <div class="copy">
       <h1 id="hero-title">
-        Build impactful <span class="mark">communities</span> that last.
+        Create impact that lasts.
       </h1>
       <p class="lead">
         Community strategy, mentoring and events for founders and leaders who want places people come back to.
       </p>
-      <div class="hero-actions">
-        <a class="button button-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
-          >Book a call<span class="visually-hidden"> (opens in a new tab)</span></a
-        >
-      </div>
     </div>
   </div>
 </section>
@@ -51,7 +54,7 @@
 <section id="services" class="services" aria-labelledby="services-title">
   <div class="container">
     <h2 id="services-title" class="tagline">
-      We need to build more <span class="serif-italic">places people come back to.</span>
+      We need to build more <RotatingPhrase phrases={taglines} />
     </h2>
     <ul class:has-cuts={services.some((s) => s.cut)}>
       {#each services as s, i (s.href)}
@@ -61,7 +64,7 @@
               <span class="service-cut"><PhotoCut {...s.cut} seed={i + 2} /></span>
             {/if}
             {#if s.building}<span class="building">building…</span>{/if}
-            <span class="name">{s.title}</span>
+            <span class="name" style="color: {tracks[s.title.toLowerCase()].color}">{s.title}</span>
             <span class="text">{s.text}</span>
           </a>
         </li>
@@ -79,13 +82,6 @@
     font-size: clamp(2.6rem, 6vw, 4.6rem);
     line-height: 1.02;
     margin: 0 0 var(--spacing-6);
-  }
-
-  /* Highlighter stroke behind the key word. Ink text on ochre stays readable. */
-  .mark {
-    color: var(--ink);
-    background: linear-gradient(transparent 55%, var(--ochre-light) 55% 92%, transparent 92%);
-    padding: 0 0.15em;
   }
 
   .quiz-link {
@@ -127,9 +123,6 @@
     line-height: 1.1;
   }
 
-  .tagline .serif-italic {
-    color: var(--terracotta);
-  }
 
   ul {
     list-style: none;
